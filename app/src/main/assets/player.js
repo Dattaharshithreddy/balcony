@@ -35,6 +35,8 @@
     if (c && c !== v) hook(c);
     v = c; return c;
   }
+  let touched = 0;
+  for (const ev of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(ev, e => { if (e.isTrusted) touched = Date.now(); }, { capture: true, passive: true });
   const hooked = new WeakSet();
   function hook(e) {
     if (hooked.has(e)) return; hooked.add(e);
@@ -48,7 +50,7 @@
     if (!e) { if (had) { had = false; post({ has: false }); } return; }
     had = true;
     post({ has: true, ev: ev || null, t: e.currentTime, dur: isFinite(e.duration) ? e.duration : 0, live: !isFinite(e.duration),
-      paused: e.paused, ended: e.ended, ad: isAd(), stall: e.readyState < 3 && !e.ended, rs: e.readyState, rate: e.playbackRate,
+      paused: e.paused, ended: e.ended, ad: isAd(), stall: e.readyState < 3 && !e.ended, rs: e.readyState, seeking: e.seeking, user: Date.now() - touched < 1500, rate: e.playbackRate,
       full: !!document.fullscreenElement });
   }
   function nfPlayer() {
@@ -69,6 +71,7 @@
   // While watching, the first tap on the movie makes it fill our frame (browsers need a real tap for this).
   addEventListener('click', ev => {
     const e = v; if (!fit || !e || document.fullscreenElement || !ev.isTrusted) return;
+    if (ev.target.closest?.('button,a,input,[role=button],[role=slider],[class*=progress],[class*=seek],[class*=control-icon]')) return;   // leave the player's own controls alone
     const r = e.getBoundingClientRect();
     if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) return;
     let box = e.closest('#movie_player,.html5-video-player,.watch-video') || e;

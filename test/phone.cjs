@@ -46,6 +46,8 @@ process.on('exit', () => fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d
   log('friend joined?', await ui(BAR), '| friend sees:', await f.textContent('#seats'));
   await f.fill('#say', 'Hello from the other phone'); await f.press('#say', 'Enter'); await sleep(2500); log('chat on phone:', await ui('chat.innerText'));
   sh('adb shell settings put secure immersive_mode_confirmations confirmed');
+  await openUrl('https://m.youtube.com/watch?v=aqz-KE-bpKQ'); await sleep(16000);
+  log('yt dom', await site(`(()=>{const v=document.querySelector('video');const d=e=>e?e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+'.'+String(e.className?.baseVal??e.className).trim().split(/\\s+/).slice(0,4).join('.')+' '+(r=>[r.x,r.y,r.width,r.height].map(Math.round))(e.getBoundingClientRect()):'-';const up=[];for(let a=v;a&&a!==document.documentElement;a=a.parentElement)up.push(d(a));return {inner:[innerWidth,innerHeight],up,player:[...document.querySelectorAll('[id*=player],[class*=player-control],[class*=fullscreen],ytm-mobile-topbar-renderer,header')].slice(0,45).map(e=>d(e)+(document.querySelector('#movie_player')?.contains(e)?' IN':''))}})()`)); shot('yt');
   await openUrl('https://archive.org/embed/BigBuckBunny_124'); await sleep(15000); shot('film-open');
   sh('adb shell input tap 540 1050'); await sleep(9000); shot('film-playing'); log('film found', await ui(BAR));
   await ui('bShare.click()'); await sleep(4000); log('shared', await ui(BAR)); shot('film-watch');

@@ -76,23 +76,27 @@ export class Sync {
     if (!is) { this.setBusy(null); this.q = {}; this.tick(); return; }
     this.trackBusy(p, now);
     const settled = now - this.matchedAt > 4000 && !this.busy && now - (this.q.freeAt || 0) > 2000;
-    if (p.ev === 'seeking') this.q.scrub = now + 1500;
-    if (settled && !p.ad && !p.ended) {
-      if (p.ev === 'pause' && this.want) this.q.pause = now + 400;
+    // p.user: the viewer touched the page just before this event, so it is certainly a person's choice.
+    const q = this.q, ours = now < (q.cmdSeek || 0) && Math.abs(p.t - q.seekTo) < 6;
+    if (!p.ad && !p.ended && !this.s.live && (p.ev === 'seeking' || p.ev === 'seeked') && !ours && (p.user || settled)) q.jump = { t: p.t, at: now };
+    if (!p.ad && !p.ended && (p.user || settled)) {
+      if (p.ev === 'pause' && this.want && !p.seeking) q.pause = now + 400;
       if (p.ev === 'play') {
-        delete this.q.pause;
-        if (!this.want && now > (this.q.cmdPlay || 0)) this.commit({ playing: true, held: false, pos: p.t });
-      }
-      if (p.ev === 'seeked') {
-        delete this.q.scrub;
-        const mine = now < (this.q.cmdSeek || 0) && Math.abs(p.t - this.q.seekTo) < 6;
-        if (!mine && !this.s.live && Math.abs(p.t - this.target()) > HARD) this.commit({ pos: p.t });
+        delete q.pause;
+        if (!this.want && (p.user || now > (q.cmdPlay || 0))) { if (this.busy) { q.gaveUp = true; this.setBusy(null); } this.commit({ playing: true, held: false, pos: q.jump ? q.jump.t : p.t }); }
       }
     }
     this.tick();
   }
+  loading(p, now) {                     // once waiting, wait for a real buffer (or 1.5 s of steady data)
+    const q = this.q;
+    if (p.stall) { q.okSince = 0; return true; }
+    if (this.busy !== 'loading' || !(p.rs < 4)) return false;
+    q.okSince = q.okSince || now;
+    return now - q.okSince < 1500;
+  }
   trackBusy(p, now) {
-    const q = this.q, why = p.ad ? 'ad' : p.stall || (this.busy === 'loading' && p.rs < 4) ? 'loading' : null;   // once waiting, wait for a real buffer
+    const q = this.q, why = p.ad ? 'ad' : this.loading(p, now) ? 'loading' : null;
     if (!why) { delete q.why; delete q.gaveUp; if (this.busy) { q.freeAt = now; this.setBusy(null); } return; }
     if (q.why !== why) { q.why = why; q.since = now; }
     const age = now - q.since;
@@ -121,7 +125,13 @@ export class Sync {
       delete q.pause;
       if (p.paused && this.want) this.commit({ playing: false, pos: p.t });
     }
-    if (q.pause || (q.scrub && now < q.scrub)) return;
+    // A jump made in the site's own player: follow it at once, even while the new part is still loading.
+    if (q.jump) {
+      if (now - q.jump.at < 450) return;
+      const t = q.jump.t; delete q.jump;
+      if (Math.abs(t - this.target()) > 1.5) { q.cmdSeek = now + 4000; q.nextSeek = now + 4000; q.seekTo = t; this.commit({ pos: t }); }
+    }
+    if (q.pause) return;
     const cmd = c => this.io.player(c), want = this.want, target = this.target();
     if (want === p.paused && now > (q.cmdPlay || 0)) { q.cmdPlay = now + 900; cmd({ cmd: want ? 'play' : 'pause' }); }
     if (s.live) return;
@@ -129,6 +139,7 @@ export class Sync {
     this.drift = drift;
     // Right after a start, join or resume a jump goes unnoticed, so line up tightly then; mid-scene, be gentle.
     const early = now - (q.movedAt || 0) < 3500 || now - this.matchedAt < 6000;
+    if (p.seeking && now < (q.cmdSeek || 0) + 12000 && Math.abs(p.t - q.seekTo) < 6) return;
     if (Math.abs(drift) > (!want ? 0.4 : early ? 0.7 : HARD)) {
       if (now > (q.nextSeek || 0)) { q.cmdSeek = now + 4000; q.nextSeek = now + (want && !early ? 4000 : 1800); q.seekTo = target; cmd({ cmd: 'seek', t: target + (want ? 0.25 : 0) }); }
       return this.setRate(1);
