@@ -116,7 +116,14 @@ function leave() {
 /* ---------- choosing a movie ---------- */
 function open(url, desktop) { site = { url, title: '', desktop: !!desktop }; native({ a: 'open', url, desktop: !!desktop }); setMode('browse'); }
 const deskFor = url => !!SITES.find(s => s[4] && titleKey(s[1]).split('/')[0] === titleKey(url).split(/[/:]/)[0]) || /^(nf|pv):/.test(titleKey(url));
-function follow() { const s = R?.sync.s; if (!s?.url) return; open(s.url, deskFor(s.url)); }
+// YouTube: browse on its website, watch in its official embedded player (falls back to the website if the owner blocks embedding).
+const noEmbed = new Set();
+const ytId = url => { const k = titleKey(url); return k.startsWith('yt:') && /^[\w-]{6,15}$/.test(k.slice(3)) ? k.slice(3) : ''; };
+function embed(id, t) {
+  site = { url: 'https://m.youtube.com/watch?v=' + id, title: R.sync.s?.title || '', desktop: false, embed: true };
+  note_('embed'); R.sync.player({ has: false }); native({ a: 'embed', id, t: Math.floor(t || 0), url: site.url }); setMode('watch');
+}
+function follow() { const s = R?.sync.s; if (!s?.url) return; const id = ytId(s.url); if (id && !noEmbed.has(id)) return embed(id, R.sync.target()); open(s.url, deskFor(s.url)); }
 function picked(who) {
   const s = R.sync.s; if (!s) return;
   sys(`${who} put on ${s.title}`);
@@ -133,14 +140,14 @@ $('urlForm').onsubmit = e => {
   const link = u.match(/https?:\/\/\S+/); u = link ? link[0].replace(/^http:/, 'https:') : /^[^\s]+\.[a-z]{2,}(\/\S*)?$/i.test(u) ? 'https://' + u : 'https://m.youtube.com/results?search_query=' + encodeURIComponent(u);
   $('url').blur(); open(u, deskFor(u));
 };
-$('bShare').onclick = () => { R.sync.share(cleanTitle()); sys('You put on ' + R.sync.s.title); setMode('watch'); };
+$('bShare').onclick = () => { R.sync.share(cleanTitle()); sys('You put on ' + R.sync.s.title); const id = ytId(R.sync.s.url); id && !noEmbed.has(id) && !R.sync.s.live ? embed(id, R.sync.s.pos) : setMode('watch'); };
 const cleanTitle = () => (site.title || '').replace(/\s*[-|–:•]\s*(YouTube|Netflix|Prime Video|JioHotstar|Disney\+ Hotstar|ZEE5|SonyLIV|aha|Sun NXT|Crunchyroll).*$/i, '').replace(/^(Prime Video: |Watch )/i, '').trim();
 $('bClose').onclick = () => { native({ a: 'close' }); site.url = ''; R.sync.player({ has: false }); setMode('lobby'); };
 $('bBack').onclick = () => native({ a: 'back' });
 $('bReload').onclick = () => native({ a: 'reload' });
 $('bDesk').onclick = () => { site.desktop = !site.desktop; native({ a: 'desktop', on: site.desktop }); paint(); };
 $('bChat').onclick = () => setMode('watch');
-$('nBrowse').onclick = () => setMode(site.url ? 'browse' : 'lobby');
+$('nBrowse').onclick = () => site.embed ? open('https://m.youtube.com') : setMode(site.url ? 'browse' : 'lobby');
 $('nFull').onclick = () => { wide = !wide; native({ a: 'wide', on: wide }); };
 $('nPlay').onclick = () => R.sync.toggle();
 $('nBackw').onclick = () => R.sync.seek(R.sync.target() - 10);
@@ -265,9 +272,12 @@ window.fromNative = o => {
     const c = [...document.querySelectorAll('.site')].find(e => e.dataset.n === o.n); if (!c) return;
     let i = c.querySelector('img'); if (!i) { i = document.createElement('img'); i.alt = ''; c.prepend(i); } i.src = o.src;
   }
-  if (o.a === 'page') { site.url = o.url || site.url; site.title = o.title ?? site.title; if (R?.sync.p && R.sync.p.url !== site.url) R.sync.player({ has: false }); paint(); }
+  if (o.a === 'page' && site.embed && /^(https:\/\/com\.harshith\.balcony|about:|data:)/.test(o.url || 'about:')) return;
+  if (o.a === 'page') {
+    if (site.embed) site.embed = false; site.url = o.url || site.url; site.title = o.title ?? site.title; if (R?.sync.p && R.sync.p.url !== site.url) R.sync.player({ has: false }); paint(); }
   if (o.a === 'player' && R && site.url) {
-    if (o.ev && o.ev !== 'waiting' && o.ev !== 'playing' || o.blocked) note_(o.blocked ? 'BLOCKED' : `ev ${o.ev} t${(o.t || 0).toFixed(1)}/${Math.round(o.dur || 0)}${o.paused ? ' paused' : ''}${o.user ? ' user' : ''}${o.ad ? ' ad' : ''} rs${o.rs}`);
+    if (o.ev && o.ev !== 'waiting' && o.ev !== 'playing' || o.blocked) note_(o.blocked ? 'BLOCKED' : `ev ${o.ev} t${(o.t || 0).toFixed(1)}/${Math.round(o.dur || 0)}${o.paused ? ' paused' : ''}${o.user ? ' user' : ''}${o.ad ? ' ad' : ''} rs${o.rs}${o.src ? ' by ' + o.src : ''}`);
+    if (o.embedError) { const id = ytId(site.url); if (site.embed && id) { noEmbed.add(id); note_('embed refused'); const u = site.url; open(u); } return; }
     if (o.blocked) { R.sync.blocked = true; if (R.sync.matches() && R.sync.want) R.sync.commit({ playing: false, pos: R.sync.p.t }); return paint(); }
     const was = R.sync.matches(), had = !!R.sync.p, full = R.sync.p?.full; if (!o.paused) R.sync.blocked = false;
     if (o.ev === 'pause' && Date.now() - callAt < 6000) o.ev = null;
@@ -283,9 +293,10 @@ window.fromNative = o => {
   }
   if (o.a === 'wide') wide = o.on;
   if (o.a === 'crash') { flash('The site ran out of memory. Open it again.'); site.url = ''; R?.sync.player({ has: false }); setMode('lobby'); }
-  if (o.a === 'backKey') { if ($('settings').open) $('settings').close(); else if (!R) native({ a: 'exit' }); else if (mode === 'browse') native({ a: 'back' }); else if (mode === 'watch' && site.url) setMode('browse'); else if (R.call.on || R.M.size) flash('Use the exit button to leave the show.'); else leave(); }
+  if (o.a === 'backKey') { if ($('settings').open) $('settings').close(); else if (!R) native({ a: 'exit' }); else if (mode === 'browse') native({ a: 'back' }); else if (mode === 'watch' && site.url) $('nBrowse').click(); else if (R.call.on || R.M.size) flash('Use the exit button to leave the show.'); else leave(); }
   if (o.a === 'backEnd') $('bClose').click();
 };
+window.balconyLog = () => LOG.join('\n');
 if (T.expose) window.dbg = { get R() { return R; }, get mode() { return mode; } };
 home();
 native({ a: 'icons', sites: SITES.map(x => [x[0], x[1], STORE[x[0]] || 0]) });

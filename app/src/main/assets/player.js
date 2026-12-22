@@ -38,6 +38,14 @@
   // YouTube's phone site keeps its controls in a layer beside the video, so full-screening the video would lose them.
   // While watching, let the whole player (video and controls) fill our frame instead.
   const ytPhone = host === 'm.youtube.com' && window === top;
+  const ytEmbed = yt && /^\/embed\//.test(location.pathname);
+  if (yt && !ytEmbed && window !== top) return;          // YouTube's helper frames
+  let pausedBy = 0, pausedVia = '';
+  if (yt) {                                              // for problem reports: did the page pause, or the phone?
+    const pp = HTMLMediaElement.prototype.pause;
+    HTMLMediaElement.prototype.pause = function () { pausedBy = Date.now(); pausedVia = (new Error().stack || '').split('\n').slice(2, 6).map(l => (l.match(/at (\S+)/) || [])[1] || '?').join('<').slice(0, 90); return pp.call(this); };
+    setTimeout(function look() { if (ytEmbed) { if (document.querySelector('.ytp-error') && !(v && v.duration > 0)) return post({ embedError: true }); setTimeout(look, 1500); } }, 4000);
+  }
   let sheet = null;
   function ytFit() {
     if (!ytPhone || !document.documentElement) return;
@@ -82,7 +90,8 @@
     had = true;
     post({ has: true, ev: ev || null, t: e.currentTime, dur: isFinite(e.duration) ? e.duration : 0, live: !isFinite(e.duration),
       paused: e.paused, ended: e.ended, ad: isAd(e), stall: e.readyState < 3 && !e.ended, rs: e.readyState, seeking: e.seeking, user: Date.now() - touched < 1500, rate: e.playbackRate,
-      full: ytPhone || !!document.fullscreenElement });
+      src: ev === 'pause' ? (Date.now() - pausedBy < 250 ? 'page ' + pausedVia : 'phone') : undefined,
+      full: ytPhone || ytEmbed || !!document.fullscreenElement });
   }
   function nfPlayer() {
     const api = window.netflix.appContext.state.playerApp.getAPI().videoPlayer;
@@ -106,7 +115,7 @@
   };
   // While watching, the first tap on the movie makes it fill our frame (browsers need a real tap for this).
   addEventListener('click', ev => {
-    const e = v; if (!fit || !e || ytPhone || document.fullscreenElement || !ev.isTrusted) return;
+    const e = v; if (!fit || !e || ytPhone || ytEmbed || document.fullscreenElement || !ev.isTrusted) return;
     if (ev.target.closest?.('button,a,input,[role=button],[role=slider],[class*=progress],[class*=seek],[class*=control-icon]')) return;   // leave the player's own controls alone
     const r = e.getBoundingClientRect();
     if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) return;

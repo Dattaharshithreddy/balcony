@@ -163,6 +163,7 @@ class MainActivity : ComponentActivity() {
         when (o.optString("a")) {
             "layout" -> { mode = o.getString("mode"); if (mode == "home") side = false; relayout() }
             "open" -> open(o.getString("url"), o.optBoolean("desktop"))
+            "embed" -> embed(o.getString("id"), o.optInt("t"))
             "close" -> closeCinema()
             "back" -> cinema.let { if (fullView != null) closeFull() else if (it != null && it.canGoBack()) it.goBack() else toUi(JSONObject().put("a", "backEnd")) }
             "reload" -> cinema?.reload()
@@ -180,17 +181,32 @@ class MainActivity : ComponentActivity() {
     }
 
     // ---------- the streaming site ----------
+    /** YouTube's official embedded player. It wants to know which app is showing it, hence the package-name address. */
+    private fun embed(id: String, start: Int) {
+        if (!Regex("[\\w-]{6,15}").matches(id)) return
+        val w = cinemaView()
+        closeFull(); player = null
+        desktop(w, false)
+        val me = "https://$packageName"
+        w.loadDataWithBaseURL(me, """<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+            <style>html,body,iframe{margin:0;border:0;width:100%;height:100%;background:#000;overflow:hidden;display:block}</style>
+            <iframe src="https://www.youtube.com/embed/$id?autoplay=1&playsinline=1&enablejsapi=1&rel=0&start=$start&origin=$me&widget_referrer=$me" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>""", "text/html", "utf-8", null)
+        relayout()
+    }
+
     private fun open(url: String, desktop: Boolean) {
         if (!url.startsWith("https://")) return
         if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER) || !WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
             Toast.makeText(this, "Update Android System WebView from the Play Store, then try again.", Toast.LENGTH_LONG).show(); return
         }
-        val w = cinema ?: createCinema().also { cinema = it; stage.addView(it, 0, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT)) }
+        val w = cinemaView()
         closeFull(); player = null
         desktop(w, desktop)
         w.loadUrl(url)
         relayout()
     }
+
+    private fun cinemaView() = cinema ?: createCinema().also { cinema = it; stage.addView(it, 0, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT)) }
 
     private fun desktop(w: WebView, on: Boolean) {
         w.settings.userAgentString = if (!on) mobileUa else {
