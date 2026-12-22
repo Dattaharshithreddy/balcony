@@ -300,10 +300,11 @@ class MainActivity : ComponentActivity() {
     /** In landscape, a friend's message appears like a movie subtitle. */
     private fun showSubtitle(text: String) {
         subtitle.text = text
-        subtitle.animate().cancel()
         subtitle.alpha = 1f
-        subtitle.animate().alpha(0f).setStartDelay(4500).setDuration(400).start()
+        subtitle.removeCallbacks(hideSubtitle)
+        subtitle.postDelayed(hideSubtitle, 4800)          // a timer, so it also stays when phone animations are off
     }
+    private val hideSubtitle = Runnable { subtitle.alpha = 0f }
 
     private fun floatUp(emoji: String) {
         if (root.childCount > 40) return
