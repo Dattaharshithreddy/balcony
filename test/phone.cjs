@@ -18,7 +18,7 @@ const VID = `(()=>{const v=[...document.querySelectorAll('video')].sort((a,b)=>b
 const BAR = `({mode:document.body.dataset.mode,title:nTitle.textContent,state:nState.textContent,share:bShare.textContent,dis:bShare.disabled,seats:seats.innerText,who:tWho.textContent,note:note.innerText})`;
 const TIME = `()=>{const d=(r,o)=>{o.push(...r.querySelectorAll('video'));r.querySelectorAll('*').forEach(e=>e.shadowRoot&&d(e.shadowRoot,o));return o};const v=d(document,[])[0];return v?{t:+v.currentTime.toFixed(1),paused:v.paused,rate:v.playbackRate,vol:v.volume,w:v.videoWidth}:'no video'}`;
 const openUrl = u => ui(`url.value=${JSON.stringify(u)};urlForm.requestSubmit()`);
-process.on('exit', () => fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d -t 4000').split('\n').filter(l => /FATAL|AndroidRuntime|chromium|balcony|lowmem|DEBUG/.test(l)).slice(-250).join('\n')));
+process.on('exit', () => fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d -t 4000').split('\n').filter(l => /FATAL|AndroidRuntime|SiteIcons|chromium|balcony|lowmem|DEBUG/.test(l)).slice(-250).join('\n')));
 (async () => {
   log(sh('adb install -r app/build/outputs/apk/debug/app-debug.apk').trim());
   for (const p of ['CAMERA', 'RECORD_AUDIO']) sh(`adb shell pm grant com.harshith.balcony android.permission.${p}`);
@@ -35,7 +35,7 @@ process.on('exit', () => fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d
   await ui("Native.post(JSON.stringify({a:'layout',mode:'lobby'}))"); await alive('native layout'); await ui("Native.post(JSON.stringify({a:'keep',on:true}))"); await alive('keep on');
   await ui(`document.getElementById('name').value='Harshith'`); log('create', await ui('create.click()')); await sleep(6000); log('step room ->', sh('adb get-state').trim() || 'DEAD');
   if (await ui('1') !== 1) process.exit(1);
-  const code = await ui('tCode.textContent'); log('room', code, await ui(BAR)); await sleep(12000); log('icons', await ui("[...document.querySelectorAll('.site')].map(e=>e.dataset.n+':'+(e.querySelector('img')?.naturalWidth||'none')).join(' ')")); shot('lobby'); await ui("document.querySelectorAll('.rail').forEach(r=>r.scrollLeft=9999);lobby.scrollTop=9999"); await sleep(800); shot('lobby-end');
+  const code = await ui('tCode.textContent'); log('room', code, await ui(BAR)); await sleep(30000); log('icons', await ui("[...document.querySelectorAll('.site')].map(e=>e.dataset.n+':'+(e.querySelector('img')?.naturalWidth||'none')).join(' ')")); shot('lobby'); await ui("document.querySelectorAll('.rail').forEach(r=>r.scrollLeft=9999);lobby.scrollTop=9999"); await sleep(800); shot('lobby-end');
   // second person, desktop Chrome, same screens, over the real relays
   const mt = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
   http.createServer((q, r) => { const f = A + q.url.split('?')[0]; fs.existsSync(f) ? (r.setHeader('content-type', mt[path.extname(f)] || ''), fs.createReadStream(f).pipe(r)) : (r.statusCode = 404, r.end()); }).listen(8090);
