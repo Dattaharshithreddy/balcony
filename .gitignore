@@ -2,3 +2,6 @@
 build/
 local.properties
 .idea/
+test/node_modules/
+test/out/
+test/package*.json
