@@ -2,7 +2,7 @@
 const { execSync } = require('child_process'), fs = require('fs'), http = require('http'), path = require('path');
 const WS = require('ws'), { chromium } = require('playwright');
 const OUT = __dirname + '/out', A = __dirname + '/../app/src/main/assets'; fs.mkdirSync(OUT, { recursive: true });
-const sh = c => { try { return execSync(c, { encoding: 'utf8', maxBuffer: 1e8 }); } catch (e) { log('ERR', c.slice(0, 90), String(e.stderr || e.message).slice(0, 300)); return ''; } };
+const sh = c => { try { return execSync(c, { encoding: 'utf8', timeout: 45000, maxBuffer: 1e8 }); } catch (e) { log('ERR', c.slice(0, 90), String(e.stderr || e.message).slice(0, 300)); return ''; } };
 const sleep = t => new Promise(r => setTimeout(r, t));
 const log = (...a) => { const s = a.map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(' '); console.log(s); fs.appendFileSync(OUT + '/log.txt', s + '\n'); };
 let n = 0; const shot = x => sh(`adb exec-out screencap -p > ${OUT}/${++n}-${x}.png`);
