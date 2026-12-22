@@ -37,7 +37,7 @@ process.on('exit', () => fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d
   if (await ui('1') !== 1) process.exit(1);
   const code = await ui('tCode.textContent'); log('room', code, await ui(BAR)); shot('lobby');
   // second person, desktop Chrome, same screens, over the real relays
-  const mt = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
+  const mt = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
   http.createServer((q, r) => { const f = A + q.url.split('?')[0]; fs.existsSync(f) ? (r.setHeader('content-type', mt[path.extname(f)] || ''), fs.createReadStream(f).pipe(r)) : (r.statusCode = 404, r.end()); }).listen(8090);
   const br = await chromium.launch({ args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required'] });
   const f = await (await br.newContext({ viewport: { width: 393, height: 800 } })).newPage(); f.on('pageerror', e => log('friend error', e.message));

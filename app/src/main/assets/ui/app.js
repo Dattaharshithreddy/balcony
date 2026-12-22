@@ -17,11 +17,12 @@ const I = {
 const ico = (id, n) => { if ($(id).dataset.i !== n) { $(id).dataset.i = n; $(id).innerHTML = `<svg viewBox="0 0 24 24">${I[n]}</svg>`; } };
 for (const [id, n] of Object.entries({ bClose: 'close', bBack: 'back', bDesk: 'desk', bReload: 'reload', nBrowse: 'browse', nFull: 'full', nPlay: 'play', cVoice: 'phone', cVideo: 'cam', cEnd: 'close', gear: 'gear', leave: 'exit', sendB: 'send' })) ico(id, n);
 
-const SITES = [ // desktop: sites whose phone page only pushes you to their own app
-  ['YouTube', 'https://m.youtube.com', '#e0433f'], ['Netflix', 'https://www.netflix.com/browse', '#c4122a', 1], ['Prime Video', 'https://www.primevideo.com', '#3fa3dc', 1], ['JioHotstar', 'https://www.hotstar.com/in', '#7a5cff'],
-  ['ZEE5', 'https://www.zee5.com', '#a14bd8'], ['SonyLIV', 'https://www.sonyliv.com', '#f0a63a'], ['aha', 'https://www.aha.video', '#ff6b2c'], ['Sun NXT', 'https://www.sunnxt.com', '#f5c53b'],
-  ['ETV Win', 'https://www.etvwin.com', '#35b27a'], ['MX Player', 'https://www.mxplayer.in', '#3d86f0'], ['Crunchyroll', 'https://www.crunchyroll.com', '#f47521'], ['Archive', 'https://archive.org/details/feature_films', '#9aa7a5']];
-const COLORS = ['#b8425f', '#3f7f86', '#a86a2a', '#5a68b5', '#5f8a45', '#8b4fa0'];
+const SITES = [ // name, address, card colours, row, desktop (sites whose phone page only pushes you to their own app)
+  ['YouTube', 'https://m.youtube.com', '#ff4b4b,#8f1239', 0], ['Netflix', 'https://www.netflix.com/browse', '#d3152c,#3d0610', 0, 1], ['Prime Video', 'https://www.primevideo.com', '#1f8fff,#0b2a5e', 0, 1], ['JioHotstar', 'https://www.hotstar.com/in', '#5a5cff,#8b1e7d', 0],
+  ['aha', 'https://www.aha.video', '#ff7a2f,#7a1f0c', 1], ['ETV Win', 'https://www.etvwin.com', '#19b27a,#07423f', 1], ['Sun NXT', 'https://www.sunnxt.com', '#f4a51c,#8a2b0a', 1], ['ZEE5', 'https://www.zee5.com', '#a645e8,#34106b', 1],
+  ['SonyLIV', 'https://www.sonyliv.com', '#e59a2c,#4a2468', 2], ['MX Player', 'https://www.mxplayer.in', '#3b82f6,#14255c', 2], ['Crunchyroll', 'https://www.crunchyroll.com', '#f9812a,#6d250a', 2], ['Archive', 'https://archive.org/details/feature_films', '#7c8aa5,#28324a', 2]];
+const ROWS = ['Popular', 'Telugu and South Indian', 'More to watch'];
+const COLORS = ['#c2407a', '#2f7fd6', '#b8622c', '#6a5be0', '#1f8f7a', '#9a45c4'];
 const color = id => COLORS[[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
 const mmss = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s % 60).padStart(2, '0'); };
 
@@ -38,7 +39,7 @@ function home() {
 }
 const needName = () => { const n = $('name').value.trim(); $('homeErr').textContent = n ? '' : 'Add your name first.'; if (!n) $('name').focus(); return n; };
 $('create').onclick = () => needName() && enter(newCode());
-$('join').onclick = () => { if (!needName()) return; const c = parseCode($('code').value); c ? enter(c) : $('homeErr').textContent = "That isn't a full ticket code. It looks like ABCD-2345."; };
+$('join').onclick = () => { if (!needName()) return; const c = parseCode($('code').value); c ? enter(c) : $('homeErr').textContent = "That code isn't complete. It looks like ABCD-2345."; };
 $('code').onkeydown = e => e.key === 'Enter' && $('join').click();
 
 /* ---------- room ---------- */
@@ -54,13 +55,13 @@ async function enter(code) {
     player: c => native({ a: 'player', ...c }), busy: () => { presence(); paint(); } });
   R.call = new Call(id, { signal: (d, to) => net.send('rtc', d, to), change: () => { presence(); paint(); }, peers: () => online().filter(m => m.call).map(m => m.id) },
     () => S.turn ? [...STUN, { urls: S.turn, username: S.tu, credential: S.tp }] : STUN);
-  document.body.dataset.view = 'room'; $('chat').replaceChildren(); $('tCode').textContent = pretty(code); bars(code);
+  document.body.dataset.view = 'room'; $('chat').replaceChildren(); $('tCode').textContent = pretty(code);
   setMode('lobby'); native({ a: 'keep', on: true });
   const see = (d, f) => {
     const isNew = !M.has(f), m = M.get(f) || {};
     Object.assign(m, { name: String(d.name || 'Friend').slice(0, 18), busy: d.busy || null, call: !!d.call, cam: !!d.cam, mic: d.mic !== false, key: d.key || '', at: Date.now() });
     M.set(f, m);
-    if (isNew) sys(m.name + ' took a seat');
+    if (isNew) sys(m.name + ' joined');
     R.call.refresh(); paint();
     return isNew;
   };
@@ -107,7 +108,7 @@ function leave() {
 
 /* ---------- choosing a movie ---------- */
 function open(url, desktop) { site = { url, title: '', desktop: !!desktop }; native({ a: 'open', url, desktop: !!desktop }); setMode('browse'); }
-const deskFor = url => !!SITES.find(s => s[3] && titleKey(s[1]).split('/')[0] === titleKey(url).split(/[/:]/)[0]) || /^(nf|pv):/.test(titleKey(url));
+const deskFor = url => !!SITES.find(s => s[4] && titleKey(s[1]).split('/')[0] === titleKey(url).split(/[/:]/)[0]) || /^(nf|pv):/.test(titleKey(url));
 function follow() { const s = R?.sync.s; if (!s?.url) return; open(s.url, deskFor(s.url)); }
 function picked(who) {
   const s = R.sync.s; if (!s) return;
@@ -115,7 +116,11 @@ function picked(who) {
   if (!R.sync.matches() && S.follow && isKnown(s.url)) follow();
   paint();
 }
-for (const [n, u, c, d] of SITES) { const b = document.createElement('button'); b.className = 'site'; b.textContent = n; b.style.setProperty('--c', c); b.onclick = () => open(u, d); $('sites').append(b); }
+ROWS.forEach((title, i) => {
+  const h = document.createElement('h2'), rail = document.createElement('div'); h.textContent = title; rail.className = 'rail';
+  for (const [n, u, c, r, d] of SITES) if (r === i) { const b = document.createElement('button'), x = document.createElement('b'); b.className = 'site'; x.textContent = n; b.append(x); b.style.setProperty('--g', c); b.onclick = () => open(u, d); rail.append(b); }
+  $('sites').append(h, rail);
+});
 $('urlForm').onsubmit = e => {
   e.preventDefault(); let u = $('url').value.trim(); if (!u) return;
   const link = u.match(/https?:\/\/\S+/); u = link ? link[0].replace(/^http:/, 'https:') : /^[^\s]+\.[a-z]{2,}(\/\S*)?$/i.test(u) ? 'https://' + u : 'https://m.youtube.com/results?search_query=' + encodeURIComponent(u);
@@ -134,7 +139,7 @@ $('nPlay').onclick = () => R.sync.toggle();
 $('nBackw').onclick = () => R.sync.seek(R.sync.target() - 10);
 $('nFwd').onclick = () => R.sync.seek(R.sync.target() + 10);
 let dragging = false;
-$('nSeek').oninput = () => { dragging = true; $('nT').textContent = mmss($('nSeek').value / 1000 * R.sync.s.dur); };
+$('nSeek').oninput = () => { dragging = true; fill(); $('nT').textContent = mmss($('nSeek').value / 1000 * R.sync.s.dur); };
 $('nSeek').onchange = () => { dragging = false; R.sync.seek($('nSeek').value / 1000 * R.sync.s.dur); };
 
 /* ---------- calls ---------- */
@@ -169,7 +174,8 @@ $('sayForm').onsubmit = e => {
   e.preventDefault(); const x = $('say').value.trim(); if (!x || !R) return; $('say').value = '';
   const at = R.sync.matches() ? Math.round(R.sync.target()) : null; say({ n: R.name, f: R.id, x, at }); R.net.send('chat', { x, at });
 };
-$('tShare').onclick = () => native({ a: 'share', text: `Movie tonight? 🎟️ Open the Balcony app and join with this ticket: ${pretty(R.code)}` });
+const invite = () => R && native({ a: 'share', text: `Movie tonight? 🍿 Open the Balcony app and paste this code to join me: ${pretty(R.code)}` });
+$('tShare').onclick = invite;
 $('leave').onclick = leave;
 
 /* ---------- settings ---------- */
@@ -177,7 +183,6 @@ $('gear').onclick = () => { $('sDuck').checked = S.duck; $('sFollow').checked = 
 $('settings').onclose = () => { Object.assign(S, { duck: $('sDuck').checked, follow: $('sFollow').checked, turn: /^turns?:/.test($('sTurn').value.trim()) ? $('sTurn').value.trim() : '', tu: $('sTu').value, tp: $('sTp').value }); store.set('settings', S); };
 
 /* ---------- painting ---------- */
-function bars(code) { let x = 0; const g = []; for (const ch of code + code) { const n = ch.charCodeAt(0), a = 1 + n % 3, b = 1 + (n >> 2) % 3; g.push(`#42101f ${x}px ${x + a}px,#0000 ${x + a}px ${x + a + b}px`); x += a + b; } $('tBars').style.background = `linear-gradient(90deg,${g.join(',')})`; $('tBars').style.width = Math.min(84, x) + 'px'; }
 let flashT = 0, flashMsg = '';
 function flash(m) { flashMsg = m; clearTimeout(flashT); flashT = setTimeout(() => { flashMsg = ''; paint(); }, 3500); paint(); }
 function seatEl(id, me) {
@@ -204,8 +209,12 @@ function draw() {
     const pc = call.pcs.get(m.id), tag = pc && pc.state !== 'connected' ? (pc.state === 'failed' ? 'No link' : 'Calling') : BUSY[m.busy] || (m.call && !m.mic ? 'Muted' : m.call && !call.on ? 'On call' : '');
     seat(m.id, m.name, false, pc?.stream, m.cam, tag);
   }
-  if (!list.length) { const e = seatEl('empty'); e.className = 'seat empty'; e.querySelector('.bk').style.background = ''; e.querySelector('u').textContent = '+'; e.querySelector('span').textContent = 'Free'; }
-  $('tWho').textContent = !R.net.up ? 'Opening the hall…' : list.length ? `${list.length + 1} seated` : 'Waiting for your friend';
+  if (!list.length) {
+    const e = seatEl('empty'); e.className = 'seat empty'; e.querySelector('.bk').style.background = ''; e.querySelector('u').textContent = '+'; e.querySelector('span').textContent = 'Invite';
+    e.setAttribute('role', 'button'); e.setAttribute('aria-label', 'Invite a friend'); e.onclick = invite;
+  }
+  document.body.dataset.alone = list.length ? 'no' : 'yes';
+  $('tWho').textContent = !R.net.up ? 'Opening your room…' : list.length ? `${list.length + 1} watching together` : 'Your room is ready. Invite a friend with this code';
   ico('cVoice', call.on ? (call.mic ? 'mic' : 'mute') : 'phone'); $('cVoice').classList.toggle('on', call.on && call.mic); $('cVideo').classList.toggle('on', call.cam);
   $('cVoice').setAttribute('aria-label', call.on ? (call.mic ? 'Mute' : 'Unmute') : 'Voice call');
   $('cEnd').hidden = !call.on; $('cEnd').classList.add('end'); $('gear').hidden = $('leave').hidden = call.on && mode === 'watch';
@@ -213,7 +222,7 @@ function draw() {
   // browse bar
   const p = sync.p; let h = ''; try { h = new URL(site.url).hostname.replace(/^(www|m)\./, ''); } catch {}
   $('bTitle').textContent = site.title || h; $('bHint').textContent = h; $('bDesk').classList.toggle('on', site.desktop);
-  $('bShare').disabled = !p; $('bShare').textContent = !p ? 'Find a movie and press play' : on ? 'Playing for everyone. Back to seats' : 'Watch this together';
+  $('bShare').disabled = !p; $('bShare').textContent = !p ? 'Find a movie and press play' : on ? 'Playing for everyone. Back to movie' : 'Watch this together';
   if (on) $('bShare').onclick = () => setMode('watch'); else $('bShare').onclick = shareNow;
   // now bar
   $('nowbar').style.display = s ? '' : 'none';
@@ -221,7 +230,7 @@ function draw() {
     $('nTitle').textContent = s.title;
     const waiters = [sync.busy && 'you', ...list.filter(m => m.busy).map(m => m.name)].filter(Boolean);
     $('nState').textContent = !on ? 'Not open on your phone yet' : s.held ? `Waiting for ${waiters.join(' and ') || 'everyone'}${sync.busy === 'ad' || list.some(m => m.busy === 'ad') ? ' (ad)' : ''}` : s.playing ? 'In sync' : 'Paused for everyone';
-    $('nState').style.color = s.held ? 'var(--torch)' : ''; ico('nPlay', sync.want ? 'pause' : 'play'); $('nSeek').disabled = s.live || !s.dur;
+    $('nState').style.color = s.held ? 'var(--gold)' : ''; ico('nPlay', sync.want ? 'pause' : 'play'); $('nSeek').disabled = s.live || !s.dur;
   }
   // one note at a time, most useful first
   let n = '', act = null, wait = false;
@@ -235,7 +244,8 @@ function draw() {
   paintTime();
 }
 const shareNow = $('bShare').onclick;
-function paintTime() { const s = R?.sync.s; if (!s || dragging) return; const t = R.sync.target(); $('nT').textContent = mmss(t); $('nD').textContent = s.live ? 'Live' : mmss(s.dur); $('nSeek').value = s.dur ? t / s.dur * 1000 : 0; }
+const fill = () => $('nSeek').style.setProperty('--p', $('nSeek').value / 10 + '%');
+function paintTime() { const s = R?.sync.s; if (!s || dragging) return; const t = R.sync.target(); $('nT').textContent = mmss(t); $('nD').textContent = s.live ? 'Live' : mmss(s.dur); $('nSeek').value = s.dur ? t / s.dur * 1000 : 0; fill(); }
 
 /* ---------- messages from the phone side ---------- */
 window.fromNative = o => {

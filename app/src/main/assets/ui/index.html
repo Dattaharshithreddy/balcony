@@ -2,15 +2,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Balcony</title><link rel="stylesheet" href="style.css"></head><body data-view="home">
 <main id="home">
-  <div class="marquee" aria-hidden="true"><i></i><i></i></div>
-  <h1>Balcony</h1>
-  <p class="lede">Two phones, two cities, one movie.</p>
-  <label class="field"><span>Your name</span><input id="name" maxlength="18" autocomplete="off" placeholder="So friends know who's here"></label>
-  <button id="create" class="stub big">Book a show</button>
-  <div class="or">or join with your friend's ticket</div>
-  <div class="join"><input id="code" maxlength="400" placeholder="ABCD-2345" autocomplete="off" autocapitalize="characters" aria-label="Ticket code"><button id="join" class="btn">Join</button></div>
-  <p id="homeErr" class="err" role="alert"></p>
-  <div id="recent"></div>
+  <div class="hero"><img src="scene.svg" alt=""><div class="fade"></div></div>
+  <div class="intro">
+    <h1>Balcony</h1>
+    <p class="lede">Watch movies with your favourite people, wherever they are.</p>
+    <label class="field"><span>Your name</span><input id="name" maxlength="18" autocomplete="off" placeholder="What friends call you"></label>
+    <button id="create" class="cta">Start watching together</button>
+    <div class="join"><input id="code" maxlength="400" placeholder="Have a code? Paste it here" autocomplete="off" autocapitalize="characters" aria-label="Room code"><button id="join" class="btn">Join</button></div>
+    <p id="homeErr" class="err" role="alert"></p>
+    <div id="recent"></div>
+  </div>
 </main>
 <main id="room">
   <section id="browsebar">
@@ -21,7 +22,7 @@
       <button class="ic" id="bDesk" aria-label="Desktop site"></button>
       <button class="ic" id="bReload" aria-label="Reload"></button>
     </div>
-    <button id="bShare" class="stub">Watch this together</button>
+    <button id="bShare" class="cta">Watch this together</button>
     <button id="bChat" class="peek"></button>
   </section>
   <section id="nowbar">
@@ -47,14 +48,15 @@
   </header>
   <div id="note" role="status"></div>
   <section id="lobby">
-    <div class="ticket"><div class="tl"><small>Admit your people</small><strong id="tCode"></strong><span id="tWho"></span></div>
-      <button id="tShare" class="tr"><i id="tBars" aria-hidden="true"></i><b>Send ticket</b></button></div>
-    <h2>What's playing tonight?</h2><div id="sites"></div>
-    <form id="urlForm"><input id="url" inputmode="url" placeholder="Any other site, or paste a link" autocomplete="off" autocapitalize="off"><button class="btn">Open</button></form>
+    <div class="hero"><img src="scene.svg" alt=""><div class="fade"></div>
+      <div class="card"><span id="tWho"></span><strong id="tCode"></strong>
+      <button id="tShare" class="cta">Invite a friend</button></div></div>
+    <div id="sites"></div>
+    <form id="urlForm"><input id="url" inputmode="url" placeholder="Search YouTube or paste a link" autocomplete="off" autocapitalize="off"><button class="btn">Open</button></form>
   </section>
   <section id="chat" aria-live="polite"></section>
   <footer id="foot"><div id="reacts"></div>
-    <form id="sayForm"><input id="say" maxlength="500" placeholder="Whisper something" autocomplete="off"><button class="ic" aria-label="Send" id="sendB"></button></form></footer>
+    <form id="sayForm"><input id="say" maxlength="500" placeholder="Say something" autocomplete="off"><button class="ic" aria-label="Send" id="sendB"></button></form></footer>
 </main>
 <dialog id="settings"><form method="dialog">
   <h2>Settings</h2>

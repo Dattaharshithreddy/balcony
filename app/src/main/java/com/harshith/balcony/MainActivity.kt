@@ -86,8 +86,8 @@ class MainActivity : ComponentActivity() {
             background = pill(0xB3000000.toInt(), 8)
         }
         chatButton = TextView(this).apply {
-            text = "Chat"; setTextColor(0xFF42101F.toInt()); textSize = 15f; gravity = Gravity.CENTER
-            background = pill(0xFFF5A9B9.toInt(), 22); setPadding(dp(16), 0, dp(16), 0); alpha = .85f
+            text = "Chat"; setTextColor(0xFFFFFFFF.toInt()); textSize = 15f; gravity = Gravity.CENTER
+            background = pill(0xE6232B45.toInt(), 22); setPadding(dp(16), 0, dp(16), 0); alpha = .85f
             setOnClickListener { side = !side; relayout() }
         }
         root.addView(stage); root.addView(ui)
@@ -324,5 +324,5 @@ class MainActivity : ComponentActivity() {
     override fun onStop() { super.onStop(); CookieManager.getInstance().flush(); player?.postMessage("{\"cmd\":\"pause\"}") }
     override fun onDestroy() { cinema?.destroy(); ui.destroy(); super.onDestroy() }
 
-    private companion object { const val HALL = 0xFF0F1B1C.toInt(); const val UI_HOST = "appassets.androidplatform.net" }
+    private companion object { const val HALL = 0xFF0A0D18.toInt(); const val UI_HOST = "appassets.androidplatform.net" }
 }

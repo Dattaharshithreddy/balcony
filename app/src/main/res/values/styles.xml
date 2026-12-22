@@ -1,5 +1,5 @@
 <resources>
-    <color name="hall">#0F1B1C</color>
+    <color name="hall">#0A0D18</color>
     <style name="App" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/hall</item>
         <item name="android:statusBarColor">@color/hall</item>
