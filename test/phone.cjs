@@ -44,7 +44,7 @@ process.on('exit', () => fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d
   await f.addInitScript(() => { window.sent = []; window.Native = { post: j => sent.push(JSON.parse(j)) }; });
   await f.goto('http://localhost:8090/ui/index.html'); await f.fill('#name', 'Friend'); await f.fill('#code', code); await f.click('#join'); await sleep(7000);
   log('friend joined?', await ui(BAR), '| friend sees:', await f.textContent('#seats'));
-  await f.fill('#say', 'Hello from the other phone'); await f.press('#say', 'Enter'); await sleep(2500); log('chat on phone:', await ui('chat.innerText'));
+  await f.fill('#say', 'Hello from the other phone'); await f.press('#say', 'Enter'); await sleep(2500); await ui("say.value='Reply from phone';sayForm.requestSubmit()"); await sleep(1500); log('chat on phone:', await ui('chat.innerText'), '| friend:', await f.evaluate(() => chat.innerText), '|', await ui('ver.textContent'), sh('adb shell date'));
   sh('adb shell settings put secure immersive_mode_confirmations confirmed');
   await openUrl('https://m.youtube.com/watch?v=aqz-KE-bpKQ'); await sleep(16000);
   const R = `Object.fromEntries(['#player-container-id','#player','#movie_player','#player-control-container','ytm-mobile-topbar-renderer','video'].map(q=>{const e=document.querySelector(q),r=e&&e.getBoundingClientRect();return [q,r&&[r.x,r.y,r.width,r.height].map(Math.round)]}).concat([['view',[innerWidth,innerHeight]],['cls',document.documentElement.className.includes('balcony-fit')]]))`;

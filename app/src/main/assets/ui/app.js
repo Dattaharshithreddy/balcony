@@ -170,7 +170,7 @@ function say(m) {
   R.log.push(m); if (R.log.length > 60) R.log.shift();
   const mine = m.f === R.id, d = document.createElement('div'); d.className = 'msg' + (mine ? ' me' : '');
   if (!mine) { const b = document.createElement('b'); b.textContent = m.n; b.style.color = `color-mix(in srgb, ${color(m.f)} 55%, white)`; d.append(b); }
-  d.append(m.x); const i = document.createElement('i'); i.textContent = clock(m.w) + (m.at ? ', at ' + mmss(m.at) + ' in the movie' : ''); d.append(i);
+  d.append(m.x); const i = document.createElement('i'); i.textContent = clock(m.w); d.append(i);
   add(d); $('bChat').textContent = (mine ? 'You' : m.n) + ': ' + m.x;
 }
 function sys(x) { const d = document.createElement('div'); d.className = 'msg sys'; d.textContent = x; add(d); $('bChat').textContent = x; }
@@ -256,6 +256,7 @@ function paintTime() { const s = R?.sync.s; if (!s || dragging) return; const t 
 
 /* ---------- messages from the phone side ---------- */
 window.fromNative = o => {
+  if (o.a === 'version') $('ver').textContent = 'Balcony ' + o.v;
   if (o.a === 'icon' && /^data:image\/png;base64,/.test(o.src)) {      // the service's own site icon, like a browser bookmark
     const c = [...document.querySelectorAll('.site')].find(e => e.dataset.n === o.n); if (!c) return;
     let i = c.querySelector('img'); if (!i) { i = document.createElement('img'); i.alt = ''; c.prepend(i); } i.src = o.src;
@@ -278,3 +279,4 @@ window.fromNative = o => {
 if (T.expose) window.dbg = { get R() { return R; }, get mode() { return mode; } };
 home();
 native({ a: 'icons', sites: SITES.map(x => [x[0], x[1], STORE[x[0]] || 0]) });
+native({ a: 'version' });

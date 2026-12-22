@@ -100,3 +100,4 @@ dialog::backdrop{background:#000a}dialog h2{font-size:21px;font-weight:650;margi
 details{padding:10px 0;color:var(--dim)}summary{color:var(--text)}details p{margin:8px 0}dialog details input{background:var(--bg);margin-top:8px}
 @media(max-height:430px){body[data-mode=watch] :is(#reacts,#note){display:none}body[data-call=on] .seat{width:62px}body[data-call=on] .seat .bk{height:60px}#top{padding-block:4px}#chat{min-height:40px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#ver{text-align:center;color:var(--dim);font-size:13px;margin-top:12px}
