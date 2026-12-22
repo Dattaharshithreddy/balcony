@@ -2,7 +2,7 @@
 const { execSync } = require('child_process'), fs = require('fs'), http = require('http'), path = require('path');
 const WS = require('ws'), { chromium } = require('playwright');
 const OUT = __dirname + '/out', A = __dirname + '/../app/src/main/assets'; fs.mkdirSync(OUT, { recursive: true });
-const sh = c => { try { return execSync(c, { encoding: 'utf8', maxBuffer: 1e8 }); } catch (e) { return 'ERR ' + e.message; } };
+const sh = c => { try { return execSync(c, { encoding: 'utf8', maxBuffer: 1e8 }); } catch (e) { log('ERR', c.slice(0, 90), String(e.stderr || e.message).slice(0, 300)); return ''; } };
 const sleep = t => new Promise(r => setTimeout(r, t));
 const log = (...a) => { const s = a.map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(' '); console.log(s); fs.appendFileSync(OUT + '/log.txt', s + '\n'); };
 let n = 0; const shot = x => sh(`adb exec-out screencap -p > ${OUT}/${++n}-${x}.png`);
@@ -17,12 +17,14 @@ const isUi = u => u.includes('appassets'), ui = x => ev(isUi, x), site = x => ev
 const VID = `(()=>{const v=[...document.querySelectorAll('video')].sort((a,b)=>b.clientWidth-a.clientWidth)[0];return v?{t:v.currentTime,d:v.duration,p:v.paused,m:v.muted,w:v.clientWidth,rs:v.readyState,full:!!document.fullscreenElement,url:location.href}:{none:1,url:location.href,title:document.title,text:document.body.innerText.slice(0,200)}})()`;
 const BAR = `({mode:document.body.dataset.mode,title:nTitle.textContent,state:nState.textContent,share:bShare.textContent,dis:bShare.disabled,seats:seats.innerText,who:tWho.textContent,note:note.innerText})`;
 const openUrl = u => ui(`url.value=${JSON.stringify(u)};urlForm.requestSubmit()`);
+process.on('exit', () => fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d -t 4000').split('\n').filter(l => /FATAL|AndroidRuntime|chromium|balcony|lowmem|DEBUG/.test(l)).slice(-250).join('\n')));
 (async () => {
   log(sh('adb install -r app/build/outputs/apk/debug/app-debug.apk').trim());
   for (const p of ['CAMERA', 'RECORD_AUDIO']) sh(`adb shell pm grant com.harshith.balcony android.permission.${p}`);
   log(sh('adb shell dumpsys package com.google.android.webview | grep versionName | head -1').trim());
   sh('adb logcat -c'); sh('adb shell am start -W -n com.harshith.balcony/.MainActivity'); await sleep(9000);
   sh(`adb forward tcp:9333 localabstract:webview_devtools_remote_${sh('adb shell pidof com.harshith.balcony').trim()}`);
+  log('devices', sh('adb devices').trim(), 'pages', (await pages()).map(p => p.type + ' ' + p.url));
   shot('home');
   await ui(`document.getElementById('name').value='Harshith';create.click()`); await sleep(6000);
   const code = await ui('tCode.textContent'); log('room', code, await ui(BAR)); shot('lobby');
@@ -54,6 +56,5 @@ const openUrl = u => ui(`url.value=${JSON.stringify(u)};urlForm.requestSubmit()`
     await ui(`document.querySelectorAll('.site')[${i}].click()`); await sleep(13000); log(tag, await site(`({url:location.href,title:document.title,text:document.body.innerText.replace(/\\s+/g,' ').slice(0,160)})`)); shot('site-' + tag);
   }
   log('alive', sh('adb shell pidof com.harshith.balcony').trim()); 
-  fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d').split('\n').filter(l => /FATAL|AndroidRuntime|chromium|balcony|cr_/.test(l)).slice(-250).join('\n'));
   await br.close(); process.exit(0);
 })().catch(e => { log('CRASH', e.stack); shot('crash'); process.exit(1); });
