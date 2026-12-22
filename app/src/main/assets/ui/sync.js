@@ -42,11 +42,11 @@ export class Sync {
   matches(p = this.p) { return !!(p && p.has && this.s && titleKey(p.url) === this.s.key); }
   // Nobody else here: the site's own player is in charge and we only follow it, so we can never fight it.
   get solo() { const n = this.now(); return this.matches() && !this.io.others().length && n - this.matchedAt > 6000 && n > (this.q.mine || 0); }
-  // A pause nobody asked for (the site or Android did it): start again, but give up after 3 in 15 s.
+  // A pause nobody asked for (the site or Android did it): start again at once. Stop only if it is a real fight.
   sysPause(now) {
-    const q = this.q; q.sys = (q.sys || []).filter(t => now - t < 15000); q.sys.push(now);
-    if (q.sys.length > 3) { q.sys = []; return false; }
-    q.resume = now + 250; return true;
+    const q = this.q; this.sys = (this.sys || []).filter(t => now - t < 60000); this.sys.push(now); this.io.change();
+    if (this.sys.filter(t => now - t < 4000).length > 3 || this.sys.length > 25) { this.sys.push(now); return false; }
+    q.resume = now + 150; return true;
   }
   follow(p, now) {
     const q = this.q, s = this.s; delete q.pause; delete q.jump;

@@ -1,7 +1,7 @@
 name: Try it on a phone
 on:
   push:
-    branches: [main, embed-test]
+    branches: [main]
 permissions:
   contents: write
 jobs:

@@ -50,12 +50,7 @@ process.on('exit', () => fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d
   const R = `Object.fromEntries(['#player-container-id','#player','#movie_player','#player-control-container','ytm-mobile-topbar-renderer','video'].map(q=>{const e=document.querySelector(q),r=e&&e.getBoundingClientRect();return [q,r&&[r.x,r.y,r.width,r.height].map(Math.round)]}).concat([['view',[innerWidth,innerHeight]],['cls',document.documentElement.className.includes('balcony-fit')]]))`;
   log('yt browse', await site(R)); await ui("Native.post(JSON.stringify({a:'layout',mode:'watch'}))"); await site("BalconyBridge.onmessage({data:JSON.stringify({cmd:'fit',on:true})})"); await sleep(2500);
   log('yt watch', await site(R)); shot('yt'); await site("BalconyBridge.onmessage({data:JSON.stringify({cmd:'fit',on:false})})"); await sleep(1000); log('yt off', await site(R));
-  await f.evaluate(() => 0);
-  for (const id of ['aqz-KE-bpKQ', 'M7lc1UVf-VE']) {
-    await ui(`(()=>{const o=window.Native.post;})()`); await ui(`Native.post(JSON.stringify({a:'embed',id:'${id}',t:5}));Native.post(JSON.stringify({a:'layout',mode:'watch'}))`);
-    await sleep(15000); shot('embed-' + id); const w = []; for (let i = 0; i < 6; i++) { await sleep(5000); w.push(await ui("balconyLog().split('\\n').slice(-1)[0]")); } log('embed', id, w); shot('embed2-' + id);
-  }
-  log('embed log', await ui("balconyLog().split('\\n').slice(-30).join(' ; ')"));
+  await ui(`Native.post(JSON.stringify({a:'embed',id:'aqz-KE-bpKQ',t:5}));Native.post(JSON.stringify({a:'layout',mode:'watch'}))`); await sleep(12000); shot('embed');
   await openUrl('https://archive.org/embed/BigBuckBunny_124'); await sleep(15000); shot('film-open');
   sh('adb shell input tap 540 1050'); await sleep(9000); shot('film-playing'); log('film found', await ui(BAR));
   await ui('bShare.click()'); await sleep(4000); log('shared', await ui(BAR)); shot('film-watch');

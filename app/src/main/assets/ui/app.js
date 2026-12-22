@@ -194,7 +194,8 @@ $('leave').onclick = leave;
 
 /* ---------- settings ---------- */
 $('gear').onclick = () => { $('sDuck').checked = S.duck; $('sFollow').checked = S.follow; $('sTurn').value = S.turn; $('sTu').value = S.tu; $('sTp').value = S.tp; $('settings').showModal(); };
-$('report').onclick = e => { e.preventDefault(); let h = '-'; try { h = new URL(site.url).hostname; } catch {} native({ a: 'share', text: [$('ver').textContent, navigator.userAgent.match(/Android [^;)]+|Chrome\/\d+/g)?.join(' '), h + ' ' + mode, ...LOG].join('\n') }); };
+function report() { let h = '-'; try { h = new URL(site.url).hostname; } catch {} native({ a: 'share', text: [$('ver').textContent, navigator.userAgent.match(/Android [^;)]+|Chrome\/\d+/g)?.join(' '), h + ' ' + mode, ...LOG].join('\n') }); }
+$('report').onclick = e => { e.preventDefault(); report(); };
 $('settings').onclose = () => { Object.assign(S, { duck: $('sDuck').checked, follow: $('sFollow').checked, turn: /^turns?:/.test($('sTurn').value.trim()) ? $('sTurn').value.trim() : '', tu: $('sTu').value, tp: $('sTp').value }); store.set('settings', S); };
 
 /* ---------- painting ---------- */
@@ -254,6 +255,7 @@ function draw() {
   let n = '', act = null, wait = false;
   if (!R.net.up && R.net.key) { n = 'Reconnecting to your friends…'; wait = true; }
   else if (flashMsg) n = flashMsg;
+  else if (on && (sync.sys || []).filter(t => Date.now() - t < 60000).length >= 3) { n = 'This video keeps stopping by itself.'; act = ['Send report', report]; }
   else if (sync.blocked && on) n = 'Tap play inside the movie once to start.';
   else if (s && !on) { n = `Everyone's on “${s.title}”.`; act = ['Open it', follow]; }
   else if (on && !p.full && mode === 'watch') n = 'Tap the movie once to fill the screen.';
