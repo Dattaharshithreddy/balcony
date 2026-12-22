@@ -41,7 +41,7 @@
     if (!e) { if (had) { had = false; post({ has: false }); } return; }
     had = true;
     post({ has: true, ev: ev || null, t: e.currentTime, dur: isFinite(e.duration) ? e.duration : 0, live: !isFinite(e.duration),
-      paused: e.paused, ended: e.ended, ad: isAd(), stall: e.readyState < 3 && !e.ended, rate: e.playbackRate,
+      paused: e.paused, ended: e.ended, ad: isAd(), stall: e.readyState < 3 && !e.ended, rs: e.readyState, rate: e.playbackRate,
       full: !!document.fullscreenElement });
   }
   function nfPlayer() {

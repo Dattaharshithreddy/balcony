@@ -57,6 +57,11 @@ export class Call {
     const a = tr.find(t => t.receiver.track.kind === 'audio'), v = tr.find(t => t.receiver.track.kind === 'video');
     if (a) { a.direction = 'sendrecv'; a.sender.replaceTrack(this.track('audio')); }
     if (v) { v.direction = 'sendrecv'; v.sender.replaceTrack(this.track('video')); p.vs = v.sender; }
+    p.pc.addEventListener('connectionstatechange', () => p.pc.connectionState === 'connected' && this.cap(p));
+  }
+  cap(p) {                          // faces are small: leave the bandwidth to the movie
+    const s = p.vs, q = s?.getParameters(); if (!q?.encodings?.length) return;
+    q.encodings[0].maxBitrate = 300000; q.encodings[0].maxFramerate = 15; s.setParameters(q).catch(() => {});
   }
   async offer(p, id, restart) {
     try {

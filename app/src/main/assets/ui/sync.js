@@ -92,7 +92,7 @@ export class Sync {
     this.tick();
   }
   trackBusy(p, now) {
-    const q = this.q, why = p.ad ? 'ad' : p.stall ? 'loading' : null;
+    const q = this.q, why = p.ad ? 'ad' : p.stall || (this.busy === 'loading' && p.rs < 4) ? 'loading' : null;   // once waiting, wait for a real buffer
     if (!why) { delete q.why; delete q.gaveUp; if (this.busy) { q.freeAt = now; this.setBusy(null); } return; }
     if (q.why !== why) { q.why = why; q.since = now; }
     const age = now - q.since;
