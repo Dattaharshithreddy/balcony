@@ -16,14 +16,21 @@
   function ok(e) {
     if (!e.isConnected || !(e.duration > 0)) return false;
     if (yt) return ytWatch();
+    if (e === v) return true;              // keep following it through full-screen and rotation
     const r = e.getBoundingClientRect();
     if (r.width < innerWidth * 0.5) return false;
-    return e === v || (e.duration >= 60 && !e.muted);     // skips silent autoplay previews
+    return e.duration >= 60 && !e.muted;     // skips silent autoplay previews
   }
   let lastScan = 0;
   function pick() {
-    if (v && ok(v)) return v;
-    const n = Date.now(); if (n - lastScan < 900) return null; lastScan = n;
+    const n = Date.now(), keep = v && ok(v);
+    if (n - lastScan < 900) return keep ? v : null;
+    lastScan = n;
+    if (keep) {                            // switch only if ours is paused while another real video plays
+      const other = v.paused && document.querySelectorAll('video').length > 1 && [...document.querySelectorAll('video')].find(e => e !== v && !e.paused && ok(e));
+      if (other) { hook(other); v = other; }
+      return v;
+    }
     const c = vids().filter(ok).sort((a, b) => b.clientWidth * b.clientHeight - a.clientWidth * a.clientHeight)[0] || null;
     if (c && c !== v) hook(c);
     v = c; return c;

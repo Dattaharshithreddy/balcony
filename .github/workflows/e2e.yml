@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { n: 2, api: 34, emu: 10696886, gpu: guest }
+          - { n: 2, api: 35, emu: 12414864, gpu: swangle_indirect }
           - { n: 4, api: 35, emu: 12414864, gpu: swangle_indirect }
     steps:
       - uses: actions/checkout@v4
