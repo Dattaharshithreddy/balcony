@@ -40,7 +40,30 @@ export class Sync {
     return Math.max(0, s.dur ? Math.min(t, s.dur) : t);
   }
   matches(p = this.p) { return !!(p && p.has && this.s && titleKey(p.url) === this.s.key); }
+  // Nobody else here: the site's own player is in charge and we only follow it, so we can never fight it.
+  get solo() { const n = this.now(); return this.matches() && !this.io.others().length && n - this.matchedAt > 6000 && n > (this.q.mine || 0); }
+  // A pause nobody asked for (the site or Android did it): start again, but give up after 3 in 15 s.
+  sysPause(now) {
+    const q = this.q; q.sys = (q.sys || []).filter(t => now - t < 15000); q.sys.push(now);
+    if (q.sys.length > 3) { q.sys = []; return false; }
+    q.resume = now + 250; return true;
+  }
+  follow(p, now) {
+    const q = this.q, s = this.s; delete q.pause; delete q.jump;
+    this.setBusy(p.ad ? 'ad' : null); this.setRate(1);
+    if (p.ad) { delete q.resume; if (!s.held) this.commit({ held: true, playing: true }); return; }
+    if (p.ev === 'play' || (p.ev === 'pause' && p.user)) delete q.resume;
+    else if (p.ev === 'pause' && !p.ended && !p.seeking && s.playing) this.sysPause(now);
+    if (s.held && s.playing && p.paused && !p.user) q.resume = q.resume || now;       // we were waiting for a friend who has gone, or for an ad
+    const playing = !p.paused || !!q.resume;
+    if (s.held || s.playing !== playing || Math.abs(p.t - this.target()) > 0.7) {
+      const flip = s.held || s.playing !== playing;
+      this.s = { ...s, held: false, playing, pos: p.t, at: now, ver: s.ver + 1, by: this.id };
+      if (flip) this.io.change();
+    }
+  }
   commit(patch) {
+    this.io.log?.('set ' + JSON.stringify(patch));
     this.s = { ...this.s, pos: this.target(), ...patch, at: this.now(), ver: (this.s?.ver || 0) + 1, by: this.id };
     this.io.send(this.wire()); this.io.change();
   }
@@ -64,8 +87,8 @@ export class Sync {
     return fresh;
   }
   // Buttons in our own bar
-  toggle() { if (this.s) this.commit({ playing: !(this.want), held: false }); this.tick(); }
-  seek(t) { if (this.s && !this.s.live) this.commit({ pos: Math.max(0, this.s.dur ? Math.min(t, this.s.dur - 1) : t), held: false }); this.tick(); }
+  toggle() { if (this.s) { this.q.mine = this.now() + 2500; delete this.q.resume; this.commit({ playing: !(this.want), held: false }); } this.tick(); }
+  seek(t) { if (this.s && !this.s.live) this.q.mine = this.now() + 5000, this.commit({ pos: Math.max(0, this.s.dur ? Math.min(t, this.s.dur - 1) : t), held: false }); this.tick(); }
 
   player(p) {
     const was = this.matches(), now = this.now();
@@ -81,15 +104,16 @@ export class Sync {
     if (p.ad) { delete this.q.pause; delete this.q.jump; if (p.ev === 'pause' && p.user) this.q.adStop = true; if (!p.paused) this.q.adStop = false; }
     if (!this.want || p.ad || (!p.paused && this.q.lastT !== p.t)) this.q.moved = now;
     this.q.lastT = p.t;
+    if (this.solo) { this.follow(p, now); this.tick(); return; }
     this.trackBusy(p, now);
     const settled = now - this.matchedAt > 4000 && !this.busy && now - (this.q.freeAt || 0) > 2000;
     // p.user: the viewer touched the page just before this event, so it is certainly a person's choice.
     const q = this.q, ours = now < (q.cmdSeek || 0) && Math.abs(p.t - q.seekTo) < 6;
     if (!p.ad && !p.ended && !this.s.live && (p.ev === 'seeking' || p.ev === 'seeked') && !ours && (p.user || settled)) q.jump = { t: p.t, at: now };
     if (!p.ad && !p.ended && (p.user || settled)) {
-      if (p.ev === 'pause' && this.want && !p.seeking) q.pause = now + 400;
+      if (p.ev === 'pause' && this.want && !p.seeking) { if (p.user || !this.sysPause(now)) q.pause = now + 400; }
       if (p.ev === 'play') {
-        delete q.pause;
+        delete q.pause; delete q.resume;
         if (!this.want && (p.user || now > (q.cmdPlay || 0))) { if (this.busy) { q.gaveUp = true; this.setBusy(null); } this.commit({ playing: true, held: false, pos: q.jump ? q.jump.t : p.t }); }
       }
     }
@@ -127,6 +151,8 @@ export class Sync {
   tick() {
     const now = this.now(), s = this.s, p = this.p, q = this.q;
     if (!s) return;
+    if (q.resume && now >= q.resume) { delete q.resume; if (p && p.paused && !p.ad && !p.ended && this.want && this.matches()) { q.cmdPlay = now + 900; this.io.log?.('resume'); this.io.player({ cmd: 'play' }); } }
+    if (this.solo) return;
     // Everyone ready again: exactly one phone (lowest id) lifts the hold.
     if (s.held && now - s.at > 1200 && !this.busy) {
       const o = this.io.others();

@@ -88,13 +88,13 @@ class MainActivity : ComponentActivity() {
             background = pill(0xB3000000.toInt(), 8)
         }
         chatButton = TextView(this).apply {
-            text = "Chat"; setTextColor(0xFFFFFFFF.toInt()); textSize = 15f; gravity = Gravity.CENTER
-            background = pill(0xE6232B45.toInt(), 22); setPadding(dp(16), 0, dp(16), 0); alpha = .85f
+            text = "Chat"; setTextColor(0xFFFFFFFF.toInt()); textSize = 14f; gravity = Gravity.CENTER
+            background = pill(0xE6232B45.toInt(), 22); setPadding(dp(13), 0, dp(13), 0); alpha = .7f
             setOnClickListener { side = !side; relayout() }
         }
         root.addView(stage); root.addView(ui)
         root.addView(subtitle, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
-        root.addView(chatButton, FrameLayout.LayoutParams(WRAP_CONTENT, dp(44)))
+        root.addView(chatButton, FrameLayout.LayoutParams(WRAP_CONTENT, dp(38)))
         setContentView(root)
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val i = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime())
@@ -278,6 +278,7 @@ class MainActivity : ComponentActivity() {
             systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
             if (theatre) hide(WindowInsetsCompat.Type.systemBars()) else show(WindowInsetsCompat.Type.systemBars())
         }
+        root.setBackgroundColor(if (theatre) Color.BLACK else HALL)
         stage.visibility = if (movie) View.VISIBLE else View.GONE
         chatButton.visibility = if (theatre) View.VISIBLE else View.GONE
         if (theatre) {
@@ -286,7 +287,7 @@ class MainActivity : ComponentActivity() {
             place(ui, w - sw, 0, sw, h)
             ui.translationX = if (side) 0f else sw * 3f          // moved away, not hidden: calls and chat keep running
             chatButton.text = if (side) "Hide" else "Chat"
-            chatButton.layoutParams = (chatButton.layoutParams as FrameLayout.LayoutParams).apply { gravity = Gravity.TOP or Gravity.END; setMargins(0, dp(12), if (side) sw + dp(12) else dp(12), 0) }
+            chatButton.layoutParams = (chatButton.layoutParams as FrameLayout.LayoutParams).apply { gravity = Gravity.CENTER_VERTICAL or Gravity.END; setMargins(0, 0, (if (side) sw else 0) + dp(8), 0) }
         } else {
             ui.translationX = 0f
             val top = when { !movie -> 0; mode == "browse" -> maxOf(h - dp(148), h / 3); else -> minOf(w * 9 / 16, h / 2) }
@@ -326,7 +327,8 @@ class MainActivity : ComponentActivity() {
     private fun pill(color: Int, radius: Int) = GradientDrawable().apply { setColor(color); cornerRadius = dp(radius).toFloat() }
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
-    override fun onStop() { super.onStop(); CookieManager.getInstance().flush(); player?.postMessage("{\"cmd\":\"pause\"}") }
+    override fun onStart() { super.onStart(); if (::ui.isInitialized) toUi(JSONObject().put("a", "bg").put("on", false)) }
+    override fun onStop() { super.onStop(); toUi(JSONObject().put("a", "bg").put("on", true)); CookieManager.getInstance().flush(); player?.postMessage("{\"cmd\":\"pause\"}") }
     override fun onDestroy() { icons.close(); cinema?.destroy(); ui.destroy(); super.onDestroy() }
 
     private companion object { const val HALL = 0xFF0A0D18.toInt(); const val UI_HOST = "appassets.androidplatform.net" }

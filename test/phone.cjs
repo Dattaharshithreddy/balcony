@@ -66,7 +66,7 @@ process.on('exit', () => fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d
   for (let i = 0; i < 5; i++) { await sleep(2000); await st('in call ' + i); }
   log('film events', await site('evs'), 'friend audio paused?', await ui("[...document.querySelectorAll('.seat:not(.me) video')].map(v=>v.paused)"));
   await ui('nFull.click()'); await sleep(4000); await f.evaluate(() => { say.value = 'This scene!'; sayForm.requestSubmit(); document.querySelector('#reacts button').click(); }); await sleep(900); shot('landscape-subtitle');
-  const sz = sh('adb shell wm size').match(/(\d+)x(\d+)/); sh(`adb shell input tap ${+sz[2] - 180} 90`); await sleep(1500); shot('landscape-chat');
+  const sz = sh('adb shell wm size').match(/(\d+)x(\d+)/); sh(`adb shell input tap ${+sz[2] - 90} ${Math.round(+sz[1] / 2)}`); await sleep(1500); shot('landscape-chat');
   sh('adb shell input keyevent 4'); await sleep(800); sh('adb shell input keyevent 4'); await sleep(2500); shot('back-portrait');
   await ui('cEnd.click()'); await sleep(4000); await st('after call'); log('film events', await site('evs'));
   log('alive', sh('adb shell pidof com.harshith.balcony').trim()); 

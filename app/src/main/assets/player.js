@@ -95,9 +95,12 @@
     const e = pick(); if (!e) return;
     if (c.cmd === 'play' && e.paused) own.play = Date.now();
     if (c.cmd === 'pause' && !e.paused) own.pause = Date.now();
-    if (c.cmd === 'play') Promise.resolve(e.play()).catch(x => { if (x && x.name === 'NotAllowedError') post({ blocked: true }); });
-    if (c.cmd === 'pause') e.pause();
-    if (c.cmd === 'seek') { if (nf) { try { nfPlayer().seek(Math.round(c.t * 1000)); return; } catch (x) {} } e.currentTime = c.t; }
+    // On YouTube, ask its own player, so its buttons and state stay correct.
+    const mp = yt && document.getElementById('movie_player'), viaYt = (fn, ...x) => { try { if (mp && typeof mp[fn] === 'function') { mp[fn](...x); return true; } } catch (z) {} return false; };
+    const play = () => Promise.resolve(e.play()).catch(x => { if (x && x.name === 'NotAllowedError') post({ blocked: true }); });
+    if (c.cmd === 'play') { if (viaYt('playVideo')) setTimeout(() => { if (e.paused && own.want === 'play') play(); }, 500); else play(); own.want = 'play'; }
+    if (c.cmd === 'pause') { own.want = 'pause'; if (!viaYt('pauseVideo') || !e.paused) e.pause(); }
+    if (c.cmd === 'seek') { if (nf) { try { nfPlayer().seek(Math.round(c.t * 1000)); return; } catch (x) {} } if (!viaYt('seekTo', c.t, true)) e.currentTime = c.t; }
     if (c.cmd === 'rate') e.playbackRate = c.r;
     if (c.cmd === 'volume') e.volume = Math.max(0, Math.min(1, c.v));
   };

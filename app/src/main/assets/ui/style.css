@@ -101,3 +101,4 @@ details{padding:10px 0;color:var(--dim)}summary{color:var(--text)}details p{marg
 @media(max-height:430px){body[data-mode=watch] :is(#reacts,#note){display:none}body[data-call=on] .seat{width:62px}body[data-call=on] .seat .bk{height:60px}#top{padding-block:4px}#chat{min-height:40px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #ver{text-align:center;color:var(--dim);font-size:13px;margin-top:12px}
+#report{display:block;margin:16px auto 0;color:#9dbdff;padding:8px 14px;font-size:15px}

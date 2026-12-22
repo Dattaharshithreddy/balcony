@@ -27,6 +27,8 @@ const COLORS = ['#c2407a', '#2f7fd6', '#b8622c', '#6a5be0', '#1f8f7a', '#9a45c4'
 const color = id => COLORS[[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
 const mmss = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s % 60).padStart(2, '0'); };
 
+// A short technical log for problem reports: player events and decisions only, no messages, names or codes.
+const LOG = []; const note_ = x => { LOG.push(new Date().toISOString().slice(14, 23) + ' ' + x); if (LOG.length > 140) LOG.shift(); };
 let R = null;                       // current room
 let mode = 'lobby', site = { url: '', title: '', desktop: false }, wide = false;
 const setMode = m => { mode = m; document.body.dataset.mode = m; native({ a: 'layout', mode: m }); native({ a: 'player', cmd: 'fit', on: m === 'watch' }); paint(); };
@@ -53,7 +55,8 @@ async function enter(code) {
   R = { code, id, name, M, net, online, log: [], best: new Map(), timers: [] };
   R.sync = new Sync(id, {
     now: Date.now, send: d => net.send('state', d), others: online, change: () => paint(),
-    player: c => native({ a: 'player', ...c }), busy: () => { presence(); paint(); } });
+    log: note_,
+    player: c => { if (c.cmd !== 'rate') note_('cmd ' + c.cmd + (c.t != null ? ' ' + c.t.toFixed(1) : '')); native({ a: 'player', ...c }); }, busy: () => { presence(); paint(); } });
   R.call = new Call(id, { signal: (d, to) => net.send('rtc', d, to), change: () => { presence(); paint(); }, peers: () => online().filter(m => m.call).map(m => m.id) },
     () => S.turn ? [...STUN, { urls: S.turn, username: S.tu, credential: S.tp }] : STUN);
   document.body.dataset.view = 'room'; $('chat').replaceChildren(); $('tCode').textContent = pretty(code);
@@ -184,6 +187,7 @@ $('leave').onclick = leave;
 
 /* ---------- settings ---------- */
 $('gear').onclick = () => { $('sDuck').checked = S.duck; $('sFollow').checked = S.follow; $('sTurn').value = S.turn; $('sTu').value = S.tu; $('sTp').value = S.tp; $('settings').showModal(); };
+$('report').onclick = e => { e.preventDefault(); let h = '-'; try { h = new URL(site.url).hostname; } catch {} native({ a: 'share', text: [$('ver').textContent, navigator.userAgent.match(/Android [^;)]+|Chrome\/\d+/g)?.join(' '), h + ' ' + mode, ...LOG].join('\n') }); };
 $('settings').onclose = () => { Object.assign(S, { duck: $('sDuck').checked, follow: $('sFollow').checked, turn: /^turns?:/.test($('sTurn').value.trim()) ? $('sTurn').value.trim() : '', tu: $('sTu').value, tp: $('sTp').value }); store.set('settings', S); };
 
 /* ---------- painting ---------- */
@@ -263,6 +267,7 @@ window.fromNative = o => {
   }
   if (o.a === 'page') { site.url = o.url || site.url; site.title = o.title ?? site.title; if (R?.sync.p && R.sync.p.url !== site.url) R.sync.player({ has: false }); paint(); }
   if (o.a === 'player' && R && site.url) {
+    if (o.ev && o.ev !== 'waiting' && o.ev !== 'playing' || o.blocked) note_(o.blocked ? 'BLOCKED' : `ev ${o.ev} t${(o.t || 0).toFixed(1)}/${Math.round(o.dur || 0)}${o.paused ? ' paused' : ''}${o.user ? ' user' : ''}${o.ad ? ' ad' : ''} rs${o.rs}`);
     if (o.blocked) { R.sync.blocked = true; if (R.sync.matches() && R.sync.want) R.sync.commit({ playing: false, pos: R.sync.p.t }); return paint(); }
     const was = R.sync.matches(), had = !!R.sync.p, full = R.sync.p?.full; if (!o.paused) R.sync.blocked = false;
     if (o.ev === 'pause' && Date.now() - callAt < 6000) o.ev = null;
@@ -270,6 +275,11 @@ window.fromNative = o => {
     const is = R.sync.matches(); if (is && !was && mode === 'browse') setMode('watch');
     if (R.sync.adWas !== !!o.ad) { R.sync.adWas = !!o.ad; paint(); }
     if (is !== was || had !== !!o.has || full !== o.full) { if (vol !== 1) native({ a: 'player', cmd: 'volume', v: vol }); paint(); }
+  }
+  if (o.a === 'bg' && R) {                 // left the app: pause for everyone, and carry on when back
+    const y = R.sync; note_('background ' + o.on);
+    if (o.on && y.matches() && y.want) { R.away = true; y.q.mine = Date.now() + 4000; y.commit({ playing: false, held: false }); y.tick(); }
+    else if (!o.on && R.away) { R.away = false; y.q.mine = Date.now() + 4000; y.commit({ playing: true, held: false }); y.tick(); }
   }
   if (o.a === 'wide') wide = o.on;
   if (o.a === 'crash') { flash('The site ran out of memory. Open it again.'); site.url = ''; R?.sync.player({ has: false }); setMode('lobby'); }
