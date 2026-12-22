@@ -1,0 +1,97 @@
+Performing Streamed Install
+Success
+versionName=124.0.6367.219
+devices List of devices attached
+emulator-5554	device pages ["page https://appassets.androidplatform.net/assets/ui/index.html"]
+eval 2
+step devtools -> device
+https TypeError: Failed to fetch
+step fetch -> device
+wss open
+step wss -> device
+step room painted -> device
+step native layout -> device
+step keep on -> device
+create 
+step room -> device
+room 9MBC-CX5K {"mode":"lobby","title":"","state":"","share":"Find a movie and press play","dis":true,"seats":"H\nYou\n+\nInvite","who":"Your room is ready. Invite a friend with this code","note":""}
+icons YouTube:160 Netflix:160 Prime Video:160 JioHotstar:160 aha:160 ETV Win:160 Sun NXT:160 ZEE5:160 SonyLIV:160 MX Player:none Crunchyroll:160 Archive:160
+--------- beginning of main
+store YouTube = YouTube
+store Prime Video = Amazon Prime Video
+store Netflix = Netflix
+store JioHotstar = JioHotstar
+JioHotstar 512px
+Prime Video 512px
+store aha = aha - 100% Local Entertainment
+Netflix 512px
+YouTube 512px
+aha 512px
+store Sun NXT = Sun NXT - Live TV & Movies
+store ZEE5 = Zee 5
+store SonyLIV = Sony LIV
+Sun NXT 512px
+store ETV Win = ETV Win
+store MX Player in: org.json.JSONException: Index 0 out of range [0..0)
+ZEE5 512px
+ETV Win 512px
+SonyLIV 512px
+store MX Player us: org.json.JSONException: Index 0 out of range [0..0)
+store Crunchyroll = Crunchyroll
+Crunchyroll 512px
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+Archive 180px
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+MX Player not found, try 1
+store MX Player in: org.json.JSONException: Index 0 out of range [0..0)
+store MX Player us: org.json.JSONException: Index 0 out of range [0..0)
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+MX Player not found, try 2
+store MX Player in: org.json.JSONException: Index 0 out of range [0..0)
+store MX Player us: org.json.JSONException: Index 0 out of range [0..0)
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+MX Player not found, try 3
+store MX Player in: org.json.JSONException: Index 0 out of range [0..0)
+store MX Player us: org.json.JSONException: Index 0 out of range [0..0)
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+MX Player not found, try 4
+
+round icon test 160
+friend joined? {"mode":"lobby","title":"","state":"","share":"Find a movie and press play","dis":true,"seats":"H\nYou\nF\nFriend","who":"2 watching together","note":""} | friend sees: FYouHHarshith
+chat on phone: Friend joined
+FriendHello from the other phone
+5:03 PM
+Reply from phone
+5:04 PM | friend: Harshith joined
+Hello from the other phone
+5:03 PM
+HarshithReply from phone
+5:04 PM | Balcony 1.0.25 Tue Dec 22 17:04:01 UTC 2026
+
+yt browse {"#player-container-id":[0,48,412,0],"#player":[0,0,0,0],"#movie_player":[0,0,0,0],"#player-control-container":[0,48,412,0],"ytm-mobile-topbar-renderer":[0,0,412,48],"video":[0,0,0,0],"view":[412,694],"cls":false}
+yt watch {"#player-container-id":[0,0,412,232],"#player":[0,0,0,0],"#movie_player":[0,0,0,0],"#player-control-container":[0,0,412,232],"ytm-mobile-topbar-renderer":[0,0,0,0],"video":[0,0,0,0],"view":[412,232],"cls":true}
+yt off {"#player-container-id":[0,48,412,0],"#player":[0,0,0,0],"#movie_player":[0,0,0,0],"#player-control-container":[0,48,412,0],"ytm-mobile-topbar-renderer":[0,0,412,48],"video":[0,0,0,0],"view":[412,232],"cls":false}
+film found {"mode":"browse","title":"","state":"","share":"Watch this together","dis":false,"seats":"HYouFFriend","who":"2 watching together","note":""}
+shared {"mode":"watch","title":"Big Buck Bunny : Free Download, Borrow, and Streaming : Internet Archive","state":"In sync","share":"Playing for everyone. Back to movie","dis":false,"seats":"H\nYou\nF\nFriend","who":"2 watching together","note":"Tap the movie once to fill the screen."}
+friend told {"note":"Everyone's on “Big Buck Bunny : Free Download, Borrow, and Streaming : Internet Archive”.\nOpen it","title":"Big Buck Bunny : Free Download, Borrow, and Streaming : Internet Archive","time":"0:14"}
+playing {"t":"0:14","s":"In sync","btn":"pause"} real video {"t":14,"paused":false,"rate":1,"vol":0.9,"w":640}
+friend paused {"t":"0:15","s":"Paused for everyone","btn":"play"} real video {"t":15.5,"paused":true,"rate":1,"vol":0.9,"w":640}
+still paused {"t":"0:15","s":"Paused for everyone","btn":"play"} real video {"t":15.5,"paused":true,"rate":1,"vol":0.9,"w":640}
+friend played {"t":"0:19","s":"In sync","btn":"pause"} real video {"t":18.4,"paused":false,"rate":1,"vol":0.9,"w":640}
+friend +10 {"t":"0:32","s":"In sync","btn":"pause"} real video {"t":33.1,"paused":false,"rate":1.06,"vol":0.9,"w":640}
+5s later {"t":"0:38","s":"In sync","btn":"pause"} real video {"t":37.7,"paused":false,"rate":1.1,"vol":0.9,"w":640}
+tap to fill {"mode":"watch","title":"Big Buck Bunny : Free Download, Borrow, and Streaming : Internet Archive","state":"In sync","share":"Playing for everyone. Back to movie","dis":false,"seats":"H\nYou\nF\nFriend","who":"2 watching together","note":"Tap the movie once to fill the screen."}
+after tap {"t":"0:43","s":"In sync","btn":"pause"} real video {"t":41.9,"paused":false,"rate":1.1,"vol":0.9,"w":640}
+call {"mode":"watch","title":"Big Buck Bunny : Free Download, Borrow, and Streaming : Internet Archive","state":"In sync","share":"Playing for everyone. Back to movie","dis":false,"seats":"H\nYou\nF\nFriend","who":"2 watching together","note":""} [480,480] | friend [480,480]
+in call 0 {"t":"0:51","s":"In sync","btn":"pause"} real video {"t":52.5,"paused":false,"rate":1.06,"vol":1,"w":640}
+in call 1 {"t":"0:54","s":"In sync","btn":"pause"} real video {"t":55.3,"paused":false,"rate":1,"vol":1,"w":640}
+in call 2 {"t":"0:57","s":"In sync","btn":"pause"} real video {"t":57.9,"paused":false,"rate":1,"vol":1,"w":640}
+in call 3 {"t":"0:59","s":"In sync","btn":"pause"} real video {"t":60.6,"paused":false,"rate":1,"vol":1,"w":640}
+in call 4 {"t":"1:02","s":"In sync","btn":"pause"} real video {"t":63.2,"paused":false,"rate":1,"vol":1,"w":640}
+film events ["waiting@135705","pause@136077","play@136362","waiting@136363","playing@136384","waiting@137034","pause@137654","play@137968","waiting@137968","pause@139161","play@140576","playing@140576"] friend audio paused? [false]
+after call {"t":"1:22","s":"In sync","btn":"pause"} real video {"t":82,"paused":false,"rate":1,"vol":1,"w":640}
+film events ["waiting@135705","pause@136077","play@136362","waiting@136363","playing@136384","waiting@137034","pause@137654","play@137968","waiting@137968","pause@139161","play@140576","playing@140576","waiting@163844","pause@166140","play@168404","playing@168404","waiting@172150","pause@174177","play@175794","playing@175795","waiting@177919","waiting@178662","playing@179755","waiting@183672","waiting@185116","pause@186280"]
+alive 2744
