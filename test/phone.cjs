@@ -44,19 +44,19 @@ process.on('exit', () => fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d
   await f.goto('http://localhost:8090/ui/index.html'); await f.fill('#name', 'Friend'); await f.fill('#code', code); await f.click('#join'); await sleep(7000);
   log('friend joined?', await ui(BAR), '| friend sees:', await f.textContent('#seats'));
   await f.fill('#say', 'Hello from the other phone'); await f.press('#say', 'Enter'); await sleep(2500); log('chat on phone:', await ui('chat.innerText'));
-  for (const [tag, u] of [['archive', 'https://archive.org/details/night_of_the_living_dead'], ['youtube', 'https://m.youtube.com/watch?v=aqz-KE-bpKQ']]) {
+  for (const [tag, u] of [['youtube', 'https://m.youtube.com/watch?v=aqz-KE-bpKQ'], ['archive', 'https://archive.org/details/BigBuckBunny_124']]) {
     await openUrl(u); await sleep(16000);
     log(tag, 'page', await site(VID)); shot(tag + '-open');
     await site(`document.querySelector('video')&&document.querySelector('video').play()`); await sleep(9000);
     log(tag, 'playing', await site(VID), await ui(BAR));
     await ui('bShare.click()'); await sleep(4000); shot(tag + '-watch'); log(tag, 'shared', await ui(BAR), '| friend told to open:', await f.evaluate(() => sent.filter(o => o.a === 'open').pop()?.url || document.getElementById('note').innerText));
-    await f.click('#nPlay'); await sleep(2500); log(tag, 'after friend pauses', await site(VID));
-    await f.click('#nPlay'); await sleep(2500); await f.click('#nFwd'); await sleep(6000); log(tag, 'after friend plays and +10', await site(VID), await ui(BAR));
+    await f.evaluate(() => document.querySelector('#nPlay').click()); await sleep(2500); log(tag, 'after friend pauses', await site(VID));
+    await f.evaluate(() => document.querySelector('#nPlay').click()); await sleep(2500); await f.evaluate(() => document.querySelector('#nFwd').click()); await sleep(6000); log(tag, 'after friend plays and +10', await site(VID), await ui(BAR));
     sh('adb shell input tap 540 420'); await sleep(2500); log(tag, 'after tapping movie', await site(VID), await ui(BAR)); shot(tag + '-tap');
   }
-  await ui('cVideo.click()'); await f.click('#cVideo'); await sleep(8000);
+  await ui('cVideo.click()'); await f.evaluate(() => document.querySelector('#cVideo').click()); await sleep(8000);
   log('call', await ui(BAR), await ui(`[...document.querySelectorAll('.seat video')].map(v=>v.videoWidth)`), '| friend', await f.evaluate(() => [...document.querySelectorAll('.seat video')].map(v => v.videoWidth))); shot('call');
-  await ui('nFull.click()'); await sleep(4000); await f.fill('#say', 'This scene!'); await f.press('#say', 'Enter'); await f.click('#reacts button'); await sleep(900); shot('landscape-subtitle');
+  await ui('nFull.click()'); await sleep(4000); await f.evaluate(() => { say.value = 'This scene!'; sayForm.requestSubmit(); document.querySelector('#reacts button').click(); }); await sleep(900); shot('landscape-subtitle');
   const sz = sh('adb shell wm size').match(/(\d+)x(\d+)/); sh(`adb shell input tap ${+sz[2] - 180} 90`); await sleep(1500); shot('landscape-chat');
   sh('adb shell input keyevent 4'); await sleep(800); sh('adb shell input keyevent 4'); await sleep(2500); shot('back-portrait');
   for (const [tag, i] of [['netflix', 1], ['prime', 2], ['hotstar', 3], ['zee5', 4], ['sonyliv', 5], ['aha', 6], ['sunnxt', 7]]) {
