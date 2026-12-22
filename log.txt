@@ -1,0 +1,18 @@
+Performing Streamed Install
+Success
+versionName=113.0.5672.136
+devices List of devices attached
+emulator-5554	device pages ["page https://appassets.androidplatform.net/assets/ui/index.html"]
+eval 2
+step devtools -> device
+https TypeError: Failed to fetch
+step fetch -> device
+wss open
+step wss -> device
+step room painted -> device
+step native layout -> device
+step keep on -> device
+create 
+step room -> device
+ERR adb logcat -d -t 4000 - waiting for device -
+
