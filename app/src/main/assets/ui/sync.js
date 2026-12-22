@@ -1,0 +1,145 @@
+// Watch-together engine. No DOM, no network: callers feed it events, it decides.
+// Shared state = what the room should be seeing. Every phone steers its own player to it.
+export function titleKey(url) {
+  let u; try { u = new URL(url); } catch { return ''; }
+  const h = u.hostname.replace(/^(www|m|music)\./, ''), p = u.pathname;
+  let m;
+  if (h === 'youtube.com') {
+    const v = u.searchParams.get('v') || (p.match(/^\/(?:shorts|live|embed)\/([\w-]+)/) || [])[1];
+    return v ? 'yt:' + v : 'youtube.com' + p;
+  }
+  if (h === 'youtu.be') return 'yt:' + p.slice(1);
+  if (h === 'netflix.com' && (m = p.match(/\/watch\/(\d+)/))) return 'nf:' + m[1];
+  if (/primevideo\.com$/.test(h) && (m = p.match(/\/detail\/([A-Z0-9]+)/i))) return 'pv:' + m[1];
+  if (/hotstar\.com$/.test(h) && (m = p.match(/\/(\d{6,})(?:\/|$)/))) return 'hs:' + m[1];
+  return h + p.replace(/\/+$/, '');
+}
+const KNOWN = /(^|\.)(youtube\.com|netflix\.com|primevideo\.com|hotstar\.com|zee5\.com|sonyliv\.com|aha\.video|sunnxt\.com|etvwin\.com|mxplayer\.in|crunchyroll\.com)$/;
+export const isKnown = url => { try { const u = new URL(url); return u.protocol === 'https:' && KNOWN.test(u.hostname); } catch { return false; } };
+// What we send to friends: no query strings from streaming sites (they can carry account tokens).
+export function cleanUrl(url) {
+  try {
+    const u = new URL(url); if (u.protocol !== 'https:') return '';
+    const k = titleKey(url);
+    if (k.startsWith('yt:')) return 'https://m.youtube.com/watch?v=' + encodeURIComponent(k.slice(3));
+    u.hash = ''; u.username = u.password = ''; if (isKnown(url)) u.search = '';
+    return u.href;
+  } catch { return ''; }
+}
+const HARD = 2.5, SOFT = 0.35;
+const num = (v, d = 0) => Number.isFinite(v) ? v : d;
+
+export class Sync {
+  // io: {now, send(state), player(cmd), others()->[{id,busy}], busy(why|null), change()}
+  constructor(id, io) { Object.assign(this, { id, io, s: null, p: null, busy: null, q: {}, matchedAt: 0, rate: 1 }); }
+  now() { return this.io.now(); }
+  get want() { return !!this.s && this.s.playing && !this.s.held; }
+  target() {
+    const s = this.s; if (!s) return 0;
+    const t = s.pos + (this.want ? (this.now() - s.at) / 1000 : 0);
+    return Math.max(0, s.dur ? Math.min(t, s.dur) : t);
+  }
+  matches(p = this.p) { return !!(p && p.has && this.s && titleKey(p.url) === this.s.key); }
+  commit(patch) {
+    this.s = { ...this.s, pos: this.target(), ...patch, at: this.now(), ver: (this.s?.ver || 0) + 1, by: this.id };
+    this.io.send(this.wire()); this.io.change();
+  }
+  wire() { return this.s && { ...this.s, pos: this.target(), at: this.now() }; }
+  share(title) {
+    const p = this.p; if (!p?.has) return;
+    this.matchedAt = this.now() - 9e3;
+    this.commit({ key: titleKey(p.url), url: cleanUrl(p.url), title: title || 'a video', playing: !p.paused, held: false, pos: p.t, dur: p.live ? 0 : num(p.dur), live: !!p.live });
+  }
+  receive(d, offset = 0) {              // offset = sender clock - my clock (ms)
+    if (!d || typeof d.key !== 'string' || !Number.isFinite(d.pos) || !Number.isFinite(d.at) || !Number.isInteger(d.ver)) return false;
+    const c = this.s;
+    if (c && (d.ver < c.ver || (d.ver === c.ver && String(d.by) <= String(c.by)))) return false;
+    const fresh = !c || c.key !== d.key;
+    this.s = { ver: d.ver, by: String(d.by), key: d.key, url: cleanUrl(d.url), title: String(d.title || '').slice(0, 140), playing: !!d.playing, held: !!d.held, live: !!d.live,
+      pos: Math.max(0, d.pos), dur: Math.max(0, num(d.dur)), at: Math.min(this.now(), d.at - offset) };
+    if (fresh) this.matchedAt = 0;
+    delete this.q.pause; this.io.change(); this.tick();
+    return fresh;
+  }
+  // Buttons in our own bar
+  toggle() { if (this.s) this.commit({ playing: !(this.want), held: false }); this.tick(); }
+  seek(t) { if (this.s && !this.s.live) this.commit({ pos: Math.max(0, this.s.dur ? Math.min(t, this.s.dur - 1) : t), held: false }); this.tick(); }
+
+  player(p) {
+    const was = this.matches(), now = this.now();
+    const prev = this.p;
+    this.p = p.has ? { ...p, rx: now } : null;
+    // Players take a moment to really start; note when the picture first moves.
+    if (p.has && prev) { if (p.paused || prev.paused) this.q.idle = true; if (this.q.idle && !p.paused && !prev.paused && p.t > prev.t + 0.02) { this.q.idle = false; this.q.movedAt = now; } }
+    const is = this.matches();
+    if (is && !was && !(this.matchedAt > 0 && this.matchedAt < now - 8e3 && this.s.by === this.id)) this.matchedAt = now;
+    if (!is) { this.setBusy(null); this.q = {}; this.tick(); return; }
+    this.trackBusy(p, now);
+    const settled = now - this.matchedAt > 4000 && !this.busy && now - (this.q.freeAt || 0) > 2000;
+    if (p.ev === 'seeking') this.q.scrub = now + 1500;
+    if (settled && !p.ad && !p.ended) {
+      if (p.ev === 'pause' && this.want) this.q.pause = now + 400;
+      if (p.ev === 'play') {
+        delete this.q.pause;
+        if (!this.want && now > (this.q.cmdPlay || 0)) this.commit({ playing: true, held: false, pos: p.t });
+      }
+      if (p.ev === 'seeked') {
+        delete this.q.scrub;
+        const mine = now < (this.q.cmdSeek || 0) && Math.abs(p.t - this.q.seekTo) < 6;
+        if (!mine && !this.s.live && Math.abs(p.t - this.target()) > HARD) this.commit({ pos: p.t });
+      }
+    }
+    this.tick();
+  }
+  trackBusy(p, now) {
+    const q = this.q, why = p.ad ? 'ad' : p.stall ? 'loading' : null;
+    if (!why) { delete q.why; delete q.gaveUp; if (this.busy) { q.freeAt = now; this.setBusy(null); } return; }
+    if (q.why !== why) { q.why = why; q.since = now; }
+    const age = now - q.since;
+    if (why === 'loading' && age > 25000) { q.gaveUp = true; this.setBusy(null); return; }   // don't freeze friends forever
+    if (q.gaveUp || this.busy === why) return;
+    if (age >= (why === 'ad' ? 300 : 1500) && (this.want || this.s.held || this.busy)) {
+      this.setBusy(why);
+      if (this.want) {
+        const t = this.target(), near = why === 'loading' && !this.s.live && Math.abs(p.t - t) < 10;
+        this.commit({ held: true, pos: near ? Math.min(t, p.t) : t });
+      }
+    }
+  }
+  setBusy(w) { if (this.busy !== w) { this.busy = w; this.io.busy(w); } }
+
+  tick() {
+    const now = this.now(), s = this.s, p = this.p, q = this.q;
+    if (!s) return;
+    // Everyone ready again: exactly one phone (lowest id) lifts the hold.
+    if (s.held && now - s.at > 1200 && !this.busy) {
+      const o = this.io.others();
+      if (!o.some(m => m.busy) && !o.some(m => m.id < this.id)) this.commit({ held: false });
+    }
+    if (!this.matches() || p.ad || p.ended) return;
+    if (q.pause && now >= q.pause) {
+      delete q.pause;
+      if (p.paused && this.want) this.commit({ playing: false, pos: p.t });
+    }
+    if (q.pause || (q.scrub && now < q.scrub)) return;
+    const cmd = c => this.io.player(c), want = this.want, target = this.target();
+    if (want === p.paused && now > (q.cmdPlay || 0)) { q.cmdPlay = now + 900; cmd({ cmd: want ? 'play' : 'pause' }); }
+    if (s.live) return;
+    const cur = p.t + (p.paused ? 0 : (now - p.rx) / 1000 * (p.rate || 1)), drift = cur - target;
+    this.drift = drift;
+    // Right after a start, join or resume a jump goes unnoticed, so line up tightly then; mid-scene, be gentle.
+    const early = now - (q.movedAt || 0) < 3500 || now - this.matchedAt < 6000;
+    if (Math.abs(drift) > (!want ? 0.4 : early ? 0.7 : HARD)) {
+      if (now > (q.nextSeek || 0)) { q.cmdSeek = now + 4000; q.nextSeek = now + (want && !early ? 4000 : 1800); q.seekTo = target; cmd({ cmd: 'seek', t: target + (want ? 0.25 : 0) }); }
+      return this.setRate(1);
+    }
+    // Small drift: nudge speed instead of a visible jump.
+    if (!want || p.stall) this.setRate(1);
+    else if (Math.abs(drift) > SOFT) {
+      const k = Math.abs(drift) > 0.9 ? 0.1 : 0.06;
+      this.setRate(drift > 0 ? 1 - k : 1 + k);
+    }
+    else if (Math.abs(drift) < 0.1) this.setRate(1);
+  }
+  setRate(r) { if (r !== this.rate) { this.rate = r; this.io.player({ cmd: 'rate', r }); } }
+}

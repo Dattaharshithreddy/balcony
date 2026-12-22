@@ -1,0 +1,74 @@
+// Runs inside the page being watched (every frame). Finds the main video, reports it, obeys sync commands.
+// It never reads page content, form fields or cookies.
+(() => {
+  if (window.__balcony || !window.BalconyBridge) return;
+  window.__balcony = true;
+  const host = location.hostname, yt = /(^|\.)youtube\.com$/.test(host), nf = /(^|\.)netflix\.com$/.test(host);
+  let v = null, fit = false, had = false;
+  const post = o => { try { BalconyBridge.postMessage(JSON.stringify(o)); } catch (e) {} };
+  const ytWatch = () => /^\/(watch|shorts|live|embed)/.test(location.pathname);
+  const vids = () => {
+    const out = [...document.querySelectorAll('video')];
+    if (!out.length) document.querySelectorAll('*').forEach(e => { if (e.shadowRoot) out.push(...e.shadowRoot.querySelectorAll('video')); });
+    return out;
+  };
+  function ok(e) {
+    if (!e.isConnected || !(e.duration > 0)) return false;
+    if (yt) return ytWatch();
+    const r = e.getBoundingClientRect();
+    if (r.width < innerWidth * 0.5) return false;
+    return e === v || (e.duration >= 60 && !e.muted);     // skips silent autoplay previews
+  }
+  let lastScan = 0;
+  function pick() {
+    if (v && ok(v)) return v;
+    const n = Date.now(); if (n - lastScan < 900) return null; lastScan = n;
+    const c = vids().filter(ok).sort((a, b) => b.clientWidth * b.clientHeight - a.clientWidth * a.clientHeight)[0] || null;
+    if (c && c !== v) hook(c);
+    v = c; return c;
+  }
+  const hooked = new WeakSet();
+  function hook(e) {
+    if (hooked.has(e)) return; hooked.add(e);
+    for (const ev of ['play', 'pause', 'seeking', 'seeked', 'ended', 'waiting', 'playing'])
+      e.addEventListener(ev, () => { if (e === v) report(ev); });
+  }
+  const isAd = () => yt ? !!document.querySelector('.ad-showing,.ad-interrupting')
+    : /primevideo|amazon/.test(host) ? !!document.querySelector('.atvwebplayersdk-ad-timer-remaining-time, [class*="adtimeindicator"]') : false;
+  function report(ev) {
+    const e = pick();
+    if (!e) { if (had) { had = false; post({ has: false }); } return; }
+    had = true;
+    post({ has: true, ev: ev || null, t: e.currentTime, dur: isFinite(e.duration) ? e.duration : 0, live: !isFinite(e.duration),
+      paused: e.paused, ended: e.ended, ad: isAd(), stall: e.readyState < 3 && !e.ended, rate: e.playbackRate,
+      full: !!document.fullscreenElement });
+  }
+  function nfPlayer() {
+    const api = window.netflix.appContext.state.playerApp.getAPI().videoPlayer;
+    const ids = api.getAllPlayerSessionIds(), id = ids.find(x => x.startsWith('watch')) || ids[0];
+    return api.getVideoPlayerBySessionId(id);
+  }
+  BalconyBridge.onmessage = m => {
+    let c; try { c = JSON.parse(m.data); } catch (e) { return; }
+    if (c.cmd === 'fit') { fit = !!c.on; return; }
+    const e = pick(); if (!e) return;
+    if (c.cmd === 'play') Promise.resolve(e.play()).catch(() => post({ blocked: true }));
+    if (c.cmd === 'pause') e.pause();
+    if (c.cmd === 'seek') { if (nf) { try { nfPlayer().seek(Math.round(c.t * 1000)); return; } catch (x) {} } e.currentTime = c.t; }
+    if (c.cmd === 'rate') e.playbackRate = c.r;
+    if (c.cmd === 'volume') e.volume = Math.max(0, Math.min(1, c.v));
+  };
+  // While watching, the first tap on the movie makes it fill our frame (browsers need a real tap for this).
+  addEventListener('click', ev => {
+    const e = v; if (!fit || !e || document.fullscreenElement || !ev.isTrusted) return;
+    const r = e.getBoundingClientRect();
+    if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) return;
+    let box = e.closest('#movie_player,.html5-video-player,.watch-video') || e;
+    if (box === e) for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) {
+      const q = a.getBoundingClientRect();
+      if (q.width <= r.width * 1.06 && q.height <= r.height * 1.12 && q.width >= r.width * 0.98 && q.height >= r.height * 0.98) box = a;
+    }
+    (box.requestFullscreen || box.webkitRequestFullscreen || (() => {})).call(box)?.catch?.(() => {});
+  }, true);
+  setInterval(() => report(), 500);
+})();

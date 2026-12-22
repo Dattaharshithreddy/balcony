@@ -1,0 +1,325 @@
+package com.harshith.balcony
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.content.Intent
+import android.content.pm.ActivityInfo
+import android.content.pm.PackageManager
+import android.content.res.Configuration
+import android.graphics.Bitmap
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.view.WindowManager
+import android.webkit.CookieManager
+import android.webkit.JavascriptInterface
+import android.webkit.PermissionRequest
+import android.webkit.RenderProcessGoneDetail
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.FrameLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.SystemBarStyle
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.webkit.JavaScriptReplyProxy
+import androidx.webkit.WebViewAssetLoader
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
+import org.json.JSONObject
+import kotlin.random.Random
+
+/**
+ * Two WebViews. [ui] is our own screen, loaded only from the APK. [cinema] shows the streaming site,
+ * signed in with the viewer's own account. The two never touch: this class passes small JSON messages.
+ */
+class MainActivity : ComponentActivity() {
+    private lateinit var root: FrameLayout
+    private lateinit var stage: FrameLayout
+    private lateinit var ui: WebView
+    private lateinit var chatButton: TextView
+    private lateinit var subtitle: TextView
+    private var cinema: WebView? = null
+    private var fullView: View? = null
+    private var fullCallback: WebChromeClient.CustomViewCallback? = null
+    private var player: JavaScriptReplyProxy? = null
+    private var mode = "home"
+    private var side = false
+    private var fit = false
+    private var pendingMedia: PermissionRequest? = null
+    private var mobileUa = ""
+
+    private val askMedia = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        val r = pendingMedia ?: return@registerForActivityResult
+        pendingMedia = null
+        grantMedia(r)
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
+        root = FrameLayout(this).apply { setBackgroundColor(HALL) }
+        stage = FrameLayout(this).apply { setBackgroundColor(Color.BLACK); visibility = View.GONE }
+        ui = WebView(this)
+        subtitle = TextView(this).apply {
+            setTextColor(Color.WHITE); textSize = 17f; gravity = Gravity.CENTER
+            setPadding(dp(14), dp(6), dp(14), dp(6)); maxLines = 3; alpha = 0f
+            background = pill(0xB3000000.toInt(), 8)
+        }
+        chatButton = TextView(this).apply {
+            text = "Chat"; setTextColor(0xFF42101F.toInt()); textSize = 15f; gravity = Gravity.CENTER
+            background = pill(0xFFF5A9B9.toInt(), 22); setPadding(dp(16), 0, dp(16), 0); alpha = .85f
+            setOnClickListener { side = !side; relayout() }
+        }
+        root.addView(stage); root.addView(ui)
+        root.addView(subtitle, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
+        root.addView(chatButton, FrameLayout.LayoutParams(WRAP_CONTENT, dp(44)))
+        setContentView(root)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val i = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime())
+            v.setPadding(i.left, i.top, i.right, i.bottom)
+            relayout()
+            WindowInsetsCompat.CONSUMED
+        }
+        root.addOnLayoutChangeListener { _, l, t, r, b, ol, ot, or, ob -> if (r - l != or - ol || b - t != ob - ot) root.post { relayout() } }
+        setupUi()
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                when {
+                    landscape() && side -> { side = false; relayout() }
+                    landscape() && mode != "home" -> setWide(false)
+                    fullView != null -> closeFull()
+                    else -> toUi(JSONObject().put("a", "backKey"))
+                }
+            }
+        })
+    }
+
+    // ---------- our own screen ----------
+    @SuppressLint("SetJavaScriptEnabled")
+    private fun setupUi() {
+        val assets = WebViewAssetLoader.Builder().addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this)).build()
+        ui.setBackgroundColor(HALL)
+        ui.overScrollMode = View.OVER_SCROLL_NEVER
+        ui.settings.apply {
+            javaScriptEnabled = true; domStorageEnabled = true; mediaPlaybackRequiresUserGesture = false
+            allowFileAccess = false; allowContentAccess = false; textZoom = 100
+        }
+        ui.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? = assets.shouldInterceptRequest(request.url)
+            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
+            override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean { root.post { recreate() }; return true }
+        }
+        ui.webChromeClient = object : WebChromeClient() {
+            override fun onPermissionRequest(request: PermissionRequest) {
+                if (request.origin.host != UI_HOST) return request.deny()
+                val need = wanted(request).filter { ContextCompat.checkSelfPermission(this@MainActivity, it) != PackageManager.PERMISSION_GRANTED }
+                if (need.isEmpty()) grantMedia(request) else { pendingMedia = request; askMedia.launch(need.toTypedArray()) }
+            }
+        }
+        ui.addJavascriptInterface(object {
+            @JavascriptInterface fun post(json: String) { runOnUiThread { if (!isDestroyed) fromUi(JSONObject(json)) } }
+        }, "Native")
+        ui.loadUrl("https://$UI_HOST/assets/ui/index.html")
+    }
+
+    private fun wanted(r: PermissionRequest) = r.resources.mapNotNull {
+        when (it) {
+            PermissionRequest.RESOURCE_AUDIO_CAPTURE -> Manifest.permission.RECORD_AUDIO
+            PermissionRequest.RESOURCE_VIDEO_CAPTURE -> Manifest.permission.CAMERA
+            else -> null
+        }
+    }
+
+    private fun grantMedia(r: PermissionRequest) {
+        val ok = wanted(r).let { w -> w.isNotEmpty() && w.all { ContextCompat.checkSelfPermission(this, it) == PackageManager.PERMISSION_GRANTED } }
+        if (ok) r.grant(r.resources.filter { it == PermissionRequest.RESOURCE_AUDIO_CAPTURE || it == PermissionRequest.RESOURCE_VIDEO_CAPTURE }.toTypedArray()) else r.deny()
+    }
+
+    private fun toUi(o: JSONObject) = ui.evaluateJavascript("window.fromNative&&fromNative($o)", null)
+
+    private fun fromUi(o: JSONObject) {
+        when (o.optString("a")) {
+            "layout" -> { mode = o.getString("mode"); if (mode == "home") side = false; relayout() }
+            "open" -> open(o.getString("url"), o.optBoolean("desktop"))
+            "close" -> closeCinema()
+            "back" -> cinema.let { if (fullView != null) closeFull() else if (it != null && it.canGoBack()) it.goBack() else toUi(JSONObject().put("a", "backEnd")) }
+            "reload" -> cinema?.reload()
+            "desktop" -> cinema?.let { desktop(it, o.getBoolean("on")); it.reload() }
+            "player" -> { if (o.optString("cmd") == "fit") fit = o.optBoolean("on"); player?.postMessage(o.toString()) }
+            "react" -> floatUp(o.getString("e"))
+            "subtitle" -> if (landscape() && !side) showSubtitle(o.getString("name") + ": " + o.getString("text"))
+            "wide" -> setWide(o.getBoolean("on"))
+            "keep" -> if (o.getBoolean("on")) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            "share" -> startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, o.getString("text")), "Send ticket"))
+            "exit" -> finish()
+        }
+    }
+
+    // ---------- the streaming site ----------
+    private fun open(url: String, desktop: Boolean) {
+        if (!url.startsWith("https://")) return
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER) || !WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            Toast.makeText(this, "Update Android System WebView from the Play Store, then try again.", Toast.LENGTH_LONG).show(); return
+        }
+        val w = cinema ?: createCinema().also { cinema = it; stage.addView(it, 0, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT)) }
+        closeFull(); player = null
+        desktop(w, desktop)
+        w.loadUrl(url)
+        relayout()
+    }
+
+    private fun desktop(w: WebView, on: Boolean) {
+        w.settings.userAgentString = if (!on) mobileUa else {
+            val chrome = Regex("Chrome/\\d+").find(mobileUa)?.value ?: "Chrome/130"
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) $chrome.0.0.0 Safari/537.36"
+        }
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private fun createCinema(): WebView = WebView(this).apply {
+        setBackgroundColor(Color.BLACK)
+        settings.apply {
+            javaScriptEnabled = true; domStorageEnabled = true; mediaPlaybackRequiresUserGesture = false
+            useWideViewPort = true; loadWithOverviewMode = true; builtInZoomControls = true; displayZoomControls = false
+            allowFileAccess = false; allowContentAccess = false; mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+        }
+        mobileUa = settings.userAgentString
+        CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
+        val any = setOf("*")
+        WebViewCompat.addWebMessageListener(this, "BalconyBridge", any) { _, message, _, _, reply ->
+            val o = try { JSONObject(message.data ?: "") } catch (e: Exception) { return@addWebMessageListener }
+            if (o.optBoolean("has") && player !== reply) {
+                player = reply
+                reply.postMessage(JSONObject().put("cmd", "fit").put("on", fit).toString())
+            }
+            if (o.optBoolean("has") || o.optBoolean("blocked") || player === reply) toUi(o.put("a", "player"))
+        }
+        WebViewCompat.addDocumentStartJavaScript(this, assets.open("player.js").bufferedReader().use { it.readText() }, any)
+        webViewClient = object : WebViewClient() {
+            // Stay on the website: ignore links that try to jump to another app.
+            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = request.url.scheme != "https"
+            override fun onPageStarted(view: WebView, url: String, favicon: Bitmap?) { player = null; page(url, "") }
+            override fun doUpdateVisitedHistory(view: WebView, url: String, isReload: Boolean) = page(url, null)
+            override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean { closeCinema(); toUi(JSONObject().put("a", "crash")); return true }
+        }
+        webChromeClient = object : WebChromeClient() {
+            override fun onReceivedTitle(view: WebView, title: String?) = page(view.url ?: "", title ?: "")
+            override fun onPermissionRequest(request: PermissionRequest) {
+                val drm = PermissionRequest.RESOURCE_PROTECTED_MEDIA_ID          // DRM only: sites never get the mic or camera
+                if (request.resources.contains(drm)) request.grant(arrayOf(drm)) else request.deny()
+            }
+            override fun onShowCustomView(view: View, callback: CustomViewCallback) {
+                closeFull(); fullView = view; fullCallback = callback
+                view.setBackgroundColor(Color.BLACK)
+                stage.addView(view, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))    // fills our frame, chat stays visible
+            }
+            override fun onHideCustomView() { fullView?.let { stage.removeView(it) }; fullView = null; fullCallback = null }
+        }
+    }
+
+    private fun page(url: String, title: String?) {
+        val o = JSONObject().put("a", "page").put("url", url)
+        if (title != null) o.put("title", title)
+        toUi(o)
+    }
+
+    private fun closeFull() { fullCallback?.onCustomViewHidden(); fullView?.let { stage.removeView(it) }; fullView = null; fullCallback = null }
+
+    private fun closeCinema() {
+        closeFull(); player = null
+        cinema?.let { stage.removeView(it); it.destroy() }
+        cinema = null
+        CookieManager.getInstance().flush()
+        if (landscape()) setWide(false)
+        relayout()
+    }
+
+    // ---------- layout ----------
+    private fun landscape() = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+    private fun setWide(on: Boolean) {
+        requestedOrientation = if (on) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
+        toUi(JSONObject().put("a", "wide").put("on", on))
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) { super.onConfigurationChanged(newConfig); relayout() }
+
+    private fun relayout() {
+        val w = root.width - root.paddingLeft - root.paddingRight
+        val h = root.height - root.paddingTop - root.paddingBottom
+        if (w <= 0 || h <= 0) return
+        val movie = cinema != null && (mode == "browse" || mode == "watch")
+        val theatre = movie && landscape()
+        WindowCompat.getInsetsController(window, root).apply {
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            if (theatre) hide(WindowInsetsCompat.Type.systemBars()) else show(WindowInsetsCompat.Type.systemBars())
+        }
+        stage.visibility = if (movie) View.VISIBLE else View.GONE
+        chatButton.visibility = if (theatre) View.VISIBLE else View.GONE
+        if (theatre) {
+            val sw = minOf(dp(340), w / 2)
+            place(stage, 0, 0, if (side) w - sw else w, h)
+            place(ui, w - sw, 0, sw, h)
+            ui.translationX = if (side) 0f else sw * 3f          // moved away, not hidden: calls and chat keep running
+            chatButton.text = if (side) "Hide" else "Chat"
+            chatButton.layoutParams = (chatButton.layoutParams as FrameLayout.LayoutParams).apply { gravity = Gravity.TOP or Gravity.END; setMargins(0, dp(12), if (side) sw + dp(12) else dp(12), 0) }
+        } else {
+            ui.translationX = 0f
+            val top = when { !movie -> 0; mode == "browse" -> maxOf(h - dp(148), h / 3); else -> minOf(w * 9 / 16, h / 2) }
+            place(stage, 0, 0, w, top)
+            place(ui, 0, top, w, h - top)
+        }
+        subtitle.layoutParams = (subtitle.layoutParams as FrameLayout.LayoutParams).apply { gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL; setMargins(dp(60), 0, dp(60), dp(30)) }
+    }
+
+    private fun place(v: View, x: Int, y: Int, w: Int, h: Int) {
+        val p = v.layoutParams as FrameLayout.LayoutParams
+        if (p.leftMargin == x && p.topMargin == y && p.width == w && p.height == h) return
+        v.layoutParams = FrameLayout.LayoutParams(w, h).apply { leftMargin = x; topMargin = y }
+    }
+
+    /** In landscape, a friend's message appears like a movie subtitle. */
+    private fun showSubtitle(text: String) {
+        subtitle.text = text
+        subtitle.animate().cancel()
+        subtitle.alpha = 1f
+        subtitle.animate().alpha(0f).setStartDelay(4500).setDuration(400).start()
+    }
+
+    private fun floatUp(emoji: String) {
+        if (root.childCount > 40) return
+        val onStage = stage.visibility == View.VISIBLE
+        val area = if (onStage) stage else root
+        val v = TextView(this).apply { text = emoji; textSize = 38f }
+        root.addView(v, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply {
+            leftMargin = (area.width * (0.55 + Random.nextDouble() * .3)).toInt(); topMargin = (area.height - dp(70)).coerceAtLeast(0)
+        })
+        v.scaleX = .4f; v.scaleY = .4f
+        v.animate().translationY(-area.height * .7f).translationX(Random.nextInt(-dp(30), dp(30)).toFloat()).scaleX(1f).scaleY(1f).alpha(0f).setDuration(2300).withEndAction { root.removeView(v) }.start()
+    }
+
+    private fun pill(color: Int, radius: Int) = GradientDrawable().apply { setColor(color); cornerRadius = dp(radius).toFloat() }
+    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+
+    override fun onStop() { super.onStop(); CookieManager.getInstance().flush(); player?.postMessage("{\"cmd\":\"pause\"}") }
+    override fun onDestroy() { cinema?.destroy(); ui.destroy(); super.onDestroy() }
+
+    private companion object { const val HALL = 0xFF0F1B1C.toInt(); const val UI_HOST = "appassets.androidplatform.net" }
+}

@@ -1,0 +1,253 @@
+import { Net, newCode, parseCode, pretty, rid, BROKERS } from './net.js';
+import { Sync, titleKey, isKnown } from './sync.js';
+import { Call, STUN } from './call.js';
+
+const $ = id => document.getElementById(id), T = window.__test || {};
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const native = o => window.Native?.post(JSON.stringify(o));
+const S = { duck: true, follow: true, turn: '', tu: '', tp: '', ...store.get('settings', {}) };
+const I = {
+  close: '<path d="M6 6l12 12M18 6L6 18"/>', back: '<path d="M14 6l-6 6 6 6"/>', reload: '<path d="M19 12a7 7 0 1 1-2-5M19 4v4h-4"/>',
+  desk: '<rect x="3" y="5" width="18" height="11" rx="1.5"/><path d="M9 20h6M12 16v4"/>', browse: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>',
+  full: '<path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/>', play: '<path d="M8 5.5v13l10-6.5z"/>', pause: '<path d="M8 6v12M16 6v12" stroke-width="4"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>', mute: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M4 4l16 16"/>',
+  phone: '<path d="M6 4h3l1.5 4.5L8.3 10a12 12 0 0 0 5.7 5.7l1.5-2.2L20 15v3a2 2 0 0 1-2 2A14 14 0 0 1 4 6a2 2 0 0 1 2-2z"/>',
+  cam: '<rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 11l6-3.5v9L15 13"/>', gear: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  exit: '<path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/>', send: '<path d="M5 12h13M12 6l6 6-6 6"/>' };
+const ico = (id, n) => { if ($(id).dataset.i !== n) { $(id).dataset.i = n; $(id).innerHTML = `<svg viewBox="0 0 24 24">${I[n]}</svg>`; } };
+for (const [id, n] of Object.entries({ bClose: 'close', bBack: 'back', bDesk: 'desk', bReload: 'reload', nBrowse: 'browse', nFull: 'full', nPlay: 'play', cVoice: 'phone', cVideo: 'cam', cEnd: 'close', gear: 'gear', leave: 'exit', sendB: 'send' })) ico(id, n);
+
+const SITES = [ // desktop: sites whose phone page only pushes you to their own app
+  ['YouTube', 'https://m.youtube.com', '#e0433f'], ['Netflix', 'https://www.netflix.com/browse', '#c4122a', 1], ['Prime Video', 'https://www.primevideo.com', '#3fa3dc', 1], ['JioHotstar', 'https://www.hotstar.com/in', '#7a5cff'],
+  ['ZEE5', 'https://www.zee5.com', '#a14bd8'], ['SonyLIV', 'https://www.sonyliv.com', '#f0a63a'], ['aha', 'https://www.aha.video', '#ff6b2c'], ['Sun NXT', 'https://www.sunnxt.com', '#f5c53b'],
+  ['ETV Win', 'https://www.etvwin.com', '#35b27a'], ['MX Player', 'https://www.mxplayer.in', '#3d86f0'], ['Crunchyroll', 'https://www.crunchyroll.com', '#f47521'], ['Archive', 'https://archive.org/details/feature_films', '#9aa7a5']];
+const COLORS = ['#b8425f', '#3f7f86', '#a86a2a', '#5a68b5', '#5f8a45', '#8b4fa0'];
+const color = id => COLORS[[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
+const mmss = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s % 60).padStart(2, '0'); };
+
+let R = null;                       // current room
+let mode = 'lobby', site = { url: '', title: '', desktop: false }, wide = false;
+const setMode = m => { mode = m; document.body.dataset.mode = m; native({ a: 'layout', mode: m }); native({ a: 'player', cmd: 'fit', on: m === 'watch' }); paint(); };
+
+/* ---------- home ---------- */
+$('name').value = store.get('name', '');
+function home() {
+  document.body.dataset.view = 'home'; native({ a: 'layout', mode: 'home' });
+  const box = $('recent'); box.replaceChildren();
+  for (const c of store.get('recent', [])) { const b = document.createElement('button'), s = document.createElement('b'); s.textContent = pretty(c); b.append('Back to ', s); b.onclick = () => enter(c); box.append(b); }
+}
+const needName = () => { const n = $('name').value.trim(); $('homeErr').textContent = n ? '' : 'Add your name first.'; if (!n) $('name').focus(); return n; };
+$('create').onclick = () => needName() && enter(newCode());
+$('join').onclick = () => { if (!needName()) return; const c = parseCode($('code').value); c ? enter(c) : $('homeErr').textContent = "That isn't a full ticket code. It looks like ABCD-2345."; };
+$('code').onkeydown = e => e.key === 'Enter' && $('join').click();
+
+/* ---------- room ---------- */
+async function enter(code) {
+  const name = $('name').value.trim() || store.get('name', 'Friend'); store.set('name', name);
+  store.set('recent', [code, ...store.get('recent', []).filter(c => c !== code)].slice(0, 3));
+  const id = T.id || rid(8), M = new Map();     // M: friends by id
+  const net = new Net(code, id, T.brokers || BROKERS);
+  const online = () => [...M].map(([id, m]) => ({ id, ...m }));
+  R = { code, id, name, M, net, online, log: [], best: new Map(), timers: [] };
+  R.sync = new Sync(id, {
+    now: Date.now, send: d => net.send('state', d), others: online, change: () => paint(),
+    player: c => native({ a: 'player', ...c }), busy: () => { presence(); paint(); } });
+  R.call = new Call(id, { signal: (d, to) => net.send('rtc', d, to), change: () => { presence(); paint(); }, peers: () => online().filter(m => m.call).map(m => m.id) },
+    () => S.turn ? [...STUN, { urls: S.turn, username: S.tu, credential: S.tp }] : STUN);
+  document.body.dataset.view = 'room'; $('chat').replaceChildren(); $('tCode').textContent = pretty(code); bars(code);
+  setMode('lobby'); native({ a: 'keep', on: true });
+  const see = (d, f) => {
+    const isNew = !M.has(f), m = M.get(f) || {};
+    Object.assign(m, { name: String(d.name || 'Friend').slice(0, 18), busy: d.busy || null, call: !!d.call, cam: !!d.cam, mic: d.mic !== false, key: d.key || '', at: Date.now() });
+    M.set(f, m);
+    if (isNew) sys(m.name + ' took a seat');
+    R.call.refresh(); paint();
+    return isNew;
+  };
+  net.on('link', () => { net.send('hello', me()); paint(); })
+    .on('hello', (d, f) => {
+      if (M.size >= 7 && !M.has(f)) return;
+      see(d, f); presence(); ping();
+      const first = !online().some(m => m.id !== f && m.id < id);     // one phone answers newcomers
+      if (R.sync.s && (first || R.sync.s.by === id)) net.send('state', R.sync.wire(), f);
+      if (first && R.log.length) net.send('log', R.log.slice(-25), f);
+    })
+    .on('here', (d, f) => { if (M.size < 7 || M.has(f)) see(d, f); })
+    .on('bye', (_, f) => gone(f))
+    .on('ping', (d, f) => net.send('pong', { t0: d.t0, t1: Date.now() }, f))
+    .on('pong', (d, f) => {          // clock difference between the two phones, best round trip wins
+      const t2 = Date.now(), rtt = t2 - d.t0, b = R.best.get(f);
+      if (rtt >= 0 && rtt < 8000 && (!b || rtt <= b.rtt || t2 - b.when > 120000)) R.best.set(f, { rtt, off: d.t1 - (d.t0 + t2) / 2, when: t2 });
+    })
+    .on('state', (d, f) => {
+      const old = R.sync.s, b = R.best.get(f);
+      // Before the first ping returns, assume the message is 150 ms old.
+      const fresh = R.sync.receive(d, b ? b.off : d.at - Date.now() + 150);
+      if (fresh) picked(M.get(f)?.name || 'A friend');
+      else if (old && R.sync.s !== old && old.playing !== R.sync.s.playing && !R.sync.s.held) flash(`${M.get(f)?.name || 'Friend'} ${R.sync.s.playing ? 'pressed play' : 'paused'}`);
+    })
+    .on('chat', (d, f) => { const m = { n: M.get(f)?.name || 'Friend', f, x: String(d.x || '').slice(0, 500), at: +d.at || null }; if (m.x) { say(m); native({ a: 'subtitle', name: m.n, text: m.x }); } })
+    .on('log', d => { if (!R.log.length && Array.isArray(d)) d.slice(-25).forEach(m => m && say({ n: String(m.n).slice(0, 18), f: String(m.f), x: String(m.x).slice(0, 500), at: +m.at || null })); })
+    .on('react', d => REACTS.includes(d.e) && native({ a: 'react', e: d.e }))
+    .on('rtc', (d, f) => { if (M.has(f)) R?.call.signal(d, f); });
+  const r = R;
+  r.timers.push(setInterval(presence, 5000), setInterval(ping, 9000), setInterval(() => r.sync.tick(), 500), setInterval(paintTime, 500), setInterval(duck, 220),
+    setInterval(() => { for (const [f, m] of M) if (Date.now() - m.at > 17000) gone(f); }, 3000));
+  net.start().catch(e => { console.error(e); flash("Couldn't open the room. Check your internet and try again."); });
+}
+const me = () => ({ name: R.name, busy: R.sync.busy, call: R.call.on, cam: R.call.cam, mic: R.call.mic, key: R.sync.p ? titleKey(R.sync.p.url) : '' });
+const presence = () => R && R.net.send('here', me());
+const ping = () => R && R.net.send('ping', { t0: Date.now() });
+function gone(f) { const m = R?.M.get(f); if (!m) return; R.M.delete(f); R.best.delete(f); R.call.drop(f); sys(m.name + ' left'); R.call.refresh(); paint(); }
+function leave() {
+  if (!R) return; const r = R;
+  r.call.leave(); r.net.send('bye'); r.net.close(); r.timers.forEach(clearInterval); R = null; site = { url: '', title: '' };
+  native({ a: 'close' }); native({ a: 'keep', on: false }); home();
+}
+
+/* ---------- choosing a movie ---------- */
+function open(url, desktop) { site = { url, title: '', desktop: !!desktop }; native({ a: 'open', url, desktop: !!desktop }); setMode('browse'); }
+const deskFor = url => !!SITES.find(s => s[3] && titleKey(s[1]).split('/')[0] === titleKey(url).split(/[/:]/)[0]) || /^(nf|pv):/.test(titleKey(url));
+function follow() { const s = R?.sync.s; if (!s?.url) return; open(s.url, deskFor(s.url)); }
+function picked(who) {
+  const s = R.sync.s; if (!s) return;
+  sys(`${who} put on ${s.title}`);
+  if (!R.sync.matches() && S.follow && isKnown(s.url)) follow();
+  paint();
+}
+for (const [n, u, c, d] of SITES) { const b = document.createElement('button'); b.className = 'site'; b.textContent = n; b.style.setProperty('--c', c); b.onclick = () => open(u, d); $('sites').append(b); }
+$('urlForm').onsubmit = e => {
+  e.preventDefault(); let u = $('url').value.trim(); if (!u) return;
+  const link = u.match(/https?:\/\/\S+/); u = link ? link[0].replace(/^http:/, 'https:') : /^[^\s]+\.[a-z]{2,}(\/\S*)?$/i.test(u) ? 'https://' + u : 'https://m.youtube.com/results?search_query=' + encodeURIComponent(u);
+  $('url').blur(); open(u, deskFor(u));
+};
+$('bShare').onclick = () => { R.sync.share(cleanTitle()); sys('You put on ' + R.sync.s.title); setMode('watch'); };
+const cleanTitle = () => (site.title || '').replace(/\s*[-|–:•]\s*(YouTube|Netflix|Prime Video|JioHotstar|Disney\+ Hotstar|ZEE5|SonyLIV|aha|Sun NXT|Crunchyroll).*$/i, '').replace(/^(Prime Video: |Watch )/i, '').trim();
+$('bClose').onclick = () => { native({ a: 'close' }); site.url = ''; R.sync.player({ has: false }); setMode('lobby'); };
+$('bBack').onclick = () => native({ a: 'back' });
+$('bReload').onclick = () => native({ a: 'reload' });
+$('bDesk').onclick = () => { site.desktop = !site.desktop; native({ a: 'desktop', on: site.desktop }); paint(); };
+$('bChat').onclick = () => setMode('watch');
+$('nBrowse').onclick = () => setMode(site.url ? 'browse' : 'lobby');
+$('nFull').onclick = () => { wide = !wide; native({ a: 'wide', on: wide }); };
+$('nPlay').onclick = () => R.sync.toggle();
+$('nBackw').onclick = () => R.sync.seek(R.sync.target() - 10);
+$('nFwd').onclick = () => R.sync.seek(R.sync.target() + 10);
+let dragging = false;
+$('nSeek').oninput = () => { dragging = true; $('nT').textContent = mmss($('nSeek').value / 1000 * R.sync.s.dur); };
+$('nSeek').onchange = () => { dragging = false; R.sync.seek($('nSeek').value / 1000 * R.sync.s.dur); };
+
+/* ---------- calls ---------- */
+const joinCall = async cam => { try { await R.call.join(cam); } catch { flash(cam ? 'Allow the camera and microphone to start a video call.' : 'Allow the microphone to talk.'); } };
+$('cVoice').onclick = () => R.call.on ? R.call.toggleMic() : joinCall(false);
+$('cVideo').onclick = async () => { if (!R.call.on) return joinCall(true); try { await R.call.toggleCam(); } catch { flash('Allow the camera to turn on video.'); } };
+$('cEnd').onclick = () => R.call.leave();
+let vol = 1, quietAt = 0;
+async function duck() {
+  if (!R) return;
+  if (R.call.on && S.duck && await R.call.loudest() > 0.03) quietAt = Date.now() + 1300;
+  const v = Date.now() < quietAt ? 0.3 : 1;
+  if (v !== vol) { vol = v; native({ a: 'player', cmd: 'volume', v }); }
+}
+
+/* ---------- chat ---------- */
+const REACTS = ['😂', '😱', '😭', '❤️', '🔥', '👏', '🥱'];
+for (const e of REACTS) { const b = document.createElement('button'); b.textContent = e; b.onclick = () => { R.net.send('react', { e }); native({ a: 'react', e }); }; $('reacts').append(b); }
+function add(el) { const c = $('chat'), low = c.scrollHeight - c.scrollTop - c.clientHeight < 80; c.append(el); while (c.childElementCount > 300) c.firstChild.remove(); if (low) c.scrollTop = c.scrollHeight; }
+function say(m) {
+  R.log.push(m); if (R.log.length > 60) R.log.shift();
+  const mine = m.f === R.id, d = document.createElement('div'); d.className = 'msg' + (mine ? ' me' : '');
+  if (!mine) { const b = document.createElement('b'); b.textContent = m.n; b.style.color = `color-mix(in srgb, ${color(m.f)} 55%, white)`; d.append(b); }
+  d.append(m.x); if (m.at) { const i = document.createElement('i'); i.textContent = 'at ' + mmss(m.at); d.append(i); }
+  add(d); $('bChat').textContent = (mine ? 'You' : m.n) + ': ' + m.x;
+}
+function sys(x) { const d = document.createElement('div'); d.className = 'msg sys'; d.textContent = x; add(d); $('bChat').textContent = x; }
+$('sayForm').onsubmit = e => {
+  e.preventDefault(); const x = $('say').value.trim(); if (!x || !R) return; $('say').value = '';
+  const at = R.sync.matches() ? Math.round(R.sync.target()) : null; say({ n: R.name, f: R.id, x, at }); R.net.send('chat', { x, at });
+};
+$('tShare').onclick = () => native({ a: 'share', text: `Movie tonight? 🎟️ Open the Balcony app and join with this ticket: ${pretty(R.code)}` });
+$('leave').onclick = leave;
+
+/* ---------- settings ---------- */
+$('gear').onclick = () => { $('sDuck').checked = S.duck; $('sFollow').checked = S.follow; $('sTurn').value = S.turn; $('sTu').value = S.tu; $('sTp').value = S.tp; $('settings').showModal(); };
+$('settings').onclose = () => { Object.assign(S, { duck: $('sDuck').checked, follow: $('sFollow').checked, turn: /^turns?:/.test($('sTurn').value.trim()) ? $('sTurn').value.trim() : '', tu: $('sTu').value, tp: $('sTp').value }); store.set('settings', S); };
+
+/* ---------- painting ---------- */
+function bars(code) { let x = 0; const g = []; for (const ch of code + code) { const n = ch.charCodeAt(0), a = 1 + n % 3, b = 1 + (n >> 2) % 3; g.push(`#42101f ${x}px ${x + a}px,#0000 ${x + a}px ${x + a + b}px`); x += a + b; } $('tBars').style.background = `linear-gradient(90deg,${g.join(',')})`; $('tBars').style.width = Math.min(84, x) + 'px'; }
+let flashT = 0, flashMsg = '';
+function flash(m) { flashMsg = m; clearTimeout(flashT); flashT = setTimeout(() => { flashMsg = ''; paint(); }, 3500); paint(); }
+function seatEl(id, me) {
+  let s = document.querySelector(`.seat[data-id="${id}"]`);
+  if (!s) { s = document.createElement('div'); s.className = 'seat' + (me ? ' me' : ''); s.dataset.id = id; s.innerHTML = '<div class="bk"><u style="text-decoration:none"></u></div><span></span>'; s.querySelector('.bk').style.background = color(id); $('seats').append(s); }
+  return s;
+}
+function seat(id, name, me, stream, cam, tag) {
+  const s = seatEl(id, me), bk = s.querySelector('.bk'); s.querySelector('u').textContent = [...name][0]?.toUpperCase() || '?'; s.querySelector('span').textContent = me ? 'You' : name;
+  let v = s.querySelector('video');
+  if (stream && !v) { v = document.createElement('video'); v.autoplay = v.playsInline = true; v.muted = me; bk.append(v); }
+  if (!stream && v) { v.remove(); v = null; }
+  if (v) { if (v.srcObject !== stream) { v.srcObject = stream; v.play().catch(() => {}); } v.style.opacity = cam ? 1 : 0; }
+  let e = s.querySelector('em'); if (tag && !e) { e = document.createElement('em'); bk.append(e); } if (e) tag ? e.textContent = tag : e.remove();
+}
+const BUSY = { ad: 'Ad', loading: 'Loading' };
+let painting = false;
+function paint() { if (!painting) { painting = true; queueMicrotask(() => { painting = false; if (R) draw(); }); } }
+function draw() {
+  const { sync, call, M } = R, s = sync.s, on = sync.matches(), list = R.online();
+  const ids = [R.id, ...M.keys()]; document.querySelectorAll('.seat').forEach(e => ids.includes(e.dataset.id) || e.remove());
+  seat(R.id, R.name, true, call.cam ? call.stream : null, call.cam, call.on && !call.mic ? 'Muted' : BUSY[sync.busy]);
+  for (const m of list) {
+    const pc = call.pcs.get(m.id), tag = pc && pc.state !== 'connected' ? (pc.state === 'failed' ? 'No link' : 'Calling') : BUSY[m.busy] || (m.call && !m.mic ? 'Muted' : m.call && !call.on ? 'On call' : '');
+    seat(m.id, m.name, false, pc?.stream, m.cam, tag);
+  }
+  if (!list.length) { const e = seatEl('empty'); e.className = 'seat empty'; e.querySelector('.bk').style.background = ''; e.querySelector('u').textContent = '+'; e.querySelector('span').textContent = 'Free'; }
+  $('tWho').textContent = !R.net.up ? 'Opening the hall…' : list.length ? `${list.length + 1} seated` : 'Waiting for your friend';
+  ico('cVoice', call.on ? (call.mic ? 'mic' : 'mute') : 'phone'); $('cVoice').classList.toggle('on', call.on && call.mic); $('cVideo').classList.toggle('on', call.cam);
+  $('cVoice').setAttribute('aria-label', call.on ? (call.mic ? 'Mute' : 'Unmute') : 'Voice call');
+  $('cEnd').hidden = !call.on; $('cEnd').classList.add('end'); $('gear').hidden = $('leave').hidden = call.on && mode === 'watch';
+  document.body.dataset.call = call.on ? 'on' : 'off';
+  // browse bar
+  const p = sync.p; let h = ''; try { h = new URL(site.url).hostname.replace(/^(www|m)\./, ''); } catch {}
+  $('bTitle').textContent = site.title || h; $('bHint').textContent = h; $('bDesk').classList.toggle('on', site.desktop);
+  $('bShare').disabled = !p; $('bShare').textContent = !p ? 'Find a movie and press play' : on ? 'Playing for everyone. Back to seats' : 'Watch this together';
+  if (on) $('bShare').onclick = () => setMode('watch'); else $('bShare').onclick = shareNow;
+  // now bar
+  $('nowbar').style.display = s ? '' : 'none';
+  if (s) {
+    $('nTitle').textContent = s.title;
+    const waiters = [sync.busy && 'you', ...list.filter(m => m.busy).map(m => m.name)].filter(Boolean);
+    $('nState').textContent = !on ? 'Not open on your phone yet' : s.held ? `Waiting for ${waiters.join(' and ') || 'everyone'}${sync.busy === 'ad' || list.some(m => m.busy === 'ad') ? ' (ad)' : ''}` : s.playing ? 'In sync' : 'Paused for everyone';
+    $('nState').style.color = s.held ? 'var(--torch)' : ''; ico('nPlay', sync.want ? 'pause' : 'play'); $('nSeek').disabled = s.live || !s.dur;
+  }
+  // one note at a time, most useful first
+  let n = '', act = null, wait = false;
+  if (!R.net.up && R.net.key) { n = 'Reconnecting to your friends…'; wait = true; }
+  else if (flashMsg) n = flashMsg;
+  else if (sync.blocked && on) n = 'Tap play inside the movie once to start.';
+  else if (s && !on) { n = `Everyone's on “${s.title}”.`; act = ['Open it', follow]; }
+  else if (on && !p.full && mode === 'watch') n = 'Tap the movie once to fill the screen.';
+  const el = $('note'); el.className = (n ? 'show ' : '') + (wait ? 'wait' : ''); el.replaceChildren(); const sp = document.createElement('span'); sp.textContent = n; el.append(sp);
+  if (act) { const b = document.createElement('button'); b.textContent = act[0]; b.onclick = act[1]; el.append(b); }
+  paintTime();
+}
+const shareNow = $('bShare').onclick;
+function paintTime() { const s = R?.sync.s; if (!s || dragging) return; const t = R.sync.target(); $('nT').textContent = mmss(t); $('nD').textContent = s.live ? 'Live' : mmss(s.dur); $('nSeek').value = s.dur ? t / s.dur * 1000 : 0; }
+
+/* ---------- messages from the phone side ---------- */
+window.fromNative = o => {
+  if (o.a === 'page') { site.url = o.url || site.url; site.title = o.title ?? site.title; if (R?.sync.p && R.sync.p.url !== site.url) R.sync.player({ has: false }); paint(); }
+  if (o.a === 'player' && R && site.url) {
+    if (o.blocked) { R.sync.blocked = true; return paint(); }
+    const was = R.sync.matches(), had = !!R.sync.p, full = R.sync.p?.full; if (!o.paused) R.sync.blocked = false;
+    R.sync.player({ ...o, url: site.url });
+    const is = R.sync.matches(); if (is && !was && mode === 'browse') setMode('watch');
+    if (is !== was || had !== !!o.has || full !== o.full) { if (vol !== 1) native({ a: 'player', cmd: 'volume', v: vol }); paint(); }
+  }
+  if (o.a === 'wide') wide = o.on;
+  if (o.a === 'crash') { flash('The site ran out of memory. Open it again.'); site.url = ''; R?.sync.player({ has: false }); setMode('lobby'); }
+  if (o.a === 'backKey') { if ($('settings').open) $('settings').close(); else if (!R) native({ a: 'exit' }); else if (mode === 'browse') native({ a: 'back' }); else if (mode === 'watch' && site.url) setMode('browse'); else if (R.call.on || R.M.size) flash('Use the exit button to leave the show.'); else leave(); }
+  if (o.a === 'backEnd') $('bClose').click();
+};
+if (T.expose) window.dbg = { get R() { return R; }, get mode() { return mode; } };
+home();

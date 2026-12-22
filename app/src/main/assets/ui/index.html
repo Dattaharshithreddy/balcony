@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Balcony</title><link rel="stylesheet" href="style.css"></head><body data-view="home">
+<main id="home">
+  <div class="marquee" aria-hidden="true"><i></i><i></i></div>
+  <h1>Balcony</h1>
+  <p class="lede">Two phones, two cities, one movie.</p>
+  <label class="field"><span>Your name</span><input id="name" maxlength="18" autocomplete="off" placeholder="So friends know who's here"></label>
+  <button id="create" class="stub big">Book a show</button>
+  <div class="or">or join with your friend's ticket</div>
+  <div class="join"><input id="code" maxlength="400" placeholder="ABCD-2345" autocomplete="off" autocapitalize="characters" aria-label="Ticket code"><button id="join" class="btn">Join</button></div>
+  <p id="homeErr" class="err" role="alert"></p>
+  <div id="recent"></div>
+</main>
+<main id="room">
+  <section id="browsebar">
+    <div class="row">
+      <button class="ic" id="bClose" aria-label="Close site"></button>
+      <button class="ic" id="bBack" aria-label="Go back"></button>
+      <div class="where"><b id="bTitle"></b><small id="bHint"></small></div>
+      <button class="ic" id="bDesk" aria-label="Desktop site"></button>
+      <button class="ic" id="bReload" aria-label="Reload"></button>
+    </div>
+    <button id="bShare" class="stub">Watch this together</button>
+    <button id="bChat" class="peek"></button>
+  </section>
+  <section id="nowbar">
+    <div class="row">
+      <div class="where"><b id="nTitle"></b><small id="nState"></small></div>
+      <button class="ic" id="nBrowse" aria-label="Browse the site"></button>
+      <button class="ic" id="nFull" aria-label="Full screen"></button>
+    </div>
+    <div class="ctl">
+      <button class="ic" id="nBackw" aria-label="Back 10 seconds">−10</button>
+      <button class="ic play" id="nPlay" aria-label="Play or pause for everyone"></button>
+      <button class="ic" id="nFwd" aria-label="Forward 10 seconds">+10</button>
+      <time id="nT">0:00</time><input type="range" id="nSeek" min="0" max="1000" value="0" aria-label="Position"><time id="nD">0:00</time>
+    </div>
+  </section>
+  <header id="top">
+    <div id="seats"></div>
+    <div class="calls">
+      <button class="ic" id="cVoice" aria-label="Voice call"></button><button class="ic" id="cVideo" aria-label="Video call"></button>
+      <button class="ic" id="cEnd" aria-label="Leave call"></button>
+      <button class="ic" id="gear" aria-label="Settings"></button><button class="ic" id="leave" aria-label="Leave the show"></button>
+    </div>
+  </header>
+  <div id="note" role="status"></div>
+  <section id="lobby">
+    <div class="ticket"><div class="tl"><small>Admit your people</small><strong id="tCode"></strong><span id="tWho"></span></div>
+      <button id="tShare" class="tr"><i id="tBars" aria-hidden="true"></i><b>Send ticket</b></button></div>
+    <h2>What's playing tonight?</h2><div id="sites"></div>
+    <form id="urlForm"><input id="url" inputmode="url" placeholder="Any other site, or paste a link" autocomplete="off" autocapitalize="off"><button class="btn">Open</button></form>
+  </section>
+  <section id="chat" aria-live="polite"></section>
+  <footer id="foot"><div id="reacts"></div>
+    <form id="sayForm"><input id="say" maxlength="500" placeholder="Whisper something" autocomplete="off"><button class="ic" aria-label="Send" id="sendB"></button></form></footer>
+</main>
+<dialog id="settings"><form method="dialog">
+  <h2>Settings</h2>
+  <label class="sw"><input type="checkbox" id="sDuck"><span>Lower the movie when friends talk</span></label>
+  <label class="sw"><input type="checkbox" id="sFollow"><span>Open the movie a friend picks automatically</span></label>
+  <details><summary>Calls not connecting?</summary><p>Some mobile networks block direct calls. A TURN server fixes that; paste one here (you and your friend both).</p>
+  <input id="sTurn" placeholder="turn:host:3478"><input id="sTu" placeholder="Username"><input id="sTp" type="password" placeholder="Password"></details>
+  <button class="btn">Done</button></form></dialog>
+<script src="lib/mqtt.min.js"></script><script type="module" src="app.js"></script></body></html>

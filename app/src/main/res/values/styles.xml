@@ -1,0 +1,9 @@
+<resources>
+    <color name="hall">#0F1B1C</color>
+    <style name="App" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/hall</item>
+        <item name="android:statusBarColor">@color/hall</item>
+        <item name="android:navigationBarColor">@color/hall</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" xmlns:tools="http://schemas.android.com/tools" tools:targetApi="27">shortEdges</item>
+    </style>
+</resources>
