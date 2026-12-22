@@ -3,6 +3,10 @@ package com.harshith.balcony
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Rect
+import android.graphics.RectF
 import android.util.Base64
 import android.util.Log
 import android.webkit.WebSettings
@@ -12,31 +16,32 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
+import kotlin.math.abs
 import org.json.JSONObject
 
 /** Shows each service's own site icon, the way a browser does for bookmarks. Nothing is bundled; icons are cached on the phone. */
 class SiteIcons(private val context: Context, private val show: (name: String, dataUrl: String) -> Unit) {
     private val pool = Executors.newScheduledThreadPool(4)
-    private val dir = File(context.filesDir, "icons").apply { mkdirs() }
+    private val dir = File(context.filesDir, "icons2").apply { mkdirs(); File(context.filesDir, "icons").deleteRecursively() }
     private val agent = WebSettings.getDefaultUserAgent(context)
     private val sites = HashMap<String, String>()          // name -> host
 
-    fun load(name: String, page: String) {
+    fun load(name: String, page: String, storeId: Long) {
         synchronized(sites) { sites[name] = site(URL(page).host) }
         run {
             val f = file(name)
             if (f.exists()) show(f, name)
-            if (!f.exists() || System.currentTimeMillis() - f.lastModified() > MONTH) attempt(name, page, 0)
+            if (!f.exists() || System.currentTimeMillis() - f.lastModified() > MONTH) attempt(name, page, storeId, 0)
         }
     }
 
     /** The phone may be offline or slow when the app opens, so try again a few times, further apart each time. */
-    private fun attempt(name: String, page: String, n: Int) {
-        val b = find(page)
+    private fun attempt(name: String, page: String, storeId: Long, n: Int) {
+        val b = store(name, storeId) ?: find(page)
         if (b != null) save(name, b)
         else {
             Log.i("SiteIcons", "$name not found, try ${n + 1}")
-            if (n < 3 && !pool.isShutdown) pool.schedule({ try { attempt(name, page, n + 1) } catch (e: Exception) { Log.i("SiteIcons", "$name: $e") } }, 6L * (n + 1), TimeUnit.SECONDS)
+            if (n < 3 && !pool.isShutdown) pool.schedule({ try { attempt(name, page, storeId, n + 1) } catch (e: Exception) { Log.i("SiteIcons", "$name: $e") } }, 6L * (n + 1), TimeUnit.SECONDS)
         }
     }
 
@@ -53,15 +58,51 @@ class SiteIcons(private val context: Context, private val show: (name: String, d
     private fun file(name: String) = File(dir, name.filter { it.isLetterOrDigit() } + ".png")
 
     private fun save(name: String, b: Bitmap) {
-        val side = minOf(b.width, b.height)
-        val square = Bitmap.createBitmap(b, (b.width - side) / 2, (b.height - side) / 2, side, side)
-        val out = if (side > 144) Bitmap.createScaledBitmap(square, 144, 144, true) else square
+        val out = tile(b)
         file(name).outputStream().use { out.compress(Bitmap.CompressFormat.PNG, 100, it) }
         Log.i("SiteIcons", "$name ${b.width}px")
         show(file(name), name)
     }
 
+    /** Every icon leaves here as the same full square: solid icons edge to edge, see-through ones trimmed and centred on a dark tile. */
+    private fun tile(b: Bitmap): Bitmap {
+        val n = 160
+        val out = Bitmap.createBitmap(n, n, Bitmap.Config.ARGB_8888)
+        val c = Canvas(out); val paint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
+        c.drawColor(0xFF0D1020.toInt())
+        val w = b.width; val h = b.height
+        val px = IntArray(w * h); b.getPixels(px, 0, w, 0, 0, w, h)
+        fun solid(x: Int, y: Int) = (px[y * w + x] ushr 24) > 40
+        var l = w; var t = h; var r = -1; var m = -1
+        for (y in 0 until h) for (x in 0 until w) if (solid(x, y)) { if (x < l) l = x; if (x > r) r = x; if (y < t) t = y; if (y > m) m = y }
+        if (r < 0) return out
+        val iw = r - l + 1; val ih = m - t + 1
+        // A full icon has colour near all four corners of its shape.
+        val q = 5
+        val full = abs(iw - ih) <= maxOf(iw, ih) / 12 && listOf(l + iw / q to t + ih / q / 2, r - iw / q to t + ih / q / 2, l + iw / q to m - ih / q / 2, r - iw / q to m - ih / q / 2,
+            l + iw / q / 2 to t + ih / q, r - iw / q / 2 to m - ih / q).all { solid(it.first, it.second) }
+        val room = if (full) n.toFloat() else n * .7f
+        val k = if (full) maxOf(room / iw, room / ih) else minOf(room / iw, room / ih)
+        val dw = iw * k; val dh = ih * k
+        c.drawBitmap(b, Rect(l, t, r + 1, m + 1), RectF((n - dw) / 2, (n - dh) / 2, (n + dw) / 2, (n + dh) / 2), paint)
+        return out
+    }
+
     private fun show(f: File, name: String) = show(name, "data:image/png;base64," + Base64.encodeToString(f.readBytes(), Base64.NO_WRAP))
+
+    /** The service's current app icon, from Apple's public lookup service. Skipped unless the app's name matches. */
+    private fun store(name: String, id: Long): Bitmap? {
+        if (id == 0L) return null
+        for (country in listOf("in", "us")) try {
+            val r = JSONObject(String(get("https://itunes.apple.com/lookup?id=$id&country=$country", 200_000)!!.second)).getJSONArray("results").getJSONObject(0)
+            val title = r.getString("trackName")
+            Log.i("SiteIcons", "store $name = $title")
+            if (!plain(title).contains(plain(name))) return null
+            image(r.optString("artworkUrl512").ifEmpty { r.getString("artworkUrl100") })?.let { return it }
+        } catch (e: Exception) { Log.i("SiteIcons", "store $name $country: $e") }
+        return null
+    }
+    private fun plain(s: String) = s.lowercase().filter { it.isLetterOrDigit() }
 
     private fun find(page: String): Bitmap? {
         val phone = search(page, agent)

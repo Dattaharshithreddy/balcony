@@ -173,7 +173,7 @@ class MainActivity : ComponentActivity() {
             "wide" -> setWide(o.getBoolean("on"))
             "keep" -> if (o.getBoolean("on")) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             "share" -> startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, o.getString("text")), "Send ticket"))
-            "icons" -> o.getJSONArray("sites").let { l -> for (i in 0 until l.length()) icons.load(l.getJSONArray(i).getString(0), l.getJSONArray(i).getString(1)) }
+            "icons" -> o.getJSONArray("sites").let { l -> for (i in 0 until l.length()) icons.load(l.getJSONArray(i).getString(0), l.getJSONArray(i).getString(1), l.getJSONArray(i).optLong(2)) }
             "exit" -> finish()
         }
     }
