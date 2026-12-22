@@ -21,7 +21,7 @@ const SITES = [ // name, address, card colours, row, desktop (sites whose phone 
   ['YouTube', 'https://m.youtube.com', '#ff4b4b,#8f1239', 0], ['Netflix', 'https://www.netflix.com/browse', '#d3152c,#3d0610', 0, 1], ['Prime Video', 'https://www.primevideo.com', '#1f8fff,#0b2a5e', 0, 1], ['JioHotstar', 'https://www.hotstar.com/in', '#5a5cff,#8b1e7d', 0],
   ['aha', 'https://www.aha.video', '#ff7a2f,#7a1f0c', 1], ['ETV Win', 'https://www.etvwin.com', '#19b27a,#07423f', 1], ['Sun NXT', 'https://www.sunnxt.com', '#f4a51c,#8a2b0a', 1], ['ZEE5', 'https://www.zee5.com', '#a645e8,#34106b', 1],
   ['SonyLIV', 'https://www.sonyliv.com', '#e59a2c,#4a2468', 2], ['MX Player', 'https://www.mxplayer.in', '#3b82f6,#14255c', 2], ['Crunchyroll', 'https://www.crunchyroll.com', '#f9812a,#6d250a', 2], ['Archive', 'https://archive.org/details/feature_films', '#7c8aa5,#28324a', 2]];
-const STORE = { YouTube: 544007664, Netflix: 363590051, 'Prime Video': 545519333, JioHotstar: 934459219, aha: 1488739001, 'ETV Win': 1245077673, 'Sun NXT': 1217563729, ZEE5: 743691886, SonyLIV: 587794258, 'MX Player': 1480561748, Crunchyroll: 329913454 };
+const STORE = { YouTube: 544007664, Netflix: 363590051, 'Prime Video': 545519333, JioHotstar: 934459219, aha: 1488739001, 'ETV Win': 1245077673, 'Sun NXT': 1217563729, ZEE5: 743691886, SonyLIV: 587794258, 'MX Player': 1429703801, Crunchyroll: 329913454 };
 const ROWS = ['Popular', 'Telugu and South Indian', 'More to watch'];
 const COLORS = ['#c2407a', '#2f7fd6', '#b8622c', '#6a5be0', '#1f8f7a', '#9a45c4'];
 const color = id => COLORS[[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
