@@ -7,11 +7,12 @@
   let v = null, fit = false, had = false;
   const post = o => { try { BalconyBridge.postMessage(JSON.stringify(o)); } catch (e) {} };
   const ytWatch = () => /^\/(watch|shorts|live|embed)/.test(location.pathname);
-  const vids = () => {
-    const out = [...document.querySelectorAll('video')];
-    if (!out.length) document.querySelectorAll('*').forEach(e => { if (e.shadowRoot) out.push(...e.shadowRoot.querySelectorAll('video')); });
+  const deep = (root, out, lvl) => {          // some sites nest their player inside several shadow roots
+    out.push(...root.querySelectorAll('video'));
+    if (lvl < 6) root.querySelectorAll('*').forEach(e => { if (e.shadowRoot) deep(e.shadowRoot, out, lvl + 1); });
     return out;
   };
+  const vids = () => { const out = [...document.querySelectorAll('video')]; return out.length ? out : deep(document, [], 0); };
   function ok(e) {
     if (!e.isConnected || !(e.duration > 0)) return false;
     if (yt) return ytWatch();

@@ -16,6 +16,7 @@ async function ev(match, expr) {
 const isUi = u => u.includes('appassets'), ui = x => ev(isUi, x), site = x => ev(u => !isUi(u), x);
 const VID = `(()=>{const v=[...document.querySelectorAll('video')].sort((a,b)=>b.clientWidth-a.clientWidth)[0];return v?{t:v.currentTime,d:v.duration,p:v.paused,m:v.muted,w:v.clientWidth,rs:v.readyState,full:!!document.fullscreenElement,url:location.href}:{none:1,url:location.href,title:document.title,text:document.body.innerText.slice(0,200)}})()`;
 const BAR = `({mode:document.body.dataset.mode,title:nTitle.textContent,state:nState.textContent,share:bShare.textContent,dis:bShare.disabled,seats:seats.innerText,who:tWho.textContent,note:note.innerText})`;
+const TIME = `()=>{const d=(r,o)=>{o.push(...r.querySelectorAll('video'));r.querySelectorAll('*').forEach(e=>e.shadowRoot&&d(e.shadowRoot,o));return o};const v=d(document,[])[0];return v?{t:+v.currentTime.toFixed(1),paused:v.paused,rate:v.playbackRate,vol:v.volume,w:v.videoWidth}:'no video'}`;
 const openUrl = u => ui(`url.value=${JSON.stringify(u)};urlForm.requestSubmit()`);
 process.on('exit', () => fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d -t 4000').split('\n').filter(l => /FATAL|AndroidRuntime|chromium|balcony|lowmem|DEBUG/.test(l)).slice(-250).join('\n')));
 (async () => {
@@ -44,24 +45,22 @@ process.on('exit', () => fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d
   await f.goto('http://localhost:8090/ui/index.html'); await f.fill('#name', 'Friend'); await f.fill('#code', code); await f.click('#join'); await sleep(7000);
   log('friend joined?', await ui(BAR), '| friend sees:', await f.textContent('#seats'));
   await f.fill('#say', 'Hello from the other phone'); await f.press('#say', 'Enter'); await sleep(2500); log('chat on phone:', await ui('chat.innerText'));
-  for (const [tag, u] of [['youtube', 'https://m.youtube.com/watch?v=aqz-KE-bpKQ'], ['archive', 'https://archive.org/details/BigBuckBunny_124']]) {
-    await openUrl(u); await sleep(16000);
-    log(tag, 'page', await site(VID)); shot(tag + '-open');
-    await site(`document.querySelector('video')&&document.querySelector('video').play()`); await sleep(9000);
-    log(tag, 'playing', await site(VID), await ui(BAR));
-    await ui('bShare.click()'); await sleep(4000); shot(tag + '-watch'); log(tag, 'shared', await ui(BAR), '| friend told to open:', await f.evaluate(() => sent.filter(o => o.a === 'open').pop()?.url || document.getElementById('note').innerText));
-    await f.evaluate(() => document.querySelector('#nPlay').click()); await sleep(2500); log(tag, 'after friend pauses', await site(VID));
-    await f.evaluate(() => document.querySelector('#nPlay').click()); await sleep(2500); await f.evaluate(() => document.querySelector('#nFwd').click()); await sleep(6000); log(tag, 'after friend plays and +10', await site(VID), await ui(BAR));
-    sh('adb shell input tap 540 420'); await sleep(2500); log(tag, 'after tapping movie', await site(VID), await ui(BAR)); shot(tag + '-tap');
-  }
+  sh('adb shell settings put secure immersive_mode_confirmations confirmed');
+  await openUrl('https://archive.org/embed/BigBuckBunny_124'); await sleep(15000); shot('film-open');
+  sh('adb shell input tap 540 1050'); await sleep(9000); shot('film-playing'); log('film found', await ui(BAR));
+  await ui('bShare.click()'); await sleep(4000); log('shared', await ui(BAR)); shot('film-watch');
+  log('friend told', await f.evaluate(() => ({ open: sent.filter(o => o.a === 'open').pop()?.url, note: note.innerText, title: nTitle.textContent, time: nT.textContent })));
+  const T = `(${TIME})()`, st = async t => { const a = await ui(`({t:nT.textContent,s:nState.textContent,btn:nPlay.dataset.i})`), b = await site(T); log(t, a, 'real video', b); };
+  await st('playing');
+  await f.evaluate(() => nPlay.click()); await sleep(2500); await st('friend paused'); await sleep(2000); await st('still paused');
+  await f.evaluate(() => nPlay.click()); await sleep(4000); await st('friend played');
+  await f.evaluate(() => nFwd.click()); await sleep(6000); await st('friend +10'); await sleep(5000); await st('5s later');
+  sh('adb shell input tap 540 350'); await sleep(3000); log('tap to fill', await ui(BAR)); await st('after tap'); shot('film-filled');
   await ui('cVideo.click()'); await f.evaluate(() => document.querySelector('#cVideo').click()); await sleep(8000);
   log('call', await ui(BAR), await ui(`[...document.querySelectorAll('.seat video')].map(v=>v.videoWidth)`), '| friend', await f.evaluate(() => [...document.querySelectorAll('.seat video')].map(v => v.videoWidth))); shot('call');
   await ui('nFull.click()'); await sleep(4000); await f.evaluate(() => { say.value = 'This scene!'; sayForm.requestSubmit(); document.querySelector('#reacts button').click(); }); await sleep(900); shot('landscape-subtitle');
   const sz = sh('adb shell wm size').match(/(\d+)x(\d+)/); sh(`adb shell input tap ${+sz[2] - 180} 90`); await sleep(1500); shot('landscape-chat');
   sh('adb shell input keyevent 4'); await sleep(800); sh('adb shell input keyevent 4'); await sleep(2500); shot('back-portrait');
-  for (const [tag, i] of [['netflix', 1], ['prime', 2], ['hotstar', 3], ['zee5', 4], ['sonyliv', 5], ['aha', 6], ['sunnxt', 7]]) {
-    await ui(`document.querySelectorAll('.site')[${i}].click()`); await sleep(13000); log(tag, await site(`({url:location.href,title:document.title,text:document.body.innerText.replace(/\\s+/g,' ').slice(0,160)})`)); shot('site-' + tag);
-  }
   log('alive', sh('adb shell pidof com.harshith.balcony').trim()); 
   await br.close(); process.exit(0);
 })().catch(e => { log('CRASH', e.stack); shot('crash'); process.exit(1); });

@@ -1,6 +1,8 @@
 name: Build Balcony APK
 on:
   push:
+    branches: [main]
+    paths-ignore: ['test/**', '.github/workflows/e2e.yml', 'README.md']
   workflow_dispatch:
 permissions:
   contents: write
