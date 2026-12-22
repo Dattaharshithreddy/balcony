@@ -55,6 +55,7 @@
     const on = fit && ytWatch(), root = document.documentElement;
     if (root.classList.contains('balcony-fit') !== on) { root.classList.toggle('balcony-fit', on); setTimeout(() => dispatchEvent(new Event('resize')), 50); }
   }
+  const own = {};                            // play/pause we caused ourselves must never look like the viewer's choice
   let touched = 0;
   for (const ev of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(ev, e => { if (e.isTrusted) touched = Date.now(); }, { capture: true, passive: true });
   const hooked = new WeakSet();
@@ -63,14 +64,24 @@
     for (const ev of ['play', 'pause', 'seeking', 'seeked', 'ended', 'waiting', 'playing'])
       e.addEventListener(ev, () => { if (e === v) report(ev); });
   }
-  const isAd = () => yt ? !!document.querySelector('.ad-showing,.ad-interrupting')
+  function ytAd(e) {
+    if (document.querySelector('.ad-showing,.ad-interrupting')) return true;
+    const mp = document.getElementById('movie_player');
+    try { if (mp.getAdState() === 1) return true; } catch (x) {}
+    try {                                   // the ad borrows the same video element: compare with the movie's real length
+      const d = mp.getPlayerResponse().videoDetails, len = +d.lengthSeconds;
+      return !d.isLive && len > 0 && isFinite(e.duration) && location.href.includes(d.videoId) && Math.abs(len - e.duration) > 4;
+    } catch (x) { return false; }
+  }
+  const isAd = e => yt ? ytAd(e)
     : /primevideo|amazon/.test(host) ? !!document.querySelector('.atvwebplayersdk-ad-timer-remaining-time, [class*="adtimeindicator"]') : false;
   function report(ev) {
+    if (own[ev]) { const mine = Date.now() - own[ev] < 1500; own[ev] = 0; if (mine) ev = null; }
     const e = pick();
     if (!e) { if (had) { had = false; post({ has: false }); } return; }
     had = true;
     post({ has: true, ev: ev || null, t: e.currentTime, dur: isFinite(e.duration) ? e.duration : 0, live: !isFinite(e.duration),
-      paused: e.paused, ended: e.ended, ad: isAd(), stall: e.readyState < 3 && !e.ended, rs: e.readyState, seeking: e.seeking, user: Date.now() - touched < 1500, rate: e.playbackRate,
+      paused: e.paused, ended: e.ended, ad: isAd(e), stall: e.readyState < 3 && !e.ended, rs: e.readyState, seeking: e.seeking, user: Date.now() - touched < 1500, rate: e.playbackRate,
       full: ytPhone || !!document.fullscreenElement });
   }
   function nfPlayer() {
@@ -82,7 +93,9 @@
     let c; try { c = JSON.parse(m.data); } catch (e) { return; }
     if (c.cmd === 'fit') { fit = !!c.on; ytFit(); return; }
     const e = pick(); if (!e) return;
-    if (c.cmd === 'play') Promise.resolve(e.play()).catch(() => post({ blocked: true }));
+    if (c.cmd === 'play' && e.paused) own.play = Date.now();
+    if (c.cmd === 'pause' && !e.paused) own.pause = Date.now();
+    if (c.cmd === 'play') Promise.resolve(e.play()).catch(x => { if (x && x.name === 'NotAllowedError') post({ blocked: true }); });
     if (c.cmd === 'pause') e.pause();
     if (c.cmd === 'seek') { if (nf) { try { nfPlayer().seek(Math.round(c.t * 1000)); return; } catch (x) {} } e.currentTime = c.t; }
     if (c.cmd === 'rate') e.playbackRate = c.r;

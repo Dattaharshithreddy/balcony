@@ -88,8 +88,8 @@ async function enter(code) {
       if (fresh) picked(M.get(f)?.name || 'A friend');
       else if (old && R.sync.s !== old && old.playing !== R.sync.s.playing && !R.sync.s.held) flash(`${M.get(f)?.name || 'Friend'} ${R.sync.s.playing ? 'pressed play' : 'paused'}`);
     })
-    .on('chat', (d, f) => { const m = { n: M.get(f)?.name || 'Friend', f, x: String(d.x || '').slice(0, 500), at: +d.at || null }; if (m.x) { say(m); native({ a: 'subtitle', name: m.n, text: m.x }); } })
-    .on('log', d => { if (!R.log.length && Array.isArray(d)) d.slice(-25).forEach(m => m && say({ n: String(m.n).slice(0, 18), f: String(m.f), x: String(m.x).slice(0, 500), at: +m.at || null })); })
+    .on('chat', (d, f) => { const m = { n: M.get(f)?.name || 'Friend', f, x: String(d.x || '').slice(0, 500), at: +d.at || null, w: when(d.w, f) }; if (m.x) { say(m); native({ a: 'subtitle', name: m.n, text: m.x }); } })
+    .on('log', (d, f) => { if (!R.log.length && Array.isArray(d)) d.slice(-25).forEach(m => m && say({ n: String(m.n).slice(0, 18), f: String(m.f), x: String(m.x).slice(0, 500), at: +m.at || null, w: when(m.w, f) })); })
     .on('react', d => REACTS.includes(d.e) && native({ a: 'react', e: d.e }))
     .on('rtc', (d, f) => { if (M.has(f)) R?.call.signal(d, f); });
   const r = R;
@@ -99,6 +99,9 @@ async function enter(code) {
 }
 const me = () => ({ name: R.name, busy: R.sync.busy, call: R.call.on, cam: R.call.cam, mic: R.call.mic, key: R.sync.p ? titleKey(R.sync.p.url) : '' });
 const presence = () => R && R.net.send('here', me());
+// Sent time by this phone's clock, even if the friend's clock is set differently.
+function when(w, f) { const n = Date.now(), t = +w - (R?.best.get(f)?.off || 0); return t > n - 864e5 && t <= n ? t : n; }
+const clock = w => new Date(w).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 const ping = () => R && R.net.send('ping', { t0: Date.now() });
 function gone(f) { const m = R?.M.get(f); if (!m) return; R.M.delete(f); R.best.delete(f); R.call.drop(f); sys(m.name + ' left'); R.call.refresh(); paint(); }
 function leave() {
@@ -167,13 +170,13 @@ function say(m) {
   R.log.push(m); if (R.log.length > 60) R.log.shift();
   const mine = m.f === R.id, d = document.createElement('div'); d.className = 'msg' + (mine ? ' me' : '');
   if (!mine) { const b = document.createElement('b'); b.textContent = m.n; b.style.color = `color-mix(in srgb, ${color(m.f)} 55%, white)`; d.append(b); }
-  d.append(m.x); if (m.at) { const i = document.createElement('i'); i.textContent = 'at ' + mmss(m.at); d.append(i); }
+  d.append(m.x); const i = document.createElement('i'); i.textContent = clock(m.w) + (m.at ? ', at ' + mmss(m.at) + ' in the movie' : ''); d.append(i);
   add(d); $('bChat').textContent = (mine ? 'You' : m.n) + ': ' + m.x;
 }
 function sys(x) { const d = document.createElement('div'); d.className = 'msg sys'; d.textContent = x; add(d); $('bChat').textContent = x; }
 $('sayForm').onsubmit = e => {
   e.preventDefault(); const x = $('say').value.trim(); if (!x || !R) return; $('say').value = '';
-  const at = R.sync.matches() ? Math.round(R.sync.target()) : null; say({ n: R.name, f: R.id, x, at }); R.net.send('chat', { x, at });
+  const p = R.sync.p, at = R.sync.matches() && !p.ad ? Math.round(p.t) : null, w = Date.now(); say({ n: R.name, f: R.id, x, at, w }); R.net.send('chat', { x, at, w });
 };
 const invite = () => R && native({ a: 'share', text: `Movie tonight? 🍿 Open the Balcony app and paste this code to join me: ${pretty(R.code)}` });
 $('tShare').onclick = invite;
@@ -230,7 +233,10 @@ function draw() {
   if (s) {
     $('nTitle').textContent = s.title;
     const waiters = [sync.busy && 'you', ...list.filter(m => m.busy).map(m => m.name)].filter(Boolean);
-    $('nState').textContent = !on ? 'Not open on your phone yet' : s.held ? `Waiting for ${waiters.join(' and ') || 'everyone'}${sync.busy === 'ad' || list.some(m => m.busy === 'ad') ? ' (ad)' : ''}` : s.playing ? 'In sync' : 'Paused for everyone';
+    const theirs = waiters.filter(w => w !== 'you'), ad = list.some(m => m.busy === 'ad');
+    $('nState').textContent = !on ? 'Not open on your phone yet'
+      : sync.p?.ad ? 'Ad playing. Your movie continues after it'
+      : s.held ? (theirs.length ? `Waiting for ${theirs.join(' and ')}${ad ? ' (ad)' : ''}` : 'Loading') : s.playing ? (list.length ? 'In sync' : 'Playing') : list.length ? 'Paused for everyone' : 'Paused';
     $('nState').style.color = s.held ? 'var(--gold)' : ''; ico('nPlay', sync.want ? 'pause' : 'play'); $('nSeek').disabled = s.live || !s.dur;
   }
   // one note at a time, most useful first
@@ -256,11 +262,12 @@ window.fromNative = o => {
   }
   if (o.a === 'page') { site.url = o.url || site.url; site.title = o.title ?? site.title; if (R?.sync.p && R.sync.p.url !== site.url) R.sync.player({ has: false }); paint(); }
   if (o.a === 'player' && R && site.url) {
-    if (o.blocked) { R.sync.blocked = true; return paint(); }
+    if (o.blocked) { R.sync.blocked = true; if (R.sync.matches() && R.sync.want) R.sync.commit({ playing: false, pos: R.sync.p.t }); return paint(); }
     const was = R.sync.matches(), had = !!R.sync.p, full = R.sync.p?.full; if (!o.paused) R.sync.blocked = false;
     if (o.ev === 'pause' && Date.now() - callAt < 6000) o.ev = null;
     R.sync.player({ ...o, url: site.url });
     const is = R.sync.matches(); if (is && !was && mode === 'browse') setMode('watch');
+    if (R.sync.adWas !== !!o.ad) { R.sync.adWas = !!o.ad; paint(); }
     if (is !== was || had !== !!o.has || full !== o.full) { if (vol !== 1) native({ a: 'player', cmd: 'volume', v: vol }); paint(); }
   }
   if (o.a === 'wide') wide = o.on;

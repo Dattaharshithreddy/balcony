@@ -48,7 +48,9 @@ export class Sync {
   share(title) {
     const p = this.p; if (!p?.has) return;
     this.matchedAt = this.now() - 9e3;
-    this.commit({ key: titleKey(p.url), url: cleanUrl(p.url), title: title || 'a video', playing: !p.paused, held: false, pos: p.t, dur: p.live ? 0 : num(p.dur), live: !!p.live });
+    // During an ad the player shows the ad's own time and length: start the movie at 0 once the ad is over.
+    this.commit({ key: titleKey(p.url), url: cleanUrl(p.url), title: title || 'a video', playing: p.ad || !p.paused, held: !!p.ad, pos: p.ad ? 0 : p.t, dur: p.live || p.ad ? 0 : num(p.dur), live: !!p.live && !p.ad });
+    if (p.ad) this.setBusy('ad');
   }
   receive(d, offset = 0) {              // offset = sender clock - my clock (ms)
     if (!d || typeof d.key !== 'string' || !Number.isFinite(d.pos) || !Number.isFinite(d.at) || !Number.isInteger(d.ver)) return false;
@@ -74,6 +76,11 @@ export class Sync {
     const is = this.matches();
     if (is && !was && !(this.matchedAt > 0 && this.matchedAt < now - 8e3 && this.s.by === this.id)) this.matchedAt = now;
     if (!is) { this.setBusy(null); this.q = {}; this.tick(); return; }
+    // The movie's length comes from this phone's own player, never from an ad.
+    if (!p.ad && !p.live && p.dur > 0 && Math.abs(p.dur - this.s.dur) > 1) { this.s.dur = p.dur; this.io.change(); }
+    if (p.ad) { delete this.q.pause; delete this.q.jump; if (p.ev === 'pause' && p.user) this.q.adStop = true; if (!p.paused) this.q.adStop = false; }
+    if (!this.want || p.ad || (!p.paused && this.q.lastT !== p.t)) this.q.moved = now;
+    this.q.lastT = p.t;
     this.trackBusy(p, now);
     const settled = now - this.matchedAt > 4000 && !this.busy && now - (this.q.freeAt || 0) > 2000;
     // p.user: the viewer touched the page just before this event, so it is certainly a person's choice.
@@ -91,6 +98,7 @@ export class Sync {
   loading(p, now) {                     // once waiting, wait for a real buffer (or 1.5 s of steady data)
     const q = this.q;
     if (p.stall) { q.okSince = 0; return true; }
+    if (this.want && !p.ended && !q.pause && now - q.moved > 2500) return true;      // told to play, but the picture isn't moving
     if (this.busy !== 'loading' || !(p.rs < 4)) return false;
     q.okSince = q.okSince || now;
     return now - q.okSince < 1500;
@@ -100,7 +108,11 @@ export class Sync {
     if (!why) { delete q.why; delete q.gaveUp; if (this.busy) { q.freeAt = now; this.setBusy(null); } return; }
     if (q.why !== why) { q.why = why; q.since = now; }
     const age = now - q.since;
-    if (why === 'loading' && age > 25000) { q.gaveUp = true; this.setBusy(null); return; }   // don't freeze friends forever
+    if (why === 'loading' && age > 25000) {
+      q.gaveUp = true; this.setBusy(null);
+      if (!this.io.others().length) this.commit({ playing: false, pos: p.t });       // alone: stop the clock too
+      return;
+    }   // don't freeze friends forever
     if (q.gaveUp || this.busy === why) return;
     if (age >= (why === 'ad' ? 300 : 1500) && (this.want || this.s.held || this.busy)) {
       this.setBusy(why);
@@ -120,6 +132,7 @@ export class Sync {
       const o = this.io.others();
       if (!o.some(m => m.busy) && !o.some(m => m.id < this.id)) this.commit({ held: false });
     }
+    if (this.matches() && p.ad && p.paused && s.playing && !q.adStop && now > (q.cmdPlay || 0)) { q.cmdPlay = now + 2000; this.io.player({ cmd: 'play' }); }   // let ads run
     if (!this.matches() || p.ad || p.ended) return;
     if (q.pause && now >= q.pause) {
       delete q.pause;
@@ -134,7 +147,7 @@ export class Sync {
     if (q.pause) return;
     const cmd = c => this.io.player(c), want = this.want, target = this.target();
     if (want === p.paused && now > (q.cmdPlay || 0)) { q.cmdPlay = now + 900; cmd({ cmd: want ? 'play' : 'pause' }); }
-    if (s.live) return;
+    if (s.live || (want && p.paused)) return;      // get it playing first, then line it up
     const cur = p.t + (p.paused ? 0 : (now - p.rx) / 1000 * (p.rate || 1)), drift = cur - target;
     this.drift = drift;
     // Right after a start, join or resume a jump goes unnoticed, so line up tightly then; mid-scene, be gentle.
