@@ -22,7 +22,7 @@ import org.json.JSONObject
 /** Shows each service's own site icon, the way a browser does for bookmarks. Nothing is bundled; icons are cached on the phone. */
 class SiteIcons(private val context: Context, private val show: (name: String, dataUrl: String) -> Unit) {
     private val pool = Executors.newScheduledThreadPool(4)
-    private val dir = File(context.filesDir, "icons2").apply { mkdirs(); File(context.filesDir, "icons").deleteRecursively() }
+    private val dir = File(context.filesDir, "icons3").apply { mkdirs(); listOf("icons", "icons2").forEach { File(context.filesDir, it).deleteRecursively() } }
     private val agent = WebSettings.getDefaultUserAgent(context)
     private val sites = HashMap<String, String>()          // name -> host
 
@@ -77,10 +77,17 @@ class SiteIcons(private val context: Context, private val show: (name: String, d
         for (y in 0 until h) for (x in 0 until w) if (solid(x, y)) { if (x < l) l = x; if (x > r) r = x; if (y < t) t = y; if (y > m) m = y }
         if (r < 0) return out
         val iw = r - l + 1; val ih = m - t + 1
-        // A full icon has colour near all four corners of its shape.
-        val q = 5
-        val full = abs(iw - ih) <= maxOf(iw, ih) / 12 && listOf(l + iw / q to t + ih / q / 2, r - iw / q to t + ih / q / 2, l + iw / q to m - ih / q / 2, r - iw / q to m - ih / q / 2,
-            l + iw / q / 2 to t + ih / q, r - iw / q / 2 to m - ih / q).all { solid(it.first, it.second) }
+        fun at(fx: Float, fy: Float) = (l + (iw - 1) * fx).toInt() to (t + (ih - 1) * fy).toInt()
+        fun allSolid(vararg pts: Pair<Int, Int>) = pts.all { solid(it.first, it.second) }
+        val square = abs(iw - ih) <= maxOf(iw, ih) / 12
+        val corners = allSolid(at(.1f, .1f), at(.9f, .1f), at(.1f, .9f), at(.9f, .9f))
+        // Round icon in one colour: carry that colour out to the corners so it fills the tile.
+        val rim = listOf(at(.05f, .5f), at(.95f, .5f), at(.5f, .05f), at(.5f, .95f), at(.19f, .19f), at(.81f, .81f))
+        val tone = px[rim[0].second * w + rim[0].first]
+        val round = square && !corners && rim.all { (x, y) -> val q = px[y * w + x]
+            (q ushr 24) > 230 && listOf(16, 8, 0).all { abs(((q shr it) and 255) - ((tone shr it) and 255)) < 40 } }
+        if (round) c.drawColor(tone or (0xFF shl 24))
+        val full = square && corners || round
         val room = if (full) n.toFloat() else n * .7f
         val k = if (full) maxOf(room / iw, room / ih) else minOf(room / iw, room / ih)
         val dw = iw * k; val dh = ih * k
