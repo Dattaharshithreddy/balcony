@@ -1,0 +1,181 @@
+12-22 17:05:26.593  2365  4670 W chromium: [WARNING:timestamp_aligner.cc(130)] too short translated timestamp interval: system time (us) = 252593750, interval (us) = 724
+12-22 17:05:28.616  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277613161
+12-22 17:05:29.530   564  1850 I MediaFocusControl: requestAudioFocus() from uid/pid 10209/2226 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@c94a5f9org.chromium.content.browser.AudioFocusDelegate@d72b93e callingPack=com.harshith.balcony req=1 flags=0x0 sdk=35
+12-22 17:05:30.048  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277739161
+12-22 17:05:30.175  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277743661
+12-22 17:05:30.430  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277770751
+12-22 17:05:30.454  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277775161
+12-22 17:05:30.608  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277788661
+12-22 17:05:30.781  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277793251
+12-22 17:05:30.781  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277797661
+12-22 17:05:30.781  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277806661
+12-22 17:05:30.916  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277811161
+12-22 17:05:30.981  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277815661
+12-22 17:05:30.992  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277824751
+12-22 17:05:31.172  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277833661
+12-22 17:05:31.318  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277842751
+12-22 17:05:31.318  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277847161
+12-22 17:05:31.318  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277851661
+12-22 17:05:31.386  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277860661
+12-22 17:05:31.850  2365  4670 W chromium: [WARNING:timestamp_aligner.cc(130)] too short translated timestamp interval: system time (us) = 257853024, interval (us) = 655
+12-22 17:05:31.952  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277901161
+12-22 17:05:31.953  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277905661
+12-22 17:05:32.024  2365  4670 W chromium: [WARNING:timestamp_aligner.cc(130)] too short translated timestamp interval: system time (us) = 258026541, interval (us) = 866
+12-22 17:05:32.189  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277923661
+12-22 17:05:32.230  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277932661
+12-22 17:05:32.265  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277937161
+12-22 17:05:32.467  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277946611
+12-22 17:05:32.481  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277950751
+12-22 17:05:32.481  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277955161
+12-22 17:05:32.764  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277968661
+12-22 17:05:32.764  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277973161
+12-22 17:05:32.764  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277977661
+12-22 17:05:32.765  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277986751
+12-22 17:05:33.005  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277991161
+12-22 17:05:33.029  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3277995661
+12-22 17:05:33.029  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278004751
+12-22 17:05:33.029  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278009251
+12-22 17:05:33.345  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278013751
+12-22 17:05:33.345  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278022751
+12-22 17:05:33.345  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278027161
+12-22 17:05:33.345  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278031751
+12-22 17:05:33.413  2365  2473 W chromium: [WARNING:video_receive_stream2.cc(908)] Failed to decode frame. Return code: -1, SSRC: 365818938, frame RTP timestamp: 3278103661, type: delta, size: 2572, width: 0, height: 0, spatial idx: 0, temporal idx: -1, id: 30557
+12-22 17:05:33.531  2365  4670 W chromium: [WARNING:timestamp_aligner.cc(130)] too short translated timestamp interval: system time (us) = 259533230, interval (us) = 694
+12-22 17:05:33.531  2365  4670 W chromium: [WARNING:timestamp_aligner.cc(130)] too short translated timestamp interval: system time (us) = 259533391, interval (us) = 161
+12-22 17:05:34.069  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278040661
+12-22 17:05:34.069  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278045341
+12-22 17:05:34.076  1487  1487 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.harshith.balcony, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+12-22 17:05:34.079   564  1105 W PackageConfigPersister: App-specific configuration not found for packageName: com.harshith.balcony and userId: 0
+12-22 17:05:34.090  2226  4710 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.harshith.balcony
+12-22 17:05:34.529   564  1849 I WindowManager: finishDrawing of orientation change: Window{50f8781 u0 com.harshith.balcony/com.harshith.balcony.MainActivity} 763ms
+12-22 17:05:34.648   564   586 V WindowManager:         {WCT{RemoteToken{5381eba Task{54833fb #8 type=standard A=10209:com.harshith.balcony}}} m=CHANGE f=NONE p=WCT{RemoteToken{93ae81f DefaultTaskDisplayArea@152930065}} leash=Surface(name=Task=8)/@0x5a896f3 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 2400, 1080) d=0 r=0->1:0 taskParent=-1},
+12-22 17:05:34.711  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278130751
+12-22 17:05:34.732  2365  2473 W chromium: [WARNING:video_receive_stream2.cc(908)] Failed to decode frame. Return code: -1, SSRC: 365818938, frame RTP timestamp: 3278220661, type: delta, size: 2317, width: 0, height: 0, spatial idx: 0, temporal idx: -1, id: 30576
+12-22 17:05:34.738  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278135161
+12-22 17:05:34.738  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278139931
+12-22 17:05:34.975  2365  4670 W chromium: [WARNING:timestamp_aligner.cc(130)] too short translated timestamp interval: system time (us) = 260977584, interval (us) = 632
+12-22 17:05:35.068   564  1104 D ActivityManager: sync unfroze 3317 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 6
+12-22 17:05:35.213   564  1105 W ProcessStats: Tracking association SourceState{5f4170f com.google.android.googlequicksearchbox:search/10144 BFgs #5526} whose proc state 4 is better than process ProcessState{a220ee1 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/10144 pkg=com.google.android.googlequicksearchbox} proc state 14 (2 skipped)
+12-22 17:05:35.437  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278148661
+12-22 17:05:35.465  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278153161
+12-22 17:05:35.466  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278162251
+12-22 17:05:36.068  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278265661
+12-22 17:05:36.090  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278274661
+12-22 17:05:36.090  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278279161
+12-22 17:05:36.435  2365  2468 W chromium: [WARNING:video_receive_stream2.cc(908)] Failed to decode frame. Return code: -1, SSRC: 365818938, frame RTP timestamp: 3278373751, type: delta, size: 2319, width: 0, height: 0, spatial idx: 0, temporal idx: -1, id: 30602
+12-22 17:05:37.033  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278288161
+12-22 17:05:37.039  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278292661
+12-22 17:05:37.344  2365  2468 W chromium: [WARNING:video_receive_stream2.cc(908)] Failed to decode frame. Return code: -1, SSRC: 365818938, frame RTP timestamp: 3278454661, type: delta, size: 2163, width: 0, height: 0, spatial idx: 0, temporal idx: -1, id: 30615
+12-22 17:05:37.534  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278297161
+12-22 17:05:37.534  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278301751
+12-22 17:05:37.570  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278310661
+12-22 17:05:37.570  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278315251
+12-22 17:05:37.572  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278387161
+12-22 17:05:37.572  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278391751
+12-22 17:05:38.222   564  1105 I MediaFocusControl: requestAudioFocus() from uid/pid 10209/2226 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@c94a5f9org.chromium.content.browser.AudioFocusDelegate@d72b93e callingPack=com.harshith.balcony req=1 flags=0x0 sdk=35
+12-22 17:05:38.759  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278499661
+12-22 17:05:38.804  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278508661
+12-22 17:05:38.806  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278513161
+12-22 17:05:38.816  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278517751
+12-22 17:05:39.016  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278526661
+12-22 17:05:39.017  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278531251
+12-22 17:05:39.189  2365  2473 W chromium: [WARNING:video_stream_encoder.cc(1533)] Same/old NTP timestamp (4006947939186 <= 4006947939186) for incoming frame. Dropping.
+12-22 17:05:39.310  2365  2468 W chromium: [WARNING:video_receive_stream2.cc(908)] Failed to decode frame. Return code: -1, SSRC: 365818938, frame RTP timestamp: 3278630161, type: delta, size: 1938, width: 0, height: 0, spatial idx: 0, temporal idx: -1, id: 30644
+12-22 17:05:39.623  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278540161
+12-22 17:05:39.722  2365  4670 W chromium: [WARNING:timestamp_aligner.cc(130)] too short translated timestamp interval: system time (us) = 265724756, interval (us) = 967
+12-22 17:05:39.731  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278544751
+12-22 17:05:39.731  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278549251
+12-22 17:05:39.731  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278553751
+12-22 17:05:39.911  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278562751
+12-22 17:05:39.916  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278567161
+12-22 17:05:40.565  2365  2473 W chromium: [WARNING:video_receive_stream2.cc(908)] Failed to decode frame. Return code: -1, SSRC: 365818938, frame RTP timestamp: 3278742661, type: delta, size: 2582, width: 0, height: 0, spatial idx: 0, temporal idx: -1, id: 30663
+12-22 17:05:40.765  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278652661
+12-22 17:05:40.915  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278657161
+12-22 17:05:40.925  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278661661
+12-22 17:05:40.926  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278670661
+12-22 17:05:40.963  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278675161
+12-22 17:05:40.964  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278679661
+12-22 17:05:41.473  2365  4670 W chromium: [WARNING:timestamp_aligner.cc(130)] too short translated timestamp interval: system time (us) = 267475225, interval (us) = 905
+12-22 17:05:42.376  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278832661
+12-22 17:05:42.412  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278837161
+12-22 17:05:42.574  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278841661
+12-22 17:05:42.574  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278850661
+12-22 17:05:42.574  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278855161
+12-22 17:05:42.881  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278864161
+12-22 17:05:42.886  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278868661
+12-22 17:05:42.886  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278873251
+12-22 17:05:42.932  2365  2468 W chromium: [WARNING:video_receive_stream2.cc(908)] Failed to decode frame. Return code: -1, SSRC: 365818938, frame RTP timestamp: 3278954251, type: delta, size: 1666, width: 0, height: 0, spatial idx: 0, temporal idx: -1, id: 30698
+12-22 17:05:43.098  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278877661
+12-22 17:05:43.231  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278886751
+12-22 17:05:43.238  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3278891161
+12-22 17:05:45.775  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279139021
+12-22 17:05:45.932  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279143161
+12-22 17:05:45.941  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279147751
+12-22 17:05:45.941  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279156661
+12-22 17:05:45.986  2365  2468 W chromium: [WARNING:video_receive_stream2.cc(908)] Failed to decode frame. Return code: -1, SSRC: 365818938, frame RTP timestamp: 3279233161, type: delta, size: 2353, width: 0, height: 0, spatial idx: 0, temporal idx: -1, id: 30745
+12-22 17:05:46.001  2365  4674 W chromium: [WARNING:transport_feedback_adapter.cc(263)] Failed to lookup send time for 1 packet. Send time history too small?
+12-22 17:05:46.273  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279161161
+12-22 17:05:46.273  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279170341
+12-22 17:05:46.427  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279174751
+12-22 17:05:46.565  2226  2232 I arshith.balcony: Background concurrent mark compact GC freed 4342KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 4659KB/9318KB, paused 206us,14.811ms total 137.467ms
+12-22 17:05:46.738  1487  1487 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.harshith.balcony, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-22 17:05:46.750   564  1849 W PackageConfigPersister: App-specific configuration not found for packageName: com.harshith.balcony and userId: 0
+12-22 17:05:47.157  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279273661
+12-22 17:05:47.494  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279301111
+12-22 17:05:47.660  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279309661
+12-22 17:05:47.667  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279318661
+12-22 17:05:47.805  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279323161
+12-22 17:05:47.834  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279336751
+12-22 17:05:47.882  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279341251
+12-22 17:05:47.999  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279345661
+12-22 17:05:48.232   564  1849 I MediaFocusControl: requestAudioFocus() from uid/pid 10209/2226 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@c94a5f9org.chromium.content.browser.AudioFocusDelegate@d72b93e callingPack=com.harshith.balcony req=1 flags=0x0 sdk=35
+12-22 17:05:48.269  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279368161
+12-22 17:05:48.598  2365  2468 W chromium: [WARNING:video_receive_stream2.cc(908)] Failed to decode frame. Return code: -1, SSRC: 365818938, frame RTP timestamp: 3279462751, type: delta, size: 2749, width: 0, height: 0, spatial idx: 0, temporal idx: -1, id: 30783
+12-22 17:05:48.866  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279372661
+12-22 17:05:48.867  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279377161
+12-22 17:05:48.867  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279381661
+12-22 17:05:48.867  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279390751
+12-22 17:05:49.087  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279395161
+12-22 17:05:49.087  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279399751
+12-22 17:05:49.404  2365  4674 E chromium: [ERROR:stun_port.cc(101)] Binding request timed out from [0:0:0:x:x:x:x:x]:42166 (any)
+12-22 17:05:49.404  2365  4674 E chromium: [ERROR:stun_port.cc(101)] Binding request timed out from [0:0:0:x:x:x:x:x]:42166 (any)
+12-22 17:05:49.846  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279503161
+12-22 17:05:49.846  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279507661
+12-22 17:05:49.846  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279516661
+12-22 17:05:50.161  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279521161
+12-22 17:05:50.366  2365  2470 W chromium: [WARNING:video_receive_stream2.cc(908)] Failed to decode frame. Return code: -1, SSRC: 365818938, frame RTP timestamp: 3279624751, type: delta, size: 2299, width: 0, height: 0, spatial idx: 0, temporal idx: -1, id: 30810
+12-22 17:05:50.580  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279525661
+12-22 17:05:50.581  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279534661
+12-22 17:05:50.581  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279539161
+12-22 17:05:50.581  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279544021
+12-22 17:05:50.618  2365  4674 W chromium: [WARNING:video_receive_stream2.cc(818)] No decodable frame in 224303 us requesting keyframe. Last RTP timestamp 3279651751.
+12-22 17:05:51.508  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279552661
+12-22 17:05:51.670  2365  2468 W chromium: [WARNING:video_receive_stream2.cc(908)] Failed to decode frame. Return code: -1, SSRC: 365818938, frame RTP timestamp: 3279741661, type: delta, size: 3719, width: 0, height: 0, spatial idx: 0, temporal idx: -1, id: 30830
+12-22 17:05:52.381  2365  4670 W chromium: [WARNING:timestamp_aligner.cc(130)] too short translated timestamp interval: system time (us) = 278383588, interval (us) = 210
+12-22 17:05:52.398  2365  4670 W chromium: [WARNING:timestamp_aligner.cc(130)] too short translated timestamp interval: system time (us) = 278400864, interval (us) = 174
+12-22 17:05:52.442  2365  4670 W chromium: [WARNING:timestamp_aligner.cc(130)] too short translated timestamp interval: system time (us) = 278445024, interval (us) = 362
+12-22 17:05:52.551  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279557251
+12-22 17:05:52.557  2365  4670 W chromium: [WARNING:timestamp_aligner.cc(130)] too short translated timestamp interval: system time (us) = 278559185, interval (us) = 600
+12-22 17:05:52.557  2365  4670 W chromium: [WARNING:timestamp_aligner.cc(130)] too short translated timestamp interval: system time (us) = 278559356, interval (us) = 171
+12-22 17:05:52.558  2365  4670 W chromium: [WARNING:timestamp_aligner.cc(130)] too short translated timestamp interval: system time (us) = 278561064, interval (us) = 708
+12-22 17:05:52.564  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279660661
+12-22 17:05:52.564  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279665161
+12-22 17:05:52.564  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279669661
+12-22 17:05:52.568  2365  4670 W chromium: [WARNING:timestamp_aligner.cc(130)] too short translated timestamp interval: system time (us) = 278570136, interval (us) = 677
+12-22 17:05:52.571  2365  4670 W chromium: [WARNING:timestamp_aligner.cc(130)] too short translated timestamp interval: system time (us) = 278573220, interval (us) = 724
+12-22 17:05:52.574  2365  4670 W chromium: [WARNING:timestamp_aligner.cc(130)] too short translated timestamp interval: system time (us) = 278576909, interval (us) = 828
+12-22 17:05:52.579  2365  4670 W chromium: [WARNING:timestamp_aligner.cc(130)] too short translated timestamp interval: system time (us) = 278581815, interval (us) = 940
+12-22 17:05:52.593  2226  2436 E chromium: [ERROR:image_reader_gl_owner.cc(311)] number of concurrently acquired images has reached the limit
+12-22 17:05:52.636  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279678751
+12-22 17:05:52.636  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279683161
+12-22 17:05:52.636  2365  2468 W chromium: [WARNING:video_receive_stream2.cc(908)] Failed to decode frame. Return code: -1, SSRC: 365818938, frame RTP timestamp: 3279822661, type: delta, size: 2482, width: 0, height: 0, spatial idx: 0, temporal idx: -1, id: 30843
+12-22 17:05:52.762  2365  4670 W chromium: [WARNING:timestamp_aligner.cc(130)] too short translated timestamp interval: system time (us) = 278764756, interval (us) = 240
+12-22 17:05:53.014  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279764431
+12-22 17:05:53.379  2226  2436 E chromium: [ERROR:image_reader_gl_owner.cc(311)] number of concurrently acquired images has reached the limit
+12-22 17:05:54.184  2365  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 3279894661
+12-22 17:05:54.220  2365  4674 W chromium: [WARNING:openssl_adapter.cc(820)] write_alert warning close notify SSL negotiation finished successfully
+12-22 17:05:54.249  2226  4691 W chromium: [WARNING:sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
+12-22 17:05:54.647  2226  2495 W arshith.balcony: Long monitor contention with owner VideoCaptureCamera2_CameraThread (4648) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1549) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onResultReceived(android.hardware.camera2.impl.CameraMetadataNative, android.hardware.camera2.impl.CaptureResultExtras, android.hardware.camera2.impl.PhysicalCaptureResultInfo[]) for 435ms
+12-22 17:05:54.994  2226  2436 E chromium: [ERROR:image_reader_gl_owner.cc(311)] number of concurrently acquired images has reached the limit
+12-22 17:05:55.422  2226  2436 E chromium: [ERROR:image_reader_gl_owner.cc(311)] number of concurrently acquired images has reached the limit
+12-22 17:05:55.936   564  1848 I MediaFocusControl: requestAudioFocus() from uid/pid 10209/2226 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@c94a5f9org.chromium.content.browser.AudioFocusDelegate@d72b93e callingPack=com.harshith.balcony req=1 flags=0x0 sdk=35
