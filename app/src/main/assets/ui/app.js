@@ -138,10 +138,13 @@ $('nSeek').oninput = () => { dragging = true; $('nT').textContent = mmss($('nSee
 $('nSeek').onchange = () => { dragging = false; R.sync.seek($('nSeek').value / 1000 * R.sync.s.dur); };
 
 /* ---------- calls ---------- */
-const joinCall = async cam => { try { await R.call.join(cam); } catch { flash(cam ? 'Allow the camera and microphone to start a video call.' : 'Allow the microphone to talk.'); } };
+const joinCall = async cam => { callShift(); try { await R.call.join(cam); callShift(); } catch { flash(cam ? 'Allow the camera and microphone to start a video call.' : 'Allow the microphone to talk.'); } };
 $('cVoice').onclick = () => R.call.on ? R.call.toggleMic() : joinCall(false);
 $('cVideo').onclick = async () => { if (!R.call.on) return joinCall(true); try { await R.call.toggleCam(); } catch { flash('Allow the camera to turn on video.'); } };
-$('cEnd').onclick = () => R.call.leave();
+$('cEnd').onclick = () => { callShift(); R.call.leave(); };
+// Android can pause the movie when call audio starts or stops. That isn't a person pausing, so don't pause everyone.
+let callAt = 0;
+const callShift = () => { callAt = Date.now(); };
 let vol = 1, quietAt = 0;
 async function duck() {
   if (!R) return;
@@ -185,7 +188,7 @@ function seatEl(id, me) {
 function seat(id, name, me, stream, cam, tag) {
   const s = seatEl(id, me), bk = s.querySelector('.bk'); s.querySelector('u').textContent = [...name][0]?.toUpperCase() || '?'; s.querySelector('span').textContent = me ? 'You' : name;
   let v = s.querySelector('video');
-  if (stream && !v) { v = document.createElement('video'); v.autoplay = v.playsInline = true; v.muted = me; bk.append(v); }
+  if (stream && !v) { v = document.createElement('video'); v.autoplay = v.playsInline = true; v.muted = me; bk.append(v); if (!me) { callShift(); const el = v; let n = 0; v.onpause = () => el.isConnected && n++ < 20 && setTimeout(() => el.play().catch(() => {}), 300); } }
   if (!stream && v) { v.remove(); v = null; }
   if (v) { if (v.srcObject !== stream) { v.srcObject = stream; v.play().catch(() => {}); } v.style.opacity = cam ? 1 : 0; }
   let e = s.querySelector('em'); if (tag && !e) { e = document.createElement('em'); bk.append(e); } if (e) tag ? e.textContent = tag : e.remove();
@@ -240,6 +243,7 @@ window.fromNative = o => {
   if (o.a === 'player' && R && site.url) {
     if (o.blocked) { R.sync.blocked = true; return paint(); }
     const was = R.sync.matches(), had = !!R.sync.p, full = R.sync.p?.full; if (!o.paused) R.sync.blocked = false;
+    if (o.ev === 'pause' && Date.now() - callAt < 6000) o.ev = null;
     R.sync.player({ ...o, url: site.url });
     const is = R.sync.matches(); if (is && !was && mode === 'browse') setMode('watch');
     if (is !== was || had !== !!o.has || full !== o.full) { if (vol !== 1) native({ a: 'player', cmd: 'volume', v: vol }); paint(); }

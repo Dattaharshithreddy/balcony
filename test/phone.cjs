@@ -56,11 +56,15 @@ process.on('exit', () => fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d
   await f.evaluate(() => nPlay.click()); await sleep(4000); await st('friend played');
   await f.evaluate(() => nFwd.click()); await sleep(6000); await st('friend +10'); await sleep(5000); await st('5s later');
   sh('adb shell input tap 540 350'); await sleep(3000); log('tap to fill', await ui(BAR)); await st('after tap'); shot('film-filled');
+  await site(`(${TIME}, (()=>{const d=(r,o)=>{o.push(...r.querySelectorAll('video'));r.querySelectorAll('*').forEach(e=>e.shadowRoot&&d(e.shadowRoot,o));return o};const v=d(document,[])[0];window.evs=[];for(const e of ['pause','play','waiting','playing'])v.addEventListener(e,()=>evs.push(e+'@'+(Date.now()%1e6)));return 1})())`);
   await ui('cVideo.click()'); await f.evaluate(() => document.querySelector('#cVideo').click()); await sleep(8000);
   log('call', await ui(BAR), await ui(`[...document.querySelectorAll('.seat video')].map(v=>v.videoWidth)`), '| friend', await f.evaluate(() => [...document.querySelectorAll('.seat video')].map(v => v.videoWidth))); shot('call');
+  for (let i = 0; i < 5; i++) { await sleep(2000); await st('in call ' + i); }
+  log('film events', await site('evs'), 'friend audio paused?', await ui("[...document.querySelectorAll('.seat:not(.me) video')].map(v=>v.paused)"));
   await ui('nFull.click()'); await sleep(4000); await f.evaluate(() => { say.value = 'This scene!'; sayForm.requestSubmit(); document.querySelector('#reacts button').click(); }); await sleep(900); shot('landscape-subtitle');
   const sz = sh('adb shell wm size').match(/(\d+)x(\d+)/); sh(`adb shell input tap ${+sz[2] - 180} 90`); await sleep(1500); shot('landscape-chat');
   sh('adb shell input keyevent 4'); await sleep(800); sh('adb shell input keyevent 4'); await sleep(2500); shot('back-portrait');
+  await ui('cEnd.click()'); await sleep(4000); await st('after call'); log('film events', await site('evs'));
   log('alive', sh('adb shell pidof com.harshith.balcony').trim()); 
   await br.close(); process.exit(0);
 })().catch(e => { log('CRASH', e.stack); shot('crash'); process.exit(1); });
