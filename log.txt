@@ -1,0 +1,57 @@
+Performing Streamed Install
+Success
+versionName=109.0.5414.123
+devices List of devices attached
+emulator-5554	device pages ["page https://appassets.androidplatform.net/assets/ui/index.html"]
+eval 2
+step devtools -> device
+https TypeError: Failed to fetch
+step fetch -> device
+wss open
+step wss -> device
+step room painted -> device
+step native layout -> device
+step keep on -> device
+create 
+step room -> device
+room SMS9-DZ3K {"mode":"lobby","title":"","state":"","share":"Find a movie and press play","dis":true,"seats":"H\nYou\n+\nFree","who":"Waiting for your friend","note":""}
+friend joined? {"mode":"lobby","title":"","state":"","share":"Find a movie and press play","dis":true,"seats":"H\nYou\nF\nFriend","who":"2 seated","note":""} | friend sees: FYouHHarshith
+chat on phone: Friend took a seat
+FriendHello from the other phone
+youtube page {"t":0,"d":null,"p":true,"m":false,"w":0,"rs":0,"full":false,"url":"https://m.youtube.com/watch?v=aqz-KE-bpKQ"}
+youtube playing {"t":0,"d":null,"p":false,"m":false,"w":0,"rs":0,"full":false,"url":"https://m.youtube.com/watch?v=aqz-KE-bpKQ"} {"mode":"browse","title":"","state":"","share":"Find a movie and press play","dis":true,"seats":"HYouFFriend","who":"2 seated","note":""}
+youtube shared {"mode":"browse","title":"","state":"","share":"Find a movie and press play","dis":true,"seats":"HYouFFriend","who":"2 seated","note":""} | friend told to open: 
+youtube after friend pauses {"t":0,"d":null,"p":false,"m":false,"w":0,"rs":0,"full":false,"url":"https://m.youtube.com/watch?v=aqz-KE-bpKQ"}
+youtube after friend plays and +10 {"t":0,"d":null,"p":false,"m":false,"w":0,"rs":0,"full":false,"url":"https://m.youtube.com/watch?v=aqz-KE-bpKQ"} {"mode":"browse","title":"","state":"","share":"Find a movie and press play","dis":true,"seats":"HYouFFriend","who":"2 seated","note":""}
+youtube after tapping movie {"t":0,"d":null,"p":false,"m":false,"w":0,"rs":0,"full":false,"url":"https://m.youtube.com/watch?v=aqz-KE-bpKQ"} {"mode":"browse","title":"","state":"","share":"Find a movie and press play","dis":true,"seats":"HYouFFriend","who":"2 seated","note":""}
+archive page {"none":1,"url":"https://archive.org/details/BigBuckBunny_124","title":"Big Buck Bunny : Free Download, Borrow, and Streaming : Internet Archive","text":"Skip to main content\nPlease Don't Scroll Past This The Internet Archive is working to keep the record straight by recording government websites, news publications, historical documents, and more—all p"}
+archive playing {"none":1,"url":"https://archive.org/details/BigBuckBunny_124","title":"Big Buck Bunny : Free Download, Borrow, and Streaming : Internet Archive","text":"Skip to main content\nPlease Don't Scroll Past This The Internet Archive is working to keep the record straight by recording government websites, news publications, historical documents, and more—all p"} {"mode":"browse","title":"","state":"","share":"Find a movie and press play","dis":true,"seats":"HYouFFriend","who":"2 seated","note":""}
+archive shared {"mode":"browse","title":"","state":"","share":"Find a movie and press play","dis":true,"seats":"HYouFFriend","who":"2 seated","note":""} | friend told to open: 
+archive after friend pauses {"none":1,"url":"https://archive.org/details/BigBuckBunny_124","title":"Big Buck Bunny : Free Download, Borrow, and Streaming : Internet Archive","text":"Skip to main content\nPlease Don't Scroll Past This The Internet Archive is working to keep the record straight by recording government websites, news publications, historical documents, and more—all p"}
+archive after friend plays and +10 {"none":1,"url":"https://archive.org/details/BigBuckBunny_124","title":"Big Buck Bunny : Free Download, Borrow, and Streaming : Internet Archive","text":"Skip to main content\nPlease Don't Scroll Past This The Internet Archive is working to keep the record straight by recording government websites, news publications, historical documents, and more—all p"} {"mode":"browse","title":"","state":"","share":"Find a movie and press play","dis":true,"seats":"HYouFFriend","who":"2 seated","note":""}
+archive after tapping movie {"none":1,"url":"https://archive.org/donate?origin=DonateBanner-20261220EOYdeploy1-IA2026EOYdeploy2Mobile-Mobile&referer=ctx%3Dia%3Buid%3D153047f2beb1f0aee9e812b1f72e62f1%3Burl%3Dhttps%253A%252F%252Farchive.org%253A443%252Fdetails.php%253Fidentifier%253DBigBuckBunny_124%2526&dollarAmounts=%5B10%2C+14%2C+50%5D&platform=ia&bannerTemplate=psa&amt=14","title":"Donate to the Internet Archive!","text":""} {"mode":"browse","title":"","state":"","share":"Find a movie and press play","dis":true,"seats":"HYouFFriend","who":"2 seated","note":""}
+call {"mode":"browse","title":"","state":"","share":"Find a movie and press play","dis":true,"seats":"HYouFFriend","who":"2 seated","note":""} [480,480] | friend [480,480]
+netflix {"url":"https://www.netflix.com/login?nextpage=https%3A%2F%2Fwww.netflix.com%2Fbrowse&serverState=BgiBxevcAxKpAm17R2LqXfUmlRRBpDL%2FE0Gm2E5TnjDtUkyXbRsr8%2Bk8BpIBKYjPIi6xr8sqJeSOIrnny7CwFfdP5HhJHsZ43e5gR7yQisWGOqZ2aNII7Rgj3UhiDsvS6pQKvy9QAMRc1L%2FsvXYdwAWrPQqrM3OXWJwC5Zy7aPj%2F0XPHFaTCCkLdMDFpR3vyDYialQfULbaRv5QnZOZStowGX3Ygdd5HGW5hRSr4HuzqFgoB4EQi3t1CZpaVMonA%2BzpVadHAZHR6XNiwOthfPQUvyXM7xvTdz2nJqrlk35V4IU6PdxYOXKRz9S1FoEOj5Uy9TKO1QuHikyl1whU5ubzqbP0qCdsfpVoJuXfi%2FyjrqwsXHFD5n4yGjJXrbQx2NVG%2BlcT4NDxOkwj0rmGXOmbrLRgGIg4KDPKiVQsVpuLZcalWXw%3D%3D","title":"Netflix","text":"Netflix Enter your info to sign in Or get started with a new account. Email or mobile number Password Continue Get Help This page is protected by Google reCAPTC"}
+prime NOPAGE
+ERR adb exec-out screencap -p > /home/runner/work/balcony/balcony/test/out/14-site-prime.png error: device offline
+
+hotstar NOPAGE
+ERR adb exec-out screencap -p > /home/runner/work/balcony/balcony/test/out/15-site-hotstar.png error: device 'emulator-5554' not found
+
+zee5 NOPAGE
+ERR adb exec-out screencap -p > /home/runner/work/balcony/balcony/test/out/16-site-zee5.png error: device 'emulator-5554' not found
+
+sonyliv NOPAGE
+ERR adb exec-out screencap -p > /home/runner/work/balcony/balcony/test/out/17-site-sonyliv.png error: device 'emulator-5554' not found
+
+aha NOPAGE
+ERR adb exec-out screencap -p > /home/runner/work/balcony/balcony/test/out/18-site-aha.png error: device 'emulator-5554' not found
+
+sunnxt NOPAGE
+ERR adb exec-out screencap -p > /home/runner/work/balcony/balcony/test/out/19-site-sunnxt.png error: device 'emulator-5554' not found
+
+ERR adb shell pidof com.harshith.balcony adb: device 'emulator-5554' not found
+
+alive 
+ERR adb logcat -d -t 4000 - waiting for device -
+
