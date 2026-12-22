@@ -35,6 +35,26 @@
     if (c && c !== v) hook(c);
     v = c; return c;
   }
+  // YouTube's phone site keeps its controls in a layer beside the video, so full-screening the video would lose them.
+  // While watching, let the whole player (video and controls) fill our frame instead.
+  const ytPhone = host === 'm.youtube.com' && window === top;
+  let sheet = null;
+  function ytFit() {
+    if (!ytPhone || !document.documentElement) return;
+    if (!sheet) {
+      sheet = new CSSStyleSheet();
+      sheet.replaceSync(`
+        html.balcony-fit ytm-mobile-topbar-renderer, html.balcony-fit ytm-pivot-bar-renderer { display: none !important }
+        html.balcony-fit #player-container-id { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; padding: 0 !important; margin: 0 !important; z-index: 9999 !important; background: #000 !important }
+        html.balcony-fit #player-container-id #player, html.balcony-fit #player-container-id #movie_player, html.balcony-fit #player-container-id .html5-video-container,
+        html.balcony-fit #player-container-id #player-control-container { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; padding: 0 !important }
+        html.balcony-fit #player-container-id #player-control-container .player-size { height: 100% !important; padding: 0 !important }
+        html.balcony-fit #movie_player video { width: 100% !important; height: 100% !important; left: 0 !important; top: 0 !important; object-fit: contain !important }`);
+      document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+    }
+    const on = fit && ytWatch(), root = document.documentElement;
+    if (root.classList.contains('balcony-fit') !== on) { root.classList.toggle('balcony-fit', on); setTimeout(() => dispatchEvent(new Event('resize')), 50); }
+  }
   let touched = 0;
   for (const ev of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(ev, e => { if (e.isTrusted) touched = Date.now(); }, { capture: true, passive: true });
   const hooked = new WeakSet();
@@ -51,7 +71,7 @@
     had = true;
     post({ has: true, ev: ev || null, t: e.currentTime, dur: isFinite(e.duration) ? e.duration : 0, live: !isFinite(e.duration),
       paused: e.paused, ended: e.ended, ad: isAd(), stall: e.readyState < 3 && !e.ended, rs: e.readyState, seeking: e.seeking, user: Date.now() - touched < 1500, rate: e.playbackRate,
-      full: !!document.fullscreenElement });
+      full: ytPhone || !!document.fullscreenElement });
   }
   function nfPlayer() {
     const api = window.netflix.appContext.state.playerApp.getAPI().videoPlayer;
@@ -60,7 +80,7 @@
   }
   BalconyBridge.onmessage = m => {
     let c; try { c = JSON.parse(m.data); } catch (e) { return; }
-    if (c.cmd === 'fit') { fit = !!c.on; return; }
+    if (c.cmd === 'fit') { fit = !!c.on; ytFit(); return; }
     const e = pick(); if (!e) return;
     if (c.cmd === 'play') Promise.resolve(e.play()).catch(() => post({ blocked: true }));
     if (c.cmd === 'pause') e.pause();
@@ -70,7 +90,7 @@
   };
   // While watching, the first tap on the movie makes it fill our frame (browsers need a real tap for this).
   addEventListener('click', ev => {
-    const e = v; if (!fit || !e || document.fullscreenElement || !ev.isTrusted) return;
+    const e = v; if (!fit || !e || ytPhone || document.fullscreenElement || !ev.isTrusted) return;
     if (ev.target.closest?.('button,a,input,[role=button],[role=slider],[class*=progress],[class*=seek],[class*=control-icon]')) return;   // leave the player's own controls alone
     const r = e.getBoundingClientRect();
     if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) return;
@@ -81,5 +101,5 @@
     }
     (box.requestFullscreen || box.webkitRequestFullscreen || (() => {})).call(box)?.catch?.(() => {});
   }, true);
-  setInterval(() => report(), 500);
+  setInterval(() => { report(); if (fit || sheet) ytFit(); }, 500);
 })();

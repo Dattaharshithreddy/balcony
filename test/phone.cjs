@@ -23,7 +23,7 @@ process.on('exit', () => fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d
   log(sh('adb install -r app/build/outputs/apk/debug/app-debug.apk').trim());
   for (const p of ['CAMERA', 'RECORD_AUDIO']) sh(`adb shell pm grant com.harshith.balcony android.permission.${p}`);
   log(sh('adb shell dumpsys package com.google.android.webview | grep versionName | head -1').trim());
-  sh('adb logcat -c'); sh('adb shell am start -W -n com.harshith.balcony/.MainActivity'); await sleep(9000);
+  sh('adb shell settings put global hide_error_dialogs 1'); sh('adb logcat -c'); sh('adb shell am start -W -n com.harshith.balcony/.MainActivity'); await sleep(9000);
   sh(`adb forward tcp:9333 localabstract:webview_devtools_remote_${sh('adb shell pidof com.harshith.balcony').trim()}`);
   log('devices', sh('adb devices').trim(), 'pages', (await pages()).map(p => p.type + ' ' + p.url));
   shot('home');
@@ -47,7 +47,9 @@ process.on('exit', () => fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d
   await f.fill('#say', 'Hello from the other phone'); await f.press('#say', 'Enter'); await sleep(2500); log('chat on phone:', await ui('chat.innerText'));
   sh('adb shell settings put secure immersive_mode_confirmations confirmed');
   await openUrl('https://m.youtube.com/watch?v=aqz-KE-bpKQ'); await sleep(16000);
-  log('yt dom', await site(`(()=>{const v=document.querySelector('video');const d=e=>e?e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+'.'+String(e.className?.baseVal??e.className).trim().split(/\\s+/).slice(0,4).join('.')+' '+(r=>[r.x,r.y,r.width,r.height].map(Math.round))(e.getBoundingClientRect()):'-';const up=[];for(let a=v;a&&a!==document.documentElement;a=a.parentElement)up.push(d(a));return {inner:[innerWidth,innerHeight],up,player:[...document.querySelectorAll('[id*=player],[class*=player-control],[class*=fullscreen],ytm-mobile-topbar-renderer,header')].slice(0,45).map(e=>d(e)+(document.querySelector('#movie_player')?.contains(e)?' IN':''))}})()`)); shot('yt');
+  const R = `Object.fromEntries(['#player-container-id','#player','#movie_player','#player-control-container','ytm-mobile-topbar-renderer','video'].map(q=>{const e=document.querySelector(q),r=e&&e.getBoundingClientRect();return [q,r&&[r.x,r.y,r.width,r.height].map(Math.round)]}).concat([['view',[innerWidth,innerHeight]],['cls',document.documentElement.className.includes('balcony-fit')]]))`;
+  log('yt browse', await site(R)); await ui("Native.post(JSON.stringify({a:'layout',mode:'watch'}))"); await site("BalconyBridge.onmessage({data:JSON.stringify({cmd:'fit',on:true})})"); await sleep(2500);
+  log('yt watch', await site(R)); shot('yt'); await site("BalconyBridge.onmessage({data:JSON.stringify({cmd:'fit',on:false})})"); await sleep(1000); log('yt off', await site(R));
   await openUrl('https://archive.org/embed/BigBuckBunny_124'); await sleep(15000); shot('film-open');
   sh('adb shell input tap 540 1050'); await sleep(9000); shot('film-playing'); log('film found', await ui(BAR));
   await ui('bShare.click()'); await sleep(4000); log('shared', await ui(BAR)); shot('film-watch');
