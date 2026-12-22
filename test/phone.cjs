@@ -26,7 +26,14 @@ process.on('exit', () => fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d
   sh(`adb forward tcp:9333 localabstract:webview_devtools_remote_${sh('adb shell pidof com.harshith.balcony').trim()}`);
   log('devices', sh('adb devices').trim(), 'pages', (await pages()).map(p => p.type + ' ' + p.url));
   shot('home');
-  await ui(`document.getElementById('name').value='Harshith';create.click()`); await sleep(6000);
+  const alive = async t => { await sleep(2500); log('step', t, '->', sh('adb get-state').trim() || 'DEAD'); };
+  log('eval', await ui('1+1')); await alive('devtools');
+  log('https', await ui("fetch('https://appassets.androidplatform.net/x').then(r=>r.status,e=>String(e))")); await alive('fetch');
+  log('wss', await ui("new Promise(r=>{const w=new WebSocket('wss://broker.emqx.io:8084/mqtt','mqtt');w.onopen=()=>r('open');w.onerror=()=>r('error');setTimeout(()=>r('slow'),8000)})")); await alive('wss');
+  await ui("document.body.dataset.view='room';document.body.dataset.mode='lobby'"); await alive('room painted'); await ui("document.body.dataset.view='home'");
+  await ui("Native.post(JSON.stringify({a:'layout',mode:'lobby'}))"); await alive('native layout'); await ui("Native.post(JSON.stringify({a:'keep',on:true}))"); await alive('keep on');
+  await ui(`document.getElementById('name').value='Harshith'`); log('create', await ui('create.click()')); await sleep(6000); log('step room ->', sh('adb get-state').trim() || 'DEAD');
+  if (await ui('1') !== 1) process.exit(1);
   const code = await ui('tCode.textContent'); log('room', code, await ui(BAR)); shot('lobby');
   // second person, desktop Chrome, same screens, over the real relays
   const mt = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
