@@ -10,6 +10,7 @@ import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
+import android.net.Uri
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
@@ -65,6 +66,7 @@ class MainActivity : ComponentActivity() {
     private var fit = false
     private var pendingMedia: PermissionRequest? = null
     private var mobileUa = ""
+    private val icons by lazy { SiteIcons(applicationContext) { n, src -> runOnUiThread { if (!isDestroyed) toUi(JSONObject().put("a", "icon").put("n", n).put("src", src)) } } }
 
     private val askMedia = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         val r = pendingMedia ?: return@registerForActivityResult
@@ -171,6 +173,7 @@ class MainActivity : ComponentActivity() {
             "wide" -> setWide(o.getBoolean("on"))
             "keep" -> if (o.getBoolean("on")) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             "share" -> startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, o.getString("text")), "Send ticket"))
+            "icons" -> o.getJSONArray("sites").let { l -> for (i in 0 until l.length()) icons.load(l.getJSONArray(i).getString(0), l.getJSONArray(i).getString(1)) }
             "exit" -> finish()
         }
     }
@@ -223,6 +226,7 @@ class MainActivity : ComponentActivity() {
             override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean { closeCinema(); toUi(JSONObject().put("a", "crash")); return true }
         }
         webChromeClient = object : WebChromeClient() {
+            override fun onReceivedTouchIconUrl(view: WebView, url: String, precomposed: Boolean) { view.url?.let { icons.announced(Uri.parse(it).host ?: "", url) } }
             override fun onReceivedTitle(view: WebView, title: String?) = page(view.url ?: "", title ?: "")
             override fun onPermissionRequest(request: PermissionRequest) {
                 val drm = PermissionRequest.RESOURCE_PROTECTED_MEDIA_ID          // DRM only: sites never get the mic or camera
@@ -322,7 +326,7 @@ class MainActivity : ComponentActivity() {
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
     override fun onStop() { super.onStop(); CookieManager.getInstance().flush(); player?.postMessage("{\"cmd\":\"pause\"}") }
-    override fun onDestroy() { cinema?.destroy(); ui.destroy(); super.onDestroy() }
+    override fun onDestroy() { icons.close(); cinema?.destroy(); ui.destroy(); super.onDestroy() }
 
     private companion object { const val HALL = 0xFF0A0D18.toInt(); const val UI_HOST = "appassets.androidplatform.net" }
 }

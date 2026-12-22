@@ -118,7 +118,7 @@ function picked(who) {
 }
 ROWS.forEach((title, i) => {
   const h = document.createElement('h2'), rail = document.createElement('div'); h.textContent = title; rail.className = 'rail';
-  for (const [n, u, c, r, d] of SITES) if (r === i) { const b = document.createElement('button'), x = document.createElement('b'); b.className = 'site'; x.textContent = n; b.append(x); b.style.setProperty('--g', c); b.onclick = () => open(u, d); rail.append(b); }
+  for (const [n, u, c, r, d] of SITES) if (r === i) { const b = document.createElement('button'), x = document.createElement('b'); b.className = 'site'; b.dataset.n = n; x.textContent = n; b.append(x); b.style.setProperty('--g', c); b.onclick = () => open(u, d); rail.append(b); }
   $('sites').append(h, rail);
 });
 $('urlForm').onsubmit = e => {
@@ -249,6 +249,10 @@ function paintTime() { const s = R?.sync.s; if (!s || dragging) return; const t 
 
 /* ---------- messages from the phone side ---------- */
 window.fromNative = o => {
+  if (o.a === 'icon' && /^data:image\/png;base64,/.test(o.src)) {      // the service's own site icon, like a browser bookmark
+    const c = [...document.querySelectorAll('.site')].find(e => e.dataset.n === o.n); if (!c) return;
+    let i = c.querySelector('img'); if (!i) { i = document.createElement('img'); i.alt = ''; c.prepend(i); } i.src = o.src;
+  }
   if (o.a === 'page') { site.url = o.url || site.url; site.title = o.title ?? site.title; if (R?.sync.p && R.sync.p.url !== site.url) R.sync.player({ has: false }); paint(); }
   if (o.a === 'player' && R && site.url) {
     if (o.blocked) { R.sync.blocked = true; return paint(); }
@@ -265,3 +269,4 @@ window.fromNative = o => {
 };
 if (T.expose) window.dbg = { get R() { return R; }, get mode() { return mode; } };
 home();
+native({ a: 'icons', sites: SITES.map(x => [x[0], x[1]]) });
