@@ -1,0 +1,23 @@
+com.harshith.balcony: 26227
+secure {"secure":true,"crypto":true,"media":true,"rtc":true,"origin":"https://app.balcony.invalid"}
+room W2GB-J4SN {"mode":"lobby","title":"","state":"","t":"0:00","share":"Find a movie and press play","seats":"T\nYou\n+\nInvite\n","note":""}
+CRASH page.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#say')
+    - locator resolved to <input id="say" maxlength="500" autocomplete="off" placeholder="Say something"/>
+    - fill("Hello from Android")
+  - attempting fill action
+    2 × waiting for element to be visible, enabled and editable
+      - element is not visible
+    - retrying fill action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and editable
+      - element is not visible
+    - retrying fill action
+      - waiting 100ms
+    52 × waiting for element to be visible, enabled and editable
+       - element is not visible
+     - retrying fill action
+       - waiting 500ms
+
+    at /Users/runner/work/balcony/balcony/test/iphone.cjs:19:11
