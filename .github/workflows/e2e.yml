@@ -2,6 +2,7 @@ name: Try it on a phone
 on:
   push:
     branches: [main]
+    paths: ['app/**', 'test/phone.cjs', '.github/workflows/e2e.yml']
 permissions:
   contents: write
 jobs:

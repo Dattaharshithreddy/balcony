@@ -1,0 +1,31 @@
+name: Balcony
+options: { bundleIdPrefix: com.harshith, deploymentTarget: { iOS: "16.0" } }
+targets:
+  Balcony:
+    type: application
+    platform: iOS
+    sources: [Balcony]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.harshith.balcony
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_ALLOWED: "NO"
+    info:
+      path: Balcony/Info.plist
+      properties:
+        CFBundleDisplayName: Balcony
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSCameraUsageDescription: Your friends see you during video calls.
+        NSMicrophoneUsageDescription: Your friends hear you during calls.
+        NSPhotoLibraryAddUsageDescription: Saves the movie memory cards you make.
+        UILaunchScreen: { UIColorName: Hall }
+        UIUserInterfaceStyle: Dark
+        UIRequiresFullScreen: true
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]

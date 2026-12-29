@@ -5,3 +5,8 @@ local.properties
 test/node_modules/
 test/out/
 test/package*.json
+ios/Balcony.xcodeproj/
+ios/Balcony/ui.html
+ios/Balcony/player.js
+ios/Balcony/Info.plist
+ios/build/

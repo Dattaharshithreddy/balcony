@@ -1,0 +1,33 @@
+name: Build Balcony for iPhone
+on:
+  push:
+    branches: [main]
+    paths: ['ios/**', 'app/src/main/assets/**', 'tools/ios.py', 'test/iphone.cjs', '.github/workflows/ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && python3 tools/ios.py && cd ios && xcodegen
+      - name: Build the app file (unsigned)
+        run: |
+          cd ios && xcodebuild -project Balcony.xcodeproj -scheme Balcony -configuration Release -sdk iphoneos -derivedDataPath build/dev MARKETING_VERSION=1.0.${{ github.run_number }} CURRENT_PROJECT_VERSION=${{ github.run_number }} CODE_SIGNING_ALLOWED=NO build | tail -40
+          mkdir -p Payload && cp -R build/dev/Build/Products/Release-iphoneos/Balcony.app Payload/ && zip -qr ../Balcony-iPhone.ipa Payload
+      - name: Build for the simulator
+        run: cd ios && xcodebuild -project Balcony.xcodeproj -scheme Balcony -configuration Debug -sdk iphonesimulator -derivedDataPath build/sim CODE_SIGNING_ALLOWED=NO build | tail -15
+      - name: Try it on a simulated iPhone
+        run: |
+          (cd test && npm i playwright@1.49 && npx playwright install chromium) | tail -2
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')][-1])")
+          xcrun simctl boot $ID && xcrun simctl bootstatus $ID -b | tail -1 && node test/iphone.cjs
+      - name: Save results
+        if: always()
+        run: |
+          mkdir -p test/out && cd test/out && git init -q -b ci-results-ios && git add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm "Results for $GITHUB_SHA" && git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" ci-results-ios
+      - name: Publish the app file
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create "ios-v1.0.${{ github.run_number }}" Balcony-iPhone.ipa --target "$GITHUB_SHA" --latest=false --title "Balcony for iPhone 1.0.${{ github.run_number }}" --notes "Unsigned app file. Install with Sideloadly or AltStore and an Apple ID."

@@ -112,3 +112,15 @@ body[data-mode=lobby] #hold{display:none}
 #memory .btn{margin:0;background:var(--card)}.two{display:flex;gap:10px}
 @media(max-height:430px){body[data-mode=watch] #hold{height:34px}}
 #memory .two .btn{flex:1;width:auto;padding-inline:8px}
+/* iPhone web version */
+body[data-web] :is(#nFull,#bDesk,#bReload,#bBack,#sites .rail,#sites h2){display:none}
+body[data-web] main{padding-bottom:env(safe-area-inset-bottom)}
+body[data-web] #urlForm{margin-top:18px}
+body[data-web][data-invited] #create{display:none}body[data-web][data-invited] .join{margin-top:14px}body[data-web][data-invited] #join{background:var(--cta)}
+body[data-web] input{font-size:16px}
+#cinema{display:none;position:fixed;inset:env(safe-area-inset-top) 0 auto;height:56.25vw;max-height:50vh;background:#000;z-index:5}#cinema iframe{width:100%;height:100%;border:0;display:block}
+body[data-web][data-cinema=on] #cinema{display:block}body[data-web][data-cinema=on]{padding-top:calc(min(56.25vw,50vh) + env(safe-area-inset-top));height:100dvh}
+body[data-web]:not([data-cinema=on]){padding-top:env(safe-area-inset-top);height:100dvh}
+.fly{position:fixed;z-index:9;font-size:40px;pointer-events:none;animation:fly 2.2s ease-out forwards}@keyframes fly{to{transform:translateY(-44vw) scale(1.2);opacity:0}}
+#edge{position:fixed;inset:0;z-index:8;pointer-events:none;opacity:0;transition:opacity .4s;box-shadow:inset 0 0 70px 14px #7a3ff2,inset 30px 0 70px #3d7bff,inset -30px 0 70px #ff3d9a}
+#edge.them{opacity:.45}#edge.both{animation:beat .85s ease-in-out infinite alternate}@keyframes beat{from{opacity:.55}to{opacity:1}}

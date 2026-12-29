@@ -187,13 +187,13 @@ export class Sync {
     // Right after a start, join or resume a jump goes unnoticed, so line up tightly then; mid-scene, be gentle.
     const early = now - (q.movedAt || 0) < 3500 || now - this.matchedAt < 6000;
     if (p.seeking && now < (q.cmdSeek || 0) + 12000 && Math.abs(p.t - q.seekTo) < 6) return;
-    if (Math.abs(drift) > (!want ? 0.4 : early ? 0.7 : s.music ? 1.2 : HARD)) {
+    if (Math.abs(drift) > (!want ? 0.4 : early ? 0.7 : s.music || p.noRate ? 1.3 : HARD)) {
       if (now > (q.nextSeek || 0)) { q.cmdSeek = now + 4000; q.nextSeek = now + (want && !early ? 4000 : 1800); q.seekTo = target; cmd({ cmd: 'seek', t: target + (want ? 0.25 : 0) }); }
       return this.setRate(1);
     }
     // Small drift: nudge speed instead of a visible jump.
     if (!want || p.stall) this.setRate(1);
-    else if (s.music) this.setRate(1);           // never bend the speed of a song
+    else if (s.music || p.noRate) this.setRate(1);           // never bend the speed of a song
     else if (Math.abs(drift) > SOFT) {
       const k = Math.abs(drift) > 0.9 ? 0.1 : 0.06;
       this.setRate(drift > 0 ? 1 - k : 1 + k);

@@ -78,6 +78,7 @@
     const on = fit && ytWatch(), root = document.documentElement;
     if (root.classList.contains('balcony-fit') !== on) { root.classList.toggle('balcony-fit', on); setTimeout(() => dispatchEvent(new Event('resize')), 50); }
   }
+  let filled = null;
   const own = {};                            // play/pause we caused ourselves must never look like the viewer's choice
   let touched = 0;
   for (const ev of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(ev, e => { if (e.isTrusted) touched = Date.now(); }, { capture: true, passive: true });
@@ -108,7 +109,7 @@
     post({ has: true, ev: ev || null, t, dur, live: !isFinite(e.duration) && !(music && posn), song: song() || undefined,
       paused: e.paused, ended: e.ended, ad: music ? /^(advertisement|spotify)\b/i.test(song()) : isAd(e), stall: e.readyState < 3 && !e.ended, rs: e.readyState, seeking: e.seeking, user: Date.now() - touched < 1500, rate: e.playbackRate,
       src: ev === 'pause' ? (Date.now() - pausedBy < 250 ? 'page ' + pausedVia : 'phone') : undefined,
-      full: music || ytPhone || ytEmbed || !!document.fullscreenElement });
+      full: music || ytPhone || ytEmbed || !!filled?.isConnected || !!document.fullscreenElement });
   }
   function nfPlayer() {
     const api = window.netflix.appContext.state.playerApp.getAPI().videoPlayer;
@@ -139,7 +140,7 @@
   };
   // While watching, the first tap on the movie makes it fill our frame (browsers need a real tap for this).
   addEventListener('click', ev => {
-    const e = v; if (!fit || !e || music || ytPhone || ytEmbed || document.fullscreenElement || !ev.isTrusted) return;
+    const e = v; if (!fit || !e || filled?.isConnected || music || ytPhone || ytEmbed || document.fullscreenElement || !ev.isTrusted) return;
     if (ev.target.closest?.('button,a,input,[role=button],[role=slider],[class*=progress],[class*=seek],[class*=control-icon]')) return;   // leave the player's own controls alone
     const r = e.getBoundingClientRect();
     if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) return;
@@ -148,7 +149,9 @@
       const q = a.getBoundingClientRect();
       if (q.width <= r.width * 1.06 && q.height <= r.height * 1.12 && q.width >= r.width * 0.98 && q.height >= r.height * 0.98) box = a;
     }
-    (box.requestFullscreen || box.webkitRequestFullscreen || (() => {})).call(box)?.catch?.(() => {});
+    if (box.requestFullscreen) return box.requestFullscreen().catch(() => {});
+    filled = box; for (let a = box; a && a !== document.documentElement; a = a.parentElement) { a.style.setProperty('transform', 'none', 'important'); if (a !== box) a.style.setProperty('z-index', '2147483000', 'important'); }      // iPhone: stretch it inside our frame instead
+    for (const [k, x] of Object.entries({ position: 'fixed', inset: '0', width: '100vw', height: '100vh', 'max-width': 'none', 'max-height': 'none', margin: '0', padding: '0', background: '#000', 'z-index': '2147483001' })) box.style.setProperty(k, x, 'important');
   }, true);
   setInterval(() => { report(); if (fit || sheet) ytFit(); }, 500);
 })();
