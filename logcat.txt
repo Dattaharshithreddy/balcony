@@ -1,0 +1,229 @@
+12-29 09:55:04.678  2294  2382 W chromium: [WARNING:video_receive_stream2.cc(908)] Failed to decode frame. Return code: -1, SSRC: 347946805, frame RTP timestamp: 2898957060, type: delta, size: 1670, width: 0, height: 0, spatial idx: 0, temporal idx: -1, id: 7459
+12-29 09:55:04.930  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2898804060
+12-29 09:55:04.930  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2898808470
+12-29 09:55:04.930  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2898813330
+12-29 09:55:04.930  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2898885060
+12-29 09:55:05.167  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2898889560
+12-29 09:55:05.375  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2898898560
+12-29 09:55:05.866  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2898993060
+12-29 09:55:05.897  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2898997560
+12-29 09:55:05.897  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899006470
+12-29 09:55:06.126  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899010970
+12-29 09:55:06.156  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899015560
+12-29 09:55:06.157  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899024560
+12-29 09:55:06.339  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899029060
+12-29 09:55:06.340  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899033470
+12-29 09:55:06.394  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899042470
+12-29 09:55:06.562  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899047060
+12-29 09:55:06.736  2294  2382 W chromium: [WARNING:video_receive_stream2.cc(908)] Failed to decode frame. Return code: -1, SSRC: 347946805, frame RTP timestamp: 2899141560, type: delta, size: 2293, width: 0, height: 0, spatial idx: 0, temporal idx: -1, id: 7490
+12-29 09:55:06.867  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899051560
+12-29 09:55:06.988  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899060560
+12-29 09:55:06.988  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899065060
+12-29 09:55:06.988  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899069650
+12-29 09:55:07.071  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899078560
+12-29 09:55:07.327  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899083060
+12-29 09:55:08.022  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899168560
+12-29 09:55:08.034  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899173060
+12-29 09:55:08.034  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899177560
+12-29 09:55:08.039  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899186470
+12-29 09:55:08.043  2294  2382 W chromium: [WARNING:video_receive_stream2.cc(908)] Failed to decode frame. Return code: -1, SSRC: 347946805, frame RTP timestamp: 2899258560, type: delta, size: 3509, width: 0, height: 0, spatial idx: 0, temporal idx: -1, id: 7509
+12-29 09:55:08.339  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899191060
+12-29 09:55:08.555  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899195560
+12-29 09:55:09.330  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899303560
+12-29 09:55:09.331  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899312560
+12-29 09:55:09.863  2294  2383 W chromium: [WARNING:video_receive_stream2.cc(908)] Failed to decode frame. Return code: -1, SSRC: 347946805, frame RTP timestamp: 2899420560, type: delta, size: 2313, width: 0, height: 0, spatial idx: 0, temporal idx: -1, id: 7536
+12-29 09:55:10.021  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899330470
+12-29 09:55:10.024  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899335060
+12-29 09:55:10.048  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899339560
+12-29 09:55:10.048  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899348560
+12-29 09:55:10.111  2294  4685 W chromium: [WARNING:video_receive_stream2.cc(818)] No decodable frame in 201867 us requesting keyframe. Last RTP timestamp 2899447740.
+12-29 09:55:10.192  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899353060
+12-29 09:55:10.192  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899357560
+12-29 09:55:10.544  2294  4664 W chromium: [WARNING:timestamp_aligner.cc(130)] too short translated timestamp interval: system time (us) = 299057503, interval (us) = 215
+12-29 09:55:10.710  2294  4664 W chromium: [WARNING:timestamp_aligner.cc(130)] too short translated timestamp interval: system time (us) = 299223689, interval (us) = 938
+12-29 09:55:10.997  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899456560
+12-29 09:55:10.999  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899461060
+12-29 09:55:11.205  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899474560
+12-29 09:55:11.275   570   704 I ImeTracker: com.harshith.balcony:37232afd: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-29 09:55:11.275   570   704 I ImeTracker: com.harshith.balcony:37232afd: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-29 09:55:11.288  1362  1362 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.harshith.balcony, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-29 09:55:11.289   570  1698 W PackageConfigPersister: App-specific configuration not found for packageName: com.harshith.balcony and userId: 0
+12-29 09:55:11.495  2294  2382 W chromium: [WARNING:video_receive_stream2.cc(908)] Failed to decode frame. Return code: -1, SSRC: 347946805, frame RTP timestamp: 2899569060, type: delta, size: 2329, width: 0, height: 0, spatial idx: 0, temporal idx: -1, id: 7561
+12-29 09:55:11.568  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899478970
+12-29 09:55:11.568  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899483560
+12-29 09:55:11.569  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899492830
+12-29 09:55:11.569  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899497060
+12-29 09:55:12.001  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899501560
+12-29 09:55:12.037  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899510560
+12-29 09:55:12.785  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899618560
+12-29 09:55:12.805  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899622970
+12-29 09:55:12.923  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899627560
+12-29 09:55:12.925  2154  4659 W chromium: [WARNING:input_sync_writer.cc(335)] AISW: No room in socket buffer.: Broken pipe (32)
+12-29 09:55:12.964  2154  4687 W chromium: [WARNING:sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
+12-29 09:55:13.014  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899636560
+12-29 09:55:13.014  2294  4501 W chromium: [WARNING:generic_decoder.cc(124)] Too many frames backed up in the decoder, dropping frame with timestamp 2899641060
+12-29 09:55:13.065  2294  4685 W chromium: [WARNING:openssl_adapter.cc(820)] write_alert warning close notify SSL negotiation finished successfully
+12-29 09:55:13.261   570  1318 I MediaFocusControl: abandonAudioFocus() from uid/pid 10209/2154 clientId=android.media.AudioManager@eb07211org.chromium.content.browser.AudioFocusDelegate@ec6a929
+12-29 09:55:13.415  2154  4718 W arshith.balcony: Long monitor contention with owner VideoCaptureCamera2_CameraThread (4660) at void android.hardware.camera2.impl.CameraDeviceImpl.close()(CameraDeviceImpl.java:1549) waiters=0 in void android.hardware.camera2.impl.CameraDeviceImpl$CameraDeviceCallbacks.onCaptureStarted(android.hardware.camera2.impl.CaptureResultExtras, long) for 315ms
+12-29 09:55:18.900  2154  2154 I chromium: [INFO:CONSOLE(12588)] "LegacyDataMixin will be applied to all legacy elements.
+12-29 09:55:18.900  2154  2154 I chromium: Set `_legacyUndefinedCheck: true` on element class to enable.", source: https://music.youtube.com/s/_/ytmusicweb/_/js/k=ytmusicweb.yt_music_web.en_US.Axq68AtvRb0.es5.O/am=AAAAAAAAAAAAAAAC/d=0/br=1/rs=ADGLRXI7qx_wsAaQ7PHehIf0lyLaPsCezA (12588)
+12-29 09:55:23.721  2154  2154 I chromium: [INFO:CONSOLE(1)] "Failed to create WebGPU Context Provider", source:  (1)
+12-29 09:55:33.414  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://open.spotify.com/ (0)
+12-29 09:55:33.458   491  4707 I Camera2ClientBase: ~Camera2ClientBase: Client object's dtor for Camera Id 1 completed. Client was: com.harshith.balcony (PID 2154, UID 10209)
+12-29 09:55:33.704  2154  2154 I chromium: [INFO:CONSOLE(259)] "requestStorageAccess: Permission denied.", source: https://www.google.com/recaptcha/enterprise/anchor?ar=1&k=6LfCVLAUAAAAALFwwRnnCJ12DalriUGbj8FW_J39&co=aHR0cHM6Ly9vcGVuLnNwb3RpZnkuY29tOjQ0Mw..&hl=en&v=HzvUlBBhftrPtgXS-eyBM8Au&size=invisible&anchor-ms=20000&execute-ms=30000&ovv=CADq00gF&cb=rrwbpei581qp (259)
+12-29 09:55:33.871  2154  2154 I chromium: [INFO:CONSOLE(1)] "It is recommended that a robustness level be specified. Not specifying the robustness level could result in unexpected behavior.", source: https://open.spotifycdn.com/cdn/build/web-player/vendor~web-player.1ff39c21.js (1)
+12-29 09:55:33.871  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://open.spotify.com/ (0)
+12-29 09:55:33.883   440   440 I WVCdm-DrmFactory: [app][com.harshith.balcony] calling virtual ::ndk::ScopedAStatus wvdrm::hardware::drm::widevine::WVDrmFactory::createDrmPlugin(const Uuid &, const string &, std::shared_ptr< ::aidl::android::hardware::drm::IDrmPlugin> *)
+12-29 09:55:33.896   440   440 I WVCdm-DrmFactory: [app][com.harshith.balcony] calling virtual ::ndk::ScopedAStatus wvdrm::hardware::drm::widevine::WVDrmFactory::createDrmPlugin(const Uuid &, const string &, std::shared_ptr< ::aidl::android::hardware::drm::IDrmPlugin> *)
+12-29 09:55:34.029   440   440 I WVCdm-DrmFactory: [app][com.harshith.balcony] calling virtual ::ndk::ScopedAStatus wvdrm::hardware::drm::widevine::WVDrmFactory::createDrmPlugin(const Uuid &, const string &, std::shared_ptr< ::aidl::android::hardware::drm::IDrmPlugin> *)
+12-29 09:55:34.029  2154  2154 I chromium: [INFO:CONSOLE(30)] "created authenticated browser transport", source: https://open.spotifycdn.com/cdn/build/web-player/web-player.0605686e.js (30)
+12-29 09:55:34.370  2154  2154 I chromium: [INFO:CONSOLE(30)] "Should auto-play but RC is not enabled", source: https://open.spotifycdn.com/cdn/build/web-player/web-player.0605686e.js (30)
+12-29 09:55:36.003  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://open.spotify.com/ (0)
+12-29 09:55:36.003  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://open.spotify.com/ (0)
+12-29 09:55:36.083  2154  2154 I chromium: [INFO:CONSOLE(30)] "Error sending hit payload length to Google Analytics", source: https://open.spotifycdn.com/cdn/build/web-player/web-player.0605686e.js (30)
+12-29 09:55:36.145  2154  2154 I chromium: [INFO:CONSOLE(30)] "Error sending hit payload length to Google Analytics", source: https://open.spotifycdn.com/cdn/build/web-player/web-player.0605686e.js (30)
+12-29 09:55:36.395  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://open.spotify.com/ (0)
+12-29 09:55:43.708   570   684 D ActivityManager: freezing 3009 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-29 09:55:47.540  2154  2154 I chromium: [INFO:CONSOLE(0)] "Error with Permissions-Policy header: Unrecognized feature: 'xr-spatial-tracking'.", source:  (0)
+12-29 09:55:48.217  2154  2154 I chromium: [INFO:CONSOLE(198)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.jiosaavn.com/ (198)
+12-29 09:55:48.220  2154  2154 I chromium: [INFO:CONSOLE(198)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.jiosaavn.com/ (198)
+12-29 09:55:49.465  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.jiosaavn.com/ (0)
+12-29 09:55:49.465  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.jiosaavn.com/ (0)
+12-29 09:55:49.465  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.jiosaavn.com/ (0)
+12-29 09:55:55.922   570   677 D ActivityManager: sync unfroze 3009 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 6
+12-29 09:55:56.619   153   153 I lowmemorykiller: lmkd data connection established
+12-29 09:55:56.670   153   153 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-29 09:55:56.670   153   153 I lowmemorykiller: Properties reinitilized
+12-29 09:55:56.670  5081  5081 I lowmemorykiller: lmkd updated properties successfully
+12-29 09:55:56.670   153   153 I lowmemorykiller: lmkd data connection dropped
+12-29 09:55:56.670   153   153 I lowmemorykiller: closing lmkd data connection
+12-29 09:56:02.275  2154  2154 I chromium: [INFO:CONSOLE(155)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (155)
+12-29 09:56:02.813  2154  2154 I chromium: [INFO:CONSOLE(1)] "Triggered from get device data", source: https://static.gaanacdn.com/main.10a3c81a.js (1)
+12-29 09:56:02.814  2154  2154 I chromium: [INFO:CONSOLE(1)] "[Axios Interceptor - Client] deviceId not found on window object or already set.", source: https://static.gaanacdn.com/main.10a3c81a.js (1)
+12-29 09:56:02.816  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:03.880  2154  2154 I chromium: [INFO:CONSOLE(1)] "get device data response [object Object]", source: https://static.gaanacdn.com/main.10a3c81a.js (1)
+12-29 09:56:04.098  2154  2154 I chromium: [INFO:CONSOLE(169)] "JSSO SDK initialized, jssoObj is now available.", source: https://gaana.com/ (169)
+12-29 09:56:04.100  2154  2154 I chromium: [INFO:CONSOLE(1)] "[App.jsx] JSSO SDK is ready (jssoPromise resolved).", source: https://static.gaanacdn.com/App.474230b5.chunk.js (1)
+12-29 09:56:04.100  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:04.357  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:05.129  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:05.551  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:05.551  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:06.027  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:06.030  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:07.163  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:07.166  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:07.166  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:07.262  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:07.262  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:07.262  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:07.401  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:07.841  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:07.841  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:07.842  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:07.842  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.089  2154  2164 W arshith.balcony: Suspending all threads took: 6.259ms
+12-29 09:56:08.169  2154  2264 W arshith.balcony: Long monitor contention with owner ThreadPoolForeg (2265) at org.chromium.net.AndroidCertVerifyResult WV.z00.h(byte[][], java.lang.String, java.lang.String)(chromium-TrichromeWebViewGoogle6432.apk-stable-636771938:245) waiters=3 in org.chromium.net.AndroidCertVerifyResult WV.z00.h(byte[][], java.lang.String, java.lang.String) for 321ms
+12-29 09:56:08.231  2154  2164 I arshith.balcony: Background concurrent mark compact GC freed 5206KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 6301KB/12MB, paused 7.434ms,2.870ms total 262.265ms
+12-29 09:56:08.323  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.324  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.324  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.324  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.324  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.636  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.650  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.651  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.651  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.651  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.654  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.654  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.654  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.654  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.654  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.654  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.654  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.654  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.656  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.656  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.656  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.656  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.656  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.656  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.656  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.656  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.656  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.656  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.657  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:08.881  2154  2154 I chromium: [INFO:CONSOLE(1)] "[SW] build version: v0.0.65", source: https://gaana.com/serviceworker.js (1)
+12-29 09:56:08.930  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.390  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.395  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.399  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.736  2154  2154 I chromium: [INFO:CONSOLE(2)] "Powered by AMP ⚡ HTML – Version 2607210106000 https://gaana.com/", source: https://cdn.ampproject.org/rtv/012607210106000/amp4ads-v0.mjs (2)
+12-29 09:56:09.737  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.743  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.746  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.746  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.746  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.749  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.750  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.750  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.750  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.750  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.750  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.750  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.750  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.750  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.750  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.750  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.750  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.752  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.752  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.752  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.893  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.893  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.893  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.893  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.893  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.893  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.893  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.893  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.893  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.893  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.893  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.893  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:09.893  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.047  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.047  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.047  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.192  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.192  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.192  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.192  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.192  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.192  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.192  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.192  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.192  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.192  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.192  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.192  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.192  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.194  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.382  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.382  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.382  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.382  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.382  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.391  2154  2154 I chromium: [INFO:CONSOLE(1)] "[SW] Activated version: v0.0.65", source: https://gaana.com/serviceworker.js (1)
+12-29 09:56:10.391  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.391  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.396  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.397  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.397  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.397  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.449  2154  2154 I chromium: [INFO:CONSOLE(1)] "[SW] New service worker controlling the page", source: https://static.gaanacdn.com/main.10a3c81a.js (1)
+12-29 09:56:10.756  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:10.756  2154  2154 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://gaana.com/ (0)
+12-29 09:56:14.807  2154  2164 I arshith.balcony: Background concurrent mark compact GC freed 6812KB AllocSpace bytes, 12(240KB) LOS objects, 49% free, 5203KB/10MB, paused 205us,5.831ms total 100.479ms
+12-29 09:56:16.030   570   684 D ActivityManager: freezing 3009 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0

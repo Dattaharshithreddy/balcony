@@ -1,0 +1,110 @@
+Performing Streamed Install
+Success
+versionName=124.0.6367.219
+devices List of devices attached
+emulator-5554	device pages ["page https://appassets.androidplatform.net/assets/ui/index.html"]
+eval 2
+step devtools -> device
+https TypeError: Failed to fetch
+step fetch -> device
+wss open
+step wss -> device
+step room painted -> device
+step native layout -> device
+step keep on -> device
+create 
+step room -> device
+room 24NL-T6PS {"mode":"lobby","title":"","state":"","share":"Find a movie and press play","dis":true,"seats":"H\nYou\n+\nInvite","who":"Your room is ready. Invite a friend with this code","note":""}
+icons YouTube:160 Netflix:160 Prime Video:160 JioHotstar:160 aha:160 ETV Win:160 Sun NXT:160 ZEE5:160 YouTube Music:160 Spotify:160 JioSaavn:160 Gaana:160 SonyLIV:160 MX Player:none Crunchyroll:160 Archive:160
+--------- beginning of main
+store JioHotstar = JioHotstar
+store YouTube = YouTube
+store Netflix = Netflix
+store Prime Video = Amazon Prime Video
+YouTube 512px
+store aha = aha - 100% Local Entertainment
+Prime Video 512px
+aha 512px
+Netflix 512px
+store ETV Win = ETV Win
+JioHotstar 512px
+ETV Win 512px
+store YouTube Music = YouTube Music: Songs, Podcasts
+YouTube Music 512px
+store Sun NXT = Sun NXT - Live TV & Movies
+store Spotify = Spotify: Music and Podcasts
+store ZEE5 = Zee 5
+store JioSaavn = JioSaavn – Music & Podcasts
+Spotify 512px
+Sun NXT 512px
+store Gaana = Gaana Music - Songs & Podcasts
+JioSaavn 512px
+Gaana 512px
+ZEE5 512px
+store SonyLIV = Sony LIV
+store Crunchyroll = Crunchyroll
+SonyLIV 512px
+Crunchyroll 512px
+store MX Player in: org.json.JSONException: Index 0 out of range [0..0)
+store MX Player us: org.json.JSONException: Index 0 out of range [0..0)
+Archive 180px
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+MX Player not found, try 1
+store MX Player in: org.json.JSONException: Index 0 out of range [0..0)
+store MX Player us: org.json.JSONException: Index 0 out of range [0..0)
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+MX Player not found, try 2
+store MX Player in: org.json.JSONException: Index 0 out of range [0..0)
+store MX Player us: org.json.JSONException: Index 0 out of range [0..0)
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+MX Player not found, try 3
+store MX Player in: org.json.JSONException: Index 0 out of range [0..0)
+store MX Player us: org.json.JSONException: Index 0 out of range [0..0)
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+MX Player not found, try 4
+
+round icon test 160
+friend joined? {"mode":"lobby","title":"","state":"","share":"Find a movie and press play","dis":true,"seats":"H\nYou\nF\nFriend","who":"2 watching together","note":""} | friend sees: FYouHHarshith
+chat on phone: Friend joined
+FriendHello from the other phone
+9:52 AM
+Reply from phone
+9:52 AM | friend: Harshith joined
+Hello from the other phone
+9:52 AM
+HarshithReply from phone
+9:52 AM | Balcony 1.0.28 Tue Dec 29 09:52:26 UTC 2026
+
+yt browse {"#player-container-id":[0,48,412,0],"#player":[0,0,0,0],"#movie_player":[0,0,0,0],"#player-control-container":[0,48,412,0],"ytm-mobile-topbar-renderer":[0,0,412,48],"video":[0,0,0,0],"view":[412,694],"cls":false}
+yt watch {"#player-container-id":[0,0,412,232],"#player":[0,0,0,0],"#movie_player":[0,0,0,0],"#player-control-container":[0,0,412,232],"ytm-mobile-topbar-renderer":[0,0,0,0],"video":[0,0,0,0],"view":[412,232],"cls":true}
+yt off {"#player-container-id":[0,48,412,0],"#player":[0,0,0,0],"#movie_player":[0,0,0,0],"#player-control-container":[0,48,412,0],"ytm-mobile-topbar-renderer":[0,0,412,48],"video":[0,0,0,0],"view":[412,232],"cls":false}
+film found {"mode":"browse","title":"","state":"","share":"Watch this together","dis":false,"seats":"HYouFFriend","who":"2 watching together","note":""}
+shared {"mode":"watch","title":"Big Buck Bunny : Free Download, Borrow, and Streaming : Internet Archive","state":"Loading","share":"Playing for everyone. Back to movie","dis":false,"seats":"H\nYou\nF\nFriend","who":"2 watching together","note":"Tap the movie once to fill the screen."}
+friend told {"note":"Everyone's on “Big Buck Bunny : Free Download, Borrow, and Streaming : Internet Archive”.\nOpen it","title":"Big Buck Bunny : Free Download, Borrow, and Streaming : Internet Archive","time":"0:09"}
+playing {"t":"0:08","s":"Loading","btn":"play"} real video {"t":8.3,"paused":true,"rate":1,"vol":0.9,"w":640}
+friend paused {"t":"0:10","s":"In sync","btn":"pause"} real video {"t":8.3,"paused":false,"rate":1,"vol":0.9,"w":640}
+still paused {"t":"0:13","s":"In sync","btn":"pause"} real video {"t":8.3,"paused":false,"rate":1,"vol":0.9,"w":640}
+friend played {"t":"0:14","s":"Paused for everyone","btn":"play"} real video {"t":14.5,"paused":true,"rate":1,"vol":0.9,"w":640}
+friend +10 {"t":"0:24","s":"Paused for everyone","btn":"play"} real video {"t":24.5,"paused":true,"rate":1,"vol":0.9,"w":640}
+5s later {"t":"0:24","s":"Paused for everyone","btn":"play"} real video {"t":24.5,"paused":true,"rate":1,"vol":0.9,"w":640}
+tap to fill {"mode":"watch","title":"Big Buck Bunny : Free Download, Borrow, and Streaming : Internet Archive","state":"Paused for everyone","share":"Playing for everyone. Back to movie","dis":false,"seats":"H\nYou\nF\nFriend","who":"2 watching together","note":""}
+after tap {"t":"0:24","s":"Paused for everyone","btn":"play"} real video {"t":24.5,"paused":true,"rate":1,"vol":0.9,"w":640}
+call {"mode":"watch","title":"Big Buck Bunny : Free Download, Borrow, and Streaming : Internet Archive","state":"Paused for everyone","share":"Playing for everyone. Back to movie","dis":false,"seats":"H\nYou\nF\nFriend","who":"2 watching together","note":""} [480,480] | friend [480,480]
+in call 0 {"t":"0:24","s":"Paused for everyone","btn":"play"} real video {"t":24.5,"paused":true,"rate":1,"vol":0.3,"w":640}
+in call 1 {"t":"0:24","s":"Paused for everyone","btn":"play"} real video {"t":24.5,"paused":true,"rate":1,"vol":1,"w":640}
+in call 2 {"t":"0:24","s":"Paused for everyone","btn":"play"} real video {"t":24.5,"paused":true,"rate":1,"vol":1,"w":640}
+in call 3 {"t":"0:24","s":"Paused for everyone","btn":"play"} real video {"t":24.5,"paused":true,"rate":1,"vol":0.3,"w":640}
+in call 4 {"t":"0:24","s":"Paused for everyone","btn":"play"} real video {"t":24.5,"paused":true,"rate":1,"vol":0.3,"w":640}
+film events [] friend audio paused? [false]
+touch Together with Friend | vibrating: callerInfo = CallerInfo{ uid=10209, opPkg=com.harshith.balcony, deviceId=0, attrs=VibrationAttributes{mUsage=UNKNOWN, mAudioUsage= USAGE_UNKNOWN, mCategory=UNKNOWN, mFlags=0}, reason=null}
+after call {"t":"0:24","s":"Paused for everyone","btn":"play"} real video {"t":24.5,"paused":true,"rate":1,"vol":1,"w":640}
+film events []
+ytmusic {"url":"https://music.youtube.com/","title":"YouTube Music","ms":false,"text":"Sign in Podcasts Energize Feel good Workout Party Focus Relax Commute Sad Romance Sleep Irresistible sing-alongs Country Road Trip Lainey Wilson, Luke Combs, Jordan Davis, Eric Church '90s Country Ala"}
+spotify {"url":"https://open.spotify.com/","title":"Spotify - Web Player: Listen to Music, Podcasts, and Audiobooks Online","ms":false,"text":"Skip to main content Install App Sign up Log in Your Library Create your first playlist It's easy, we'll help you Create playlist Let's find some podcasts to follow We'll keep you updated on new episo"}
+jiosaavn {"url":"https://www.jiosaavn.com/","title":"Home - JioSaavn - Listen to New & Old Indian & English Songs. Anywhere, Anytime.","ms":false,"text":"Music What's Hot on JioSaavn NEW RELEASES KING Satya Hai (From \"Golmaal 5\") Chor Nikal Ke Bhaga 2 Title Track (From \"Chor Nikal Ke Bhaga 2\") Golmaal 5 Title Track (From \"Golmaal 5\") Eetha Vailiyaan de"}
+gaana {"url":"https://gaana.com/","title":"Download Latest MP3 Songs Online: Play Old & New MP3 Music Online on Gaana.com","ms":false,"text":"Download Gaana App 100M+ Users Download Get App Login Home 🔥 Trending Songs New Songs Old Songs Moods & Genres Album Top Playlist Top Artist Radio Podcast True Fans Charts My Music Reads Top Charts V"}
+alive 2154
