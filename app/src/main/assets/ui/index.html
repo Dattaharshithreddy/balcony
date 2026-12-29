@@ -28,6 +28,7 @@
   <section id="nowbar">
     <div class="row">
       <div class="where"><b id="nTitle"></b><small id="nState"></small></div>
+      <button class="ic" id="nKeep" aria-label="Make a memory card"></button>
       <button class="ic" id="nBrowse" aria-label="Browse the site"></button>
       <button class="ic" id="nFull" aria-label="Full screen"></button>
     </div>
@@ -65,4 +66,5 @@
   <details><summary>Calls not connecting?</summary><p>Some mobile networks block direct calls. A TURN server fixes that; paste one here (you and your friend both).</p>
   <input id="sTurn" placeholder="turn:host:3478"><input id="sTu" placeholder="Username"><input id="sTp" type="password" placeholder="Password"></details>
   <button class="btn">Done</button><button type="button" id="report">Send problem report</button><p id="ver"></p></form></dialog>
+<dialog id="memory"><canvas id="memCard"></canvas><button id="memShare" class="cta">Share this memory</button><div class="two"><button id="memLine" class="btn">Change the line</button><button id="memClose" class="btn">Close</button></div></dialog>
 <script src="lib/mqtt.min.js"></script><script type="module" src="app.js"></script></body></html>

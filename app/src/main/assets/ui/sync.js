@@ -14,7 +14,13 @@ export function titleKey(url) {
   if (/hotstar\.com$/.test(h) && (m = p.match(/\/(\d{6,})(?:\/|$)/))) return 'hs:' + m[1];
   return h + p.replace(/\/+$/, '');
 }
-const KNOWN = /(^|\.)(youtube\.com|netflix\.com|primevideo\.com|hotstar\.com|zee5\.com|sonyliv\.com|aha\.video|sunnxt\.com|etvwin\.com|mxplayer\.in|crunchyroll\.com)$/;
+// Music sites keep one address while songs change, so there the song itself is the key.
+export function keyOf(p) {
+  if (!p) return ''; if (!p.song) return titleKey(p.url);
+  let h = ''; try { h = new URL(p.url).hostname.replace(/^www\./, ''); } catch {}
+  return 'song:' + h + ':' + p.song.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().slice(0, 100);
+}
+const KNOWN = /(^|\.)(youtube\.com|netflix\.com|primevideo\.com|hotstar\.com|zee5\.com|sonyliv\.com|aha\.video|sunnxt\.com|etvwin\.com|mxplayer\.in|open\.spotify\.com|jiosaavn\.com|gaana\.com|crunchyroll\.com)$/;
 export const isKnown = url => { try { const u = new URL(url); return u.protocol === 'https:' && KNOWN.test(u.hostname); } catch { return false; } };
 // What we send to friends: no query strings from streaming sites (they can carry account tokens).
 export function cleanUrl(url) {
@@ -39,7 +45,7 @@ export class Sync {
     const t = s.pos + (this.want ? (this.now() - s.at) / 1000 : 0);
     return Math.max(0, s.dur ? Math.min(t, s.dur) : t);
   }
-  matches(p = this.p) { return !!(p && p.has && this.s && titleKey(p.url) === this.s.key); }
+  matches(p = this.p) { return !!(p && p.has && this.s && keyOf(p) === this.s.key); }
   // Nobody else here: the site's own player is in charge and we only follow it, so we can never fight it.
   get solo() { const n = this.now(); return this.matches() && !this.io.others().length && n - this.matchedAt > 6000 && n > (this.q.mine || 0); }
   // A pause nobody asked for (the site or Android did it): start again at once. Stop only if it is a real fight.
@@ -72,7 +78,7 @@ export class Sync {
     const p = this.p; if (!p?.has) return;
     this.matchedAt = this.now() - 9e3;
     // During an ad the player shows the ad's own time and length: start the movie at 0 once the ad is over.
-    this.commit({ key: titleKey(p.url), url: cleanUrl(p.url), title: title || 'a video', playing: p.ad || !p.paused, held: !!p.ad, pos: p.ad ? 0 : p.t, dur: p.live || p.ad ? 0 : num(p.dur), live: !!p.live && !p.ad });
+    this.commit({ key: keyOf(p), url: cleanUrl(p.url), title: p.song || title || 'a video', music: !!p.song || /\/\/music\.youtube\.com/.test(p.url), owner: this.id, playing: p.ad || !p.paused, held: !!p.ad, pos: p.ad ? 0 : p.t, dur: p.live || p.ad ? 0 : num(p.dur), live: !!p.live && !p.ad });
     if (p.ad) this.setBusy('ad');
   }
   receive(d, offset = 0) {              // offset = sender clock - my clock (ms)
@@ -80,7 +86,7 @@ export class Sync {
     const c = this.s;
     if (c && (d.ver < c.ver || (d.ver === c.ver && String(d.by) <= String(c.by)))) return false;
     const fresh = !c || c.key !== d.key;
-    this.s = { ver: d.ver, by: String(d.by), key: d.key, url: cleanUrl(d.url), title: String(d.title || '').slice(0, 140), playing: !!d.playing, held: !!d.held, live: !!d.live,
+    this.s = { ver: d.ver, by: String(d.by), key: d.key, url: cleanUrl(d.url), title: String(d.title || '').slice(0, 140), music: !!d.music, owner: String(d.owner || ''), playing: !!d.playing, held: !!d.held, live: !!d.live,
       pos: Math.max(0, d.pos), dur: Math.max(0, num(d.dur)), at: Math.min(this.now(), d.at - offset) };
     if (fresh) this.matchedAt = 0;
     delete this.q.pause; this.io.change(); this.tick();
@@ -96,6 +102,8 @@ export class Sync {
     this.p = p.has ? { ...p, rx: now } : null;
     // Players take a moment to really start; note when the picture first moves.
     if (p.has && prev) { if (p.paused || prev.paused) this.q.idle = true; if (this.q.idle && !p.paused && !prev.paused && p.t > prev.t + 0.02) { this.q.idle = false; this.q.movedAt = now; } }
+    // The person who put the music on moves to the next song: the room moves too.
+    if (p.has && p.song && !p.ad && !p.paused && this.s?.owner === this.id && this.s.key.startsWith('song:') && !this.matches() && keyOf(p).split(':')[1] === this.s.key.split(':')[1]) { this.q = {}; this.share(p.song); this.io.next?.(); return; }
     const is = this.matches();
     if (is && !was && !(this.matchedAt > 0 && this.matchedAt < now - 8e3 && this.s.by === this.id)) this.matchedAt = now;
     if (!is) { this.setBusy(null); this.q = {}; this.tick(); return; }
@@ -179,12 +187,13 @@ export class Sync {
     // Right after a start, join or resume a jump goes unnoticed, so line up tightly then; mid-scene, be gentle.
     const early = now - (q.movedAt || 0) < 3500 || now - this.matchedAt < 6000;
     if (p.seeking && now < (q.cmdSeek || 0) + 12000 && Math.abs(p.t - q.seekTo) < 6) return;
-    if (Math.abs(drift) > (!want ? 0.4 : early ? 0.7 : HARD)) {
+    if (Math.abs(drift) > (!want ? 0.4 : early ? 0.7 : s.music ? 1.2 : HARD)) {
       if (now > (q.nextSeek || 0)) { q.cmdSeek = now + 4000; q.nextSeek = now + (want && !early ? 4000 : 1800); q.seekTo = target; cmd({ cmd: 'seek', t: target + (want ? 0.25 : 0) }); }
       return this.setRate(1);
     }
     // Small drift: nudge speed instead of a visible jump.
     if (!want || p.stall) this.setRate(1);
+    else if (s.music) this.setRate(1);           // never bend the speed of a song
     else if (Math.abs(drift) > SOFT) {
       const k = Math.abs(drift) > 0.9 ? 0.1 : 0.06;
       this.setRate(drift > 0 ? 1 - k : 1 + k);

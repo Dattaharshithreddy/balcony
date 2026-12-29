@@ -1,6 +1,22 @@
 package com.harshith.balcony
 
 import android.Manifest
+import android.animation.ObjectAnimator
+import android.animation.ValueAnimator
+import android.content.ClipData
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.RectF
+import android.graphics.Shader
+import android.os.Build
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
+import android.util.Base64
+import androidx.core.content.FileProvider
+import java.io.File
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.ActivityInfo
@@ -66,6 +82,8 @@ class MainActivity : ComponentActivity() {
     private var fit = false
     private var pendingMedia: PermissionRequest? = null
     private var mobileUa = ""
+    private lateinit var edge: Edge
+    private var glowPulse: ObjectAnimator? = null
     private val icons by lazy { SiteIcons(applicationContext) { n, src -> runOnUiThread { if (!isDestroyed) toUi(JSONObject().put("a", "icon").put("n", n).put("src", src)) } } }
 
     private val askMedia = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
@@ -95,7 +113,10 @@ class MainActivity : ComponentActivity() {
         root.addView(stage); root.addView(ui)
         root.addView(subtitle, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT))
         root.addView(chatButton, FrameLayout.LayoutParams(WRAP_CONTENT, dp(38)))
-        setContentView(root)
+        val outer = FrameLayout(this).apply { addView(root) }
+        edge = Edge(this).apply { alpha = 0f; isClickable = false; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }
+        outer.addView(edge, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        setContentView(outer)
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val i = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime())
             v.setPadding(i.left, i.top, i.right, i.bottom)
@@ -171,6 +192,8 @@ class MainActivity : ComponentActivity() {
             "player" -> { if (o.optString("cmd") == "fit") fit = o.optBoolean("on"); player?.postMessage(o.toString()) }
             "react" -> floatUp(o.getString("e"))
             "subtitle" -> if (landscape() && !side) showSubtitle(o.getString("name") + ": " + o.getString("text"))
+            "glow" -> glow(o.getString("on"))
+            "image" -> shareImage(o.getString("data"), o.optString("text"))
             "wide" -> setWide(o.getBoolean("on"))
             "keep" -> if (o.getBoolean("on")) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             "share" -> startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, o.getString("text")), "Send ticket"))
@@ -328,6 +351,40 @@ class MainActivity : ComponentActivity() {
     }
     private val hideSubtitle = Runnable { subtitle.alpha = 0f }
 
+    /** Touch together: soft light around the whole screen and a heartbeat while both friends hold. */
+    private fun glow(state: String) {
+        val v = if (Build.VERSION.SDK_INT >= 31) getSystemService(VibratorManager::class.java).defaultVibrator else @Suppress("DEPRECATION") (getSystemService(VIBRATOR_SERVICE) as Vibrator)
+        v.cancel(); glowPulse?.cancel()
+        if (state.isEmpty()) { edge.animate().alpha(0f).setDuration(350).start(); return }
+        edge.animate().cancel()
+        val both = state == "both"
+        edge.strong = both
+        glowPulse = ObjectAnimator.ofFloat(edge, "alpha", if (both) .65f else .2f, if (both) 1f else .55f).apply { duration = if (both) 420 else 900; repeatMode = ValueAnimator.REVERSE; repeatCount = ValueAnimator.INFINITE; start() }
+        if (both) v.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 55, 110, 75, 640), 0)) else v.vibrate(VibrationEffect.createOneShot(35, 90))
+    }
+
+    private class Edge(c: Context) : View(c) {
+        var strong = false; set(x) { field = x; invalidate() }
+        private val paint = Paint()
+        override fun onDraw(canvas: Canvas) {
+            val w = width.toFloat(); val h = height.toFloat(); val d = minOf(w, h) * if (strong) .17f else .09f
+            fun side(x0: Float, y0: Float, x1: Float, y1: Float, r: RectF, c: Int) { paint.shader = LinearGradient(x0, y0, x1, y1, c, c and 0xFFFFFF, Shader.TileMode.CLAMP); canvas.drawRect(r, paint) }
+            side(0f, 0f, d, 0f, RectF(0f, 0f, d, h), 0xE63D7BFF.toInt()); side(w, 0f, w - d, 0f, RectF(w - d, 0f, w, h), 0xE6FF3D9A.toInt())
+            side(0f, 0f, 0f, d, RectF(0f, 0f, w, d), 0xCC7A3FF2.toInt()); side(0f, h, 0f, h - d, RectF(0f, h - d, w, h), 0xCC7A3FF2.toInt())
+        }
+    }
+
+    private fun shareImage(dataUrl: String, text: String) {
+        val prefix = "data:image/png;base64,"
+        if (!dataUrl.startsWith(prefix)) return
+        val f = File(File(cacheDir, "cards").apply { mkdirs() }, "Balcony-memory.png")
+        f.writeBytes(Base64.decode(dataUrl.substring(prefix.length), Base64.DEFAULT))
+        val uri = FileProvider.getUriForFile(this, "$packageName.files", f)
+        val send = Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, uri).putExtra(Intent.EXTRA_TEXT, text).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        send.clipData = ClipData.newRawUri("", uri)
+        startActivity(Intent.createChooser(send, "Share memory"))
+    }
+
     private fun floatUp(emoji: String) {
         if (root.childCount > 40) return
         val onStage = stage.visibility == View.VISIBLE
@@ -344,7 +401,7 @@ class MainActivity : ComponentActivity() {
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
     override fun onStart() { super.onStart(); if (::ui.isInitialized) toUi(JSONObject().put("a", "bg").put("on", false)) }
-    override fun onStop() { super.onStop(); toUi(JSONObject().put("a", "bg").put("on", true)); CookieManager.getInstance().flush(); player?.postMessage("{\"cmd\":\"pause\"}") }
+    override fun onStop() { super.onStop(); glow(""); toUi(JSONObject().put("a", "bg").put("on", true)); CookieManager.getInstance().flush(); player?.postMessage("{\"cmd\":\"pause\"}") }
     override fun onDestroy() { icons.close(); cinema?.destroy(); ui.destroy(); super.onDestroy() }
 
     private companion object { const val HALL = 0xFF0A0D18.toInt(); const val UI_HOST = "appassets.androidplatform.net" }

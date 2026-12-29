@@ -1,5 +1,6 @@
 import { Net, newCode, parseCode, pretty, rid, BROKERS } from './net.js';
-import { Sync, titleKey, isKnown } from './sync.js';
+import { Sync, titleKey, keyOf, isKnown } from './sync.js';
+import { Memory, drawCard } from './memory.js';
 import { Call, STUN } from './call.js';
 
 const $ = id => document.getElementById(id), T = window.__test || {};
@@ -13,16 +14,17 @@ const I = {
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>', mute: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M4 4l16 16"/>',
   phone: '<path d="M6 4h3l1.5 4.5L8.3 10a12 12 0 0 0 5.7 5.7l1.5-2.2L20 15v3a2 2 0 0 1-2 2A14 14 0 0 1 4 6a2 2 0 0 1 2-2z"/>',
   cam: '<rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 11l6-3.5v9L15 13"/>', gear: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
-  exit: '<path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/>', send: '<path d="M5 12h13M12 6l6 6-6 6"/>' };
+  exit: '<path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/>', keep: '<path d="M4 7h16v3.2a2 2 0 0 0 0 3.6V17H4v-3.2a2 2 0 0 0 0-3.6zM14 7v10"/>', send: '<path d="M5 12h13M12 6l6 6-6 6"/>' };
 const ico = (id, n) => { if ($(id).dataset.i !== n) { $(id).dataset.i = n; $(id).innerHTML = `<svg viewBox="0 0 24 24">${I[n]}</svg>`; } };
-for (const [id, n] of Object.entries({ bClose: 'close', bBack: 'back', bDesk: 'desk', bReload: 'reload', nBrowse: 'browse', nFull: 'full', nPlay: 'play', cVoice: 'phone', cVideo: 'cam', cEnd: 'close', gear: 'gear', leave: 'exit', sendB: 'send' })) ico(id, n);
+for (const [id, n] of Object.entries({ bClose: 'close', bBack: 'back', bDesk: 'desk', bReload: 'reload', nBrowse: 'browse', nFull: 'full', nKeep: 'keep', nPlay: 'play', cVoice: 'phone', cVideo: 'cam', cEnd: 'close', gear: 'gear', leave: 'exit', sendB: 'send' })) ico(id, n);
 
 const SITES = [ // name, address, card colours, row, desktop (sites whose phone page only pushes you to their own app)
   ['YouTube', 'https://m.youtube.com', '#ff4b4b,#8f1239', 0], ['Netflix', 'https://www.netflix.com/browse', '#d3152c,#3d0610', 0, 1], ['Prime Video', 'https://www.primevideo.com', '#1f8fff,#0b2a5e', 0, 1], ['JioHotstar', 'https://www.hotstar.com/in', '#5a5cff,#8b1e7d', 0],
   ['aha', 'https://www.aha.video', '#ff7a2f,#7a1f0c', 1], ['ETV Win', 'https://www.etvwin.com', '#19b27a,#07423f', 1], ['Sun NXT', 'https://www.sunnxt.com', '#f4a51c,#8a2b0a', 1], ['ZEE5', 'https://www.zee5.com', '#a645e8,#34106b', 1],
-  ['SonyLIV', 'https://www.sonyliv.com', '#e59a2c,#4a2468', 2], ['MX Player', 'https://www.mxplayer.in', '#3b82f6,#14255c', 2], ['Crunchyroll', 'https://www.crunchyroll.com', '#f9812a,#6d250a', 2], ['Archive', 'https://archive.org/details/feature_films', '#7c8aa5,#28324a', 2]];
-const STORE = { YouTube: 544007664, Netflix: 363590051, 'Prime Video': 545519333, JioHotstar: 934459219, aha: 1488739001, 'ETV Win': 1245077673, 'Sun NXT': 1217563729, ZEE5: 743691886, SonyLIV: 587794258, 'MX Player': 1429703801, Crunchyroll: 329913454 };
-const ROWS = ['Popular', 'Telugu and South Indian', 'More to watch'];
+  ['YouTube Music', 'https://music.youtube.com', '#ff2d55,#4a0a1c', 2], ['Spotify', 'https://open.spotify.com', '#1ea85a,#0b2e1c', 2, 1], ['JioSaavn', 'https://www.jiosaavn.com', '#17a99b,#0b3140', 2], ['Gaana', 'https://gaana.com', '#ef4a3c,#54101a', 2],
+  ['SonyLIV', 'https://www.sonyliv.com', '#e59a2c,#4a2468', 3], ['MX Player', 'https://www.mxplayer.in', '#3b82f6,#14255c', 3], ['Crunchyroll', 'https://www.crunchyroll.com', '#f9812a,#6d250a', 3], ['Archive', 'https://archive.org/details/feature_films', '#7c8aa5,#28324a', 3]];
+const STORE = { YouTube: 544007664, Netflix: 363590051, 'Prime Video': 545519333, JioHotstar: 934459219, aha: 1488739001, 'ETV Win': 1245077673, 'Sun NXT': 1217563729, ZEE5: 743691886, SonyLIV: 587794258, 'MX Player': 1429703801, Crunchyroll: 329913454, 'YouTube Music': 1017492454, Spotify: 324684580, JioSaavn: 441813332, Gaana: 585270521 };
+const ROWS = ['Popular', 'Telugu and South Indian', 'Listen together', 'More to watch'];
 const COLORS = ['#c2407a', '#2f7fd6', '#b8622c', '#6a5be0', '#1f8f7a', '#9a45c4'];
 const color = id => COLORS[[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
 const mmss = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s % 60).padStart(2, '0'); };
@@ -52,9 +54,10 @@ async function enter(code) {
   const id = T.id || rid(8), M = new Map();     // M: friends by id
   const net = new Net(code, id, T.brokers || BROKERS);
   const online = () => [...M].map(([id, m]) => ({ id, ...m }));
-  R = { code, id, name, M, net, online, log: [], best: new Map(), timers: [] };
+  R = { code, id, name, M, net, online, log: [], best: new Map(), timers: [], touch: new Map() };
   R.sync = new Sync(id, {
     now: Date.now, send: d => net.send('state', d), others: online, change: () => paint(),
+    next: () => { sys('Next song: ' + R.sync.s.title); newMemory(); },
     log: note_,
     player: c => { if (c.cmd !== 'rate') note_('cmd ' + c.cmd + (c.t != null ? ' ' + c.t.toFixed(1) : '')); native({ a: 'player', ...c }); }, busy: () => { presence(); paint(); } });
   R.call = new Call(id, { signal: (d, to) => net.send('rtc', d, to), change: () => { presence(); paint(); }, peers: () => online().filter(m => m.call).map(m => m.id) },
@@ -91,16 +94,17 @@ async function enter(code) {
       if (fresh) picked(M.get(f)?.name || 'A friend');
       else if (old && R.sync.s !== old && old.playing !== R.sync.s.playing && !R.sync.s.held) flash(`${M.get(f)?.name || 'Friend'} ${R.sync.s.playing ? 'pressed play' : 'paused'}`);
     })
-    .on('chat', (d, f) => { const m = { n: M.get(f)?.name || 'Friend', f, x: String(d.x || '').slice(0, 500), at: +d.at || null, w: when(d.w, f) }; if (m.x) { say(m); native({ a: 'subtitle', name: m.n, text: m.x }); } })
+    .on('chat', (d, f) => { const m = { n: M.get(f)?.name || 'Friend', f, x: String(d.x || '').slice(0, 500), at: +d.at || null, w: when(d.w, f) }; if (m.x) { say(m); native({ a: 'subtitle', name: m.n, text: m.x }); R.mem?.line(m.n, m.x, m.at); } })
     .on('log', (d, f) => { if (!R.log.length && Array.isArray(d)) d.slice(-25).forEach(m => m && say({ n: String(m.n).slice(0, 18), f: String(m.f), x: String(m.x).slice(0, 500), at: +m.at || null, w: when(m.w, f) })); })
-    .on('react', d => REACTS.includes(d.e) && native({ a: 'react', e: d.e }))
+    .on('react', d => { if (!REACTS.includes(d.e)) return; native({ a: 'react', e: d.e }); R.mem?.react(d.e, +d.at >= 0 && d.at != null ? +d.at : null); })
+    .on('touch', (d, f) => { if (M.has(f)) { d.on ? R.touch.set(f, Date.now()) : R.touch.delete(f); touchPaint(); } })
     .on('rtc', (d, f) => { if (M.has(f)) R?.call.signal(d, f); });
   const r = R;
-  r.timers.push(setInterval(presence, 5000), setInterval(ping, 9000), setInterval(() => r.sync.tick(), 500), setInterval(paintTime, 500), setInterval(duck, 220),
+  r.timers.push(setInterval(presence, 5000), setInterval(ping, 9000), setInterval(() => r.sync.tick(), 500), setInterval(paintTime, 500), setInterval(duck, 220), setInterval(touchPaint, 1000),
     setInterval(() => { for (const [f, m] of M) if (Date.now() - m.at > 17000) gone(f); }, 3000));
   net.start().catch(e => { console.error(e); flash("Couldn't open the room. Check your internet and try again."); });
 }
-const me = () => ({ name: R.name, busy: R.sync.busy, call: R.call.on, cam: R.call.cam, mic: R.call.mic, key: R.sync.p ? titleKey(R.sync.p.url) : '' });
+const me = () => ({ name: R.name, busy: R.sync.busy, call: R.call.on, cam: R.call.cam, mic: R.call.mic, key: keyOf(R.sync.p) });
 const presence = () => R && R.net.send('here', me());
 // Sent time by this phone's clock, even if the friend's clock is set differently.
 function when(w, f) { const n = Date.now(), t = +w - (R?.best.get(f)?.off || 0); return t > n - 864e5 && t <= n ? t : n; }
@@ -108,7 +112,7 @@ const clock = w => new Date(w).toLocaleTimeString([], { hour: 'numeric', minute:
 const ping = () => R && R.net.send('ping', { t0: Date.now() });
 function gone(f) { const m = R?.M.get(f); if (!m) return; R.M.delete(f); R.best.delete(f); R.call.drop(f); sys(m.name + ' left'); R.call.refresh(); paint(); }
 function leave() {
-  if (!R) return; const r = R;
+  if (!R) return; const r = R; holding = false; glow = ''; native({ a: 'glow', on: '' });
   r.call.leave(); r.net.send('bye'); r.net.close(); r.timers.forEach(clearInterval); R = null; site = { url: '', title: '' };
   native({ a: 'close' }); native({ a: 'keep', on: false }); home();
 }
@@ -124,9 +128,11 @@ function embed(id, t) {
   note_('embed'); R.sync.player({ has: false }); native({ a: 'embed', id, t: Math.floor(t || 0), url: site.url }); setMode('watch');
 }
 function follow() { const s = R?.sync.s; if (!s?.url) return; const id = ytId(s.url); if (id && !noEmbed.has(id)) return embed(id, R.sync.target()); open(s.url, deskFor(s.url)); }
+const sameMusic = s => { if (!s?.key.startsWith('song:') || !R.sync.p?.song) return false; try { return new URL(s.url).pathname === new URL(site.url).pathname; } catch { return false; } };
 function picked(who) {
   const s = R.sync.s; if (!s) return;
-  sys(`${who} put on ${s.title}`);
+  sys(`${who} put on ${s.title}`); newMemory();
+  if (sameMusic(s)) return paint();          // already on that music page: a reload would stop it
   if (!R.sync.matches() && S.follow && isKnown(s.url)) follow();
   paint();
 }
@@ -140,8 +146,8 @@ $('urlForm').onsubmit = e => {
   const link = u.match(/https?:\/\/\S+/); u = link ? link[0].replace(/^http:/, 'https:') : /^[^\s]+\.[a-z]{2,}(\/\S*)?$/i.test(u) ? 'https://' + u : 'https://m.youtube.com/results?search_query=' + encodeURIComponent(u);
   $('url').blur(); open(u, deskFor(u));
 };
-$('bShare').onclick = () => { R.sync.share(cleanTitle()); sys('You put on ' + R.sync.s.title); const id = ytId(R.sync.s.url); id && !noEmbed.has(id) && !R.sync.s.live ? embed(id, R.sync.s.pos) : setMode('watch'); };
-const cleanTitle = () => (site.title || '').replace(/\s*[-|–:•]\s*(YouTube|Netflix|Prime Video|JioHotstar|Disney\+ Hotstar|ZEE5|SonyLIV|aha|Sun NXT|Crunchyroll).*$/i, '').replace(/^(Prime Video: |Watch )/i, '').trim();
+$('bShare').onclick = () => { R.sync.share(cleanTitle()); newMemory(); sys('You put on ' + R.sync.s.title); const id = ytId(R.sync.s.url); id && !noEmbed.has(id) && !R.sync.s.live ? embed(id, R.sync.s.pos) : setMode('watch'); };
+const cleanTitle = () => (site.title || '').replace(/\s*[-|–:•]\s*(YouTube|Netflix|Prime Video|JioHotstar|YouTube Music|Disney\+ Hotstar|ZEE5|SonyLIV|aha|Sun NXT|Crunchyroll).*$/i, '').replace(/^(Prime Video: |Watch )/i, '').trim();
 $('bClose').onclick = () => { native({ a: 'close' }); site.url = ''; R.sync.player({ has: false }); setMode('lobby'); };
 $('bBack').onclick = () => native({ a: 'back' });
 $('bReload').onclick = () => native({ a: 'reload' });
@@ -174,7 +180,35 @@ async function duck() {
 
 /* ---------- chat ---------- */
 const REACTS = ['😂', '😱', '😭', '❤️', '🔥', '👏', '🥱'];
-for (const e of REACTS) { const b = document.createElement('button'); b.textContent = e; b.onclick = () => { R.net.send('react', { e }); native({ a: 'react', e }); }; $('reacts').append(b); }
+for (const e of REACTS) { const b = document.createElement('button'); b.textContent = e; b.onclick = () => { const at = movieAt(); R.net.send('react', { e, at }); native({ a: 'react', e }); R.mem?.react(e, at); }; $('reacts').append(b); }
+const movieAt = () => { const p = R.sync.p; return R.sync.matches() && !p.ad ? Math.round(p.t) : null; };
+/* ---------- touch together: both hold, both phones feel it ---------- */
+let holding = false, glow = '';
+const hold = document.createElement('button'); hold.id = 'hold'; hold.innerHTML = '<span></span>'; hold.setAttribute('aria-label', 'Hold together'); $('reacts').before(hold);
+const setHold = on => { if (!R || holding === on) return; holding = on; R.net.send('touch', { on }); touchPaint(); };
+hold.addEventListener('pointerdown', e => { e.preventDefault(); try { hold.setPointerCapture(e.pointerId); } catch {} setHold(true); });
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) hold.addEventListener(ev, () => setHold(false));
+hold.addEventListener('contextmenu', e => e.preventDefault());
+function touchPaint() {
+  if (!R) return;
+  for (const [f, t] of R.touch) if (Date.now() - t > 3500 || !R.M.has(f)) R.touch.delete(f);
+  if (holding) R.net.send('touch', { on: true });
+  const them = [...R.touch.keys()].map(f => R.M.get(f).name), both = holding && them.length > 0, g = both ? 'both' : them.length ? 'them' : '';
+  if (g !== glow) { glow = g; native({ a: 'glow', on: g }); if (g === 'them') native({ a: 'subtitle', name: them[0], text: 'is holding on' }); if (both && R.mem) R.mem.held = true; }
+  hold.className = both ? 'both' : holding ? 'me' : them.length ? 'them' : '';
+  hold.firstChild.textContent = both ? 'Together with ' + them.join(' and ') : them.length ? them[0] + ' is holding. Hold too' : holding ? 'Waiting for your friend to hold' : 'Hold together';
+}
+/* ---------- movie memories ---------- */
+function newMemory() { const s = R.sync.s; if (!s) return; if (R.mem?.key === s.key) return; R.mem = new Memory(s.title, [R.name, ...R.online().map(m => m.name)], s.music); R.mem.key = s.key; R.mem.shown = false; }
+async function memory() {
+  if (!R?.mem) return; const m = R.mem; m.names.add(R.name); if (wide) native({ a: 'wide', on: false });
+  const ids = { [R.name]: color(R.id) }; for (const f of R.online()) ids[f.name] = color(f.id);
+  const paintCard = () => drawCard($('memCard'), m, { dur: R.sync.s?.dur || 0, color, mmss, ids });
+  $('memLine').hidden = m.choices().length < 2; $('memLine').onclick = () => { m.pick = (m.pick + 1) % m.choices().length; paintCard(); };
+  $('memShare').onclick = () => native({ a: 'image', data: $('memCard').toDataURL('image/png'), text: 'Watched together on Balcony' });
+  await paintCard(); if (!$('memory').open) $('memory').showModal();
+}
+$('nKeep').onclick = memory; $('memClose').onclick = () => $('memory').close();
 function add(el) { const c = $('chat'), low = c.scrollHeight - c.scrollTop - c.clientHeight < 80; c.append(el); while (c.childElementCount > 300) c.firstChild.remove(); if (low) c.scrollTop = c.scrollHeight; }
 function say(m) {
   R.log.push(m); if (R.log.length > 60) R.log.shift();
@@ -186,7 +220,7 @@ function say(m) {
 function sys(x) { const d = document.createElement('div'); d.className = 'msg sys'; d.textContent = x; add(d); $('bChat').textContent = x; }
 $('sayForm').onsubmit = e => {
   e.preventDefault(); const x = $('say').value.trim(); if (!x || !R) return; $('say').value = '';
-  const p = R.sync.p, at = R.sync.matches() && !p.ad ? Math.round(p.t) : null, w = Date.now(); say({ n: R.name, f: R.id, x, at, w }); R.net.send('chat', { x, at, w });
+  const p = R.sync.p, at = R.sync.matches() && !p.ad ? Math.round(p.t) : null, w = Date.now(); say({ n: R.name, f: R.id, x, at, w }); R.mem?.line(R.name, x, at); R.net.send('chat', { x, at, w });
 };
 const invite = () => R && native({ a: 'share', text: `Movie tonight? 🍿 Open the Balcony app and paste this code to join me: ${pretty(R.code)}` });
 $('tShare').onclick = invite;
@@ -237,8 +271,9 @@ function draw() {
   document.body.dataset.call = call.on ? 'on' : 'off';
   // browse bar
   const p = sync.p; let h = ''; try { h = new URL(site.url).hostname.replace(/^(www|m)\./, ''); } catch {}
-  $('bTitle').textContent = site.title || h; $('bHint').textContent = h; $('bDesk').classList.toggle('on', site.desktop);
-  $('bShare').disabled = !p; $('bShare').textContent = !p ? 'Find a movie and press play' : on ? 'Playing for everyone. Back to movie' : 'Watch this together';
+  const tune = !!p?.song || /^(open\.spotify|music\.youtube|jiosaavn|gaana)\./.test(h);
+  $('bTitle').textContent = p?.song || site.title || h; $('bHint').textContent = h; $('bDesk').classList.toggle('on', site.desktop);
+  $('bShare').disabled = !p; $('bShare').textContent = !p ? (tune ? 'Find a song and press play' : 'Find a movie and press play') : on ? 'Playing for everyone. Back to ' + (tune ? 'room' : 'movie') : tune ? 'Listen together' : 'Watch this together';
   if (on) $('bShare').onclick = () => setMode('watch'); else $('bShare').onclick = shareNow;
   // now bar
   $('nowbar').style.display = s ? '' : 'none';
@@ -249,6 +284,7 @@ function draw() {
     $('nState').textContent = !on ? 'Not open on your phone yet'
       : sync.p?.ad ? 'Ad playing. Your movie continues after it'
       : s.held ? (theirs.length ? `Waiting for ${theirs.join(' and ')}${ad ? ' (ad)' : ''}` : 'Loading') : s.playing ? (list.length ? 'In sync' : 'Playing') : list.length ? 'Paused for everyone' : 'Paused';
+    $('nKeep').hidden = !R.mem; hold.hidden = !list.length;
     $('nState').style.color = s.held ? 'var(--gold)' : ''; ico('nPlay', sync.want ? 'pause' : 'play'); $('nSeek').disabled = s.live || !s.dur;
   }
   // one note at a time, most useful first
@@ -257,12 +293,14 @@ function draw() {
   else if (flashMsg) n = flashMsg;
   else if (on && (sync.sys || []).filter(t => Date.now() - t < 60000).length >= 3) { n = 'This video keeps stopping by itself.'; act = ['Send report', report]; }
   else if (sync.blocked && on) n = 'Tap play inside the movie once to start.';
+  else if (s && !on && s.key.startsWith('song:') && !!site.url && sameHost(s.url)) n = `Play “${s.title}” above to listen along.`;
   else if (s && !on) { n = `Everyone's on “${s.title}”.`; act = ['Open it', follow]; }
   else if (on && !p.full && mode === 'watch') n = 'Tap the movie once to fill the screen.';
   const el = $('note'); el.className = (n ? 'show ' : '') + (wait ? 'wait' : ''); el.replaceChildren(); const sp = document.createElement('span'); sp.textContent = n; el.append(sp);
   if (act) { const b = document.createElement('button'); b.textContent = act[0]; b.onclick = act[1]; el.append(b); }
   paintTime();
 }
+const sameHost = u => { try { return new URL(u).hostname === new URL(site.url).hostname; } catch { return false; } };
 const shareNow = $('bShare').onclick;
 const fill = () => $('nSeek').style.setProperty('--p', $('nSeek').value / 10 + '%');
 function paintTime() { const s = R?.sync.s; if (!s || dragging) return; const t = R.sync.target(); $('nT').textContent = mmss(t); $('nD').textContent = s.live ? 'Live' : mmss(s.dur); $('nSeek').value = s.dur ? t / s.dur * 1000 : 0; fill(); }
@@ -276,7 +314,7 @@ window.fromNative = o => {
   }
   if (o.a === 'page' && site.embed && /^(https:\/\/com\.harshith\.balcony|about:|data:)/.test(o.url || 'about:')) return;
   if (o.a === 'page') {
-    if (site.embed) site.embed = false; site.url = o.url || site.url; site.title = o.title ?? site.title; if (R?.sync.p && R.sync.p.url !== site.url) R.sync.player({ has: false }); paint(); }
+    if (site.embed) site.embed = false; site.url = o.url || site.url; site.title = o.title ?? site.title; if (R?.sync.p && !R.sync.p.song && R.sync.p.url !== site.url) R.sync.player({ has: false }); paint(); }
   if (o.a === 'player' && R && site.url) {
     if (o.ev && o.ev !== 'waiting' && o.ev !== 'playing' || o.blocked) note_(o.blocked ? 'BLOCKED' : `ev ${o.ev} t${(o.t || 0).toFixed(1)}/${Math.round(o.dur || 0)}${o.paused ? ' paused' : ''}${o.user ? ' user' : ''}${o.ad ? ' ad' : ''} rs${o.rs}${o.src ? ' by ' + o.src : ''}`);
     if (o.embedError) { const id = ytId(site.url); if (site.embed && id) { noEmbed.add(id); note_('embed refused'); const u = site.url; open(u); } return; }
@@ -285,6 +323,8 @@ window.fromNative = o => {
     if (o.ev === 'pause' && Date.now() - callAt < 6000) o.ev = null;
     R.sync.player({ ...o, url: site.url });
     const is = R.sync.matches(); if (is && !was && mode === 'browse') setMode('watch');
+    if (is && R.mem) { R.mem.seen = Math.max(R.mem.seen || 0, R.sync.p.t); for (const f of R.M.values()) R.mem.names.add(f.name); }
+    const E = R.sync.p; if (is && E.ended && !E.ad && !R.sync.s.music && E.dur > 300 && E.t > E.dur - 20 && R.mem && !R.mem.shown) { R.mem.shown = true; setTimeout(memory, 1200); }
     if (R.sync.adWas !== !!o.ad) { R.sync.adWas = !!o.ad; paint(); }
     if (is !== was || had !== !!o.has || full !== o.full) { if (vol !== 1) native({ a: 'player', cmd: 'volume', v: vol }); paint(); }
   }
@@ -295,7 +335,7 @@ window.fromNative = o => {
   }
   if (o.a === 'wide') wide = o.on;
   if (o.a === 'crash') { flash('The site ran out of memory. Open it again.'); site.url = ''; R?.sync.player({ has: false }); setMode('lobby'); }
-  if (o.a === 'backKey') { if ($('settings').open) $('settings').close(); else if (!R) native({ a: 'exit' }); else if (mode === 'browse') native({ a: 'back' }); else if (mode === 'watch' && site.url) $('nBrowse').click(); else if (R.call.on || R.M.size) flash('Use the exit button to leave the show.'); else leave(); }
+  if (o.a === 'backKey') { if ($('memory').open) $('memory').close(); else if ($('settings').open) $('settings').close(); else if (!R) native({ a: 'exit' }); else if (mode === 'browse') native({ a: 'back' }); else if (mode === 'watch' && site.url) $('nBrowse').click(); else if (R.call.on || R.M.size) flash('Use the exit button to leave the show.'); else leave(); }
   if (o.a === 'backEnd') $('bClose').click();
 };
 window.balconyLog = () => LOG.join('\n');

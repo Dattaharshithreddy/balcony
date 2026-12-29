@@ -69,7 +69,13 @@ process.on('exit', () => fs.writeFileSync(OUT + '/logcat.txt', sh('adb logcat -d
   await ui('nFull.click()'); await sleep(4000); await f.evaluate(() => { say.value = 'This scene!'; sayForm.requestSubmit(); document.querySelector('#reacts button').click(); }); await sleep(900); shot('landscape-subtitle');
   const sz = sh('adb shell wm size').match(/(\d+)x(\d+)/); sh(`adb shell input tap ${+sz[2] - 90} ${Math.round(+sz[1] / 2)}`); await sleep(1500); shot('landscape-chat');
   sh('adb shell input keyevent 4'); await sleep(800); sh('adb shell input keyevent 4'); await sleep(2500); shot('back-portrait');
+  await ui("hold.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:1}))"); await f.evaluate(() => hold.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerId: 1 }))); await sleep(2500);
+  log('touch', await ui('hold.innerText'), '| vibrating:', sh("adb shell dumpsys vibrator_manager | grep -iE 'balcony' | head -3").trim().slice(0, 200)); shot('touch'); await ui("hold.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,pointerId:1}))"); await f.evaluate(() => hold.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 1 })));
+  await f.evaluate(() => { for (const i of [0, 0, 0, 3, 4]) document.querySelectorAll('#reacts button')[i].click(); }); await sleep(1500); await ui('nKeep.click()'); await sleep(2500); shot('memory'); await ui('memShare.click()'); await sleep(4000); shot('memory-share'); sh('adb shell input keyevent 4'); await sleep(1500); await ui('memClose.click()');
   await ui('cEnd.click()'); await sleep(4000); await st('after call'); log('film events', await site('evs'));
+  for (const [t, u] of [['ytmusic', 'https://music.youtube.com'], ['spotify', 'https://open.spotify.com'], ['jiosaavn', 'https://www.jiosaavn.com'], ['gaana', 'https://gaana.com']]) {
+    await openUrl(u); await sleep(14000); log(t, await site(`({url:location.href,title:document.title,ms:!!navigator.mediaSession,text:document.body.innerText.replace(/\\s+/g,' ').slice(0,200)})`)); shot('music-' + t);
+  }
   log('alive', sh('adb shell pidof com.harshith.balcony').trim()); 
   await br.close(); process.exit(0);
 })().catch(e => { log('CRASH', e.stack); shot('crash'); process.exit(1); });
