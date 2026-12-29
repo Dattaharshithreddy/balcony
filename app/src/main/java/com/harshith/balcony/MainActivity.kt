@@ -191,7 +191,7 @@ class MainActivity : ComponentActivity() {
             "desktop" -> cinema?.let { desktop(it, o.getBoolean("on")); it.reload() }
             "player" -> { if (o.optString("cmd") == "fit") fit = o.optBoolean("on"); player?.postMessage(o.toString()) }
             "react" -> floatUp(o.getString("e"))
-            "subtitle" -> if (landscape() && !side) showSubtitle(o.getString("name") + ": " + o.getString("text"))
+            "subtitle" -> if (landscape() && !side) showSubtitle((o.optString("name").takeIf { it.isNotEmpty() }?.plus(": ") ?: "") + o.getString("text"))
             "glow" -> glow(o.getString("on"))
             "image" -> shareImage(o.getString("data"), o.optString("text"))
             "wide" -> setWide(o.getBoolean("on"))
@@ -318,6 +318,7 @@ class MainActivity : ComponentActivity() {
             if (theatre) hide(WindowInsetsCompat.Type.systemBars()) else show(WindowInsetsCompat.Type.systemBars())
         }
         root.setBackgroundColor(if (theatre) Color.BLACK else HALL)
+        if (!theatre) subtitle.alpha = 0f
         stage.visibility = if (movie) View.VISIBLE else View.GONE
         chatButton.visibility = if (theatre) View.VISIBLE else View.GONE
         if (theatre) {

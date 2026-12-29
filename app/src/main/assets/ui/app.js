@@ -194,7 +194,7 @@ function touchPaint() {
   for (const [f, t] of R.touch) if (Date.now() - t > 3500 || !R.M.has(f)) R.touch.delete(f);
   if (holding) R.net.send('touch', { on: true });
   const them = [...R.touch.keys()].map(f => R.M.get(f).name), both = holding && them.length > 0, g = both ? 'both' : them.length ? 'them' : '';
-  if (g !== glow) { glow = g; native({ a: 'glow', on: g }); if (g === 'them') native({ a: 'subtitle', name: them[0], text: 'is holding on' }); if (both && R.mem) R.mem.held = true; }
+  if (g !== glow) { glow = g; native({ a: 'glow', on: g }); if (g === 'them') native({ a: 'subtitle', name: '', text: them[0] + ' is holding. Open Chat to hold too' }); if (both && R.mem) R.mem.held = true; }
   hold.className = both ? 'both' : holding ? 'me' : them.length ? 'them' : '';
   hold.firstChild.textContent = both ? 'Together with ' + them.join(' and ') : them.length ? them[0] + ' is holding. Hold too' : holding ? 'Waiting for your friend to hold' : 'Hold together';
 }
