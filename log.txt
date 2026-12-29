@@ -1,0 +1,277 @@
+Performing Streamed Install
+Success
+versionName=124.0.6367.219
+devices List of devices attached
+emulator-5554	device pages ["page https://appassets.androidplatform.net/assets/ui/index.html"]
+eval 2
+step devtools -> device
+https TypeError: Failed to fetch
+step fetch -> device
+wss open
+step wss -> device
+step room painted -> device
+step native layout -> device
+step keep on -> device
+create 
+step room -> device
+room GTCM-2J85 {"mode":"lobby","title":"","state":"","share":"Find a movie and press play","dis":true,"seats":"H\nYou\n+\nInvite","who":"Your room is ready. Invite a friend with this code","note":""}
+icons YouTube:160 Netflix:160 Prime Video:160 JioHotstar:160 aha:160 ETV Win:160 Sun NXT:160 ZEE5:160 YouTube Music:160 Spotify:160 JioSaavn:160 Gaana:160 SonyLIV:160 MX Player:none Crunchyroll:160 Archive:160
+--------- beginning of main
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store Prime Video in: java.lang.NullPointerException
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store Netflix in: java.lang.NullPointerException
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store Netflix us: java.lang.NullPointerException
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store YouTube in: java.lang.NullPointerException
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store JioHotstar in: java.lang.NullPointerException
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store JioHotstar us: java.lang.NullPointerException
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store YouTube us: java.lang.NullPointerException
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store Prime Video us: java.lang.NullPointerException
+m.youtube.com: java.net.UnknownHostException: Unable to resolve host "m.youtube.com": No address associated with hostname
+www.primevideo.com: java.net.UnknownHostException: Unable to resolve host "www.primevideo.com": No address associated with hostname
+www.netflix.com: java.net.UnknownHostException: Unable to resolve host "www.netflix.com": No address associated with hostname
+www.hotstar.com: java.net.UnknownHostException: Unable to resolve host "www.hotstar.com": No address associated with hostname
+www.netflix.com: java.net.UnknownHostException: Unable to resolve host "www.netflix.com": No address associated with hostname
+www.netflix.com: java.net.UnknownHostException: Unable to resolve host "www.netflix.com": No address associated with hostname
+www.netflix.com: java.net.UnknownHostException: Unable to resolve host "www.netflix.com": No address associated with hostname
+www.netflix.com: java.net.UnknownHostException: Unable to resolve host "www.netflix.com": No address associated with hostname
+www.netflix.com: java.net.UnknownHostException: Unable to resolve host "www.netflix.com": No address associated with hostname
+m.youtube.com: java.net.UnknownHostException: Unable to resolve host "m.youtube.com": No address associated with hostname
+m.youtube.com: java.net.UnknownHostException: Unable to resolve host "m.youtube.com": No address associated with hostname
+www.hotstar.com: java.net.UnknownHostException: Unable to resolve host "www.hotstar.com": No address associated with hostname
+www.hotstar.com: java.net.UnknownHostException: Unable to resolve host "www.hotstar.com": No address associated with hostname
+www.hotstar.com: java.net.UnknownHostException: Unable to resolve host "www.hotstar.com": No address associated with hostname
+www.hotstar.com: java.net.UnknownHostException: Unable to resolve host "www.hotstar.com": No address associated with hostname
+www.primevideo.com: java.net.UnknownHostException: Unable to resolve host "www.primevideo.com": No address associated with hostname
+www.primevideo.com: java.net.UnknownHostException: Unable to resolve host "www.primevideo.com": No address associated with hostname
+www.primevideo.com: java.net.UnknownHostException: Unable to resolve host "www.primevideo.com": No address associated with hostname
+www.primevideo.com: java.net.UnknownHostException: Unable to resolve host "www.primevideo.com": No address associated with hostname
+www.hotstar.com: java.net.UnknownHostException: Unable to resolve host "www.hotstar.com": No address associated with hostname
+www.youtube.com: java.net.UnknownHostException: Unable to resolve host "www.youtube.com": No address associated with hostname
+www.youtube.com: java.net.UnknownHostException: Unable to resolve host "www.youtube.com": No address associated with hostname
+www.youtube.com: java.net.UnknownHostException: Unable to resolve host "www.youtube.com": No address associated with hostname
+www.primevideo.com: java.net.UnknownHostException: Unable to resolve host "www.primevideo.com": No address associated with hostname
+JioHotstar not found, try 1
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store aha in: java.lang.NullPointerException
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store aha us: java.lang.NullPointerException
+www.aha.video: java.net.UnknownHostException: Unable to resolve host "www.aha.video": No address associated with hostname
+www.aha.video: java.net.UnknownHostException: Unable to resolve host "www.aha.video": No address associated with hostname
+Prime Video not found, try 1
+YouTube not found, try 1
+Netflix not found, try 1
+www.aha.video: java.net.UnknownHostException: Unable to resolve host "www.aha.video": No address associated with hostname
+www.aha.video: java.net.UnknownHostException: Unable to resolve host "www.aha.video": No address associated with hostname
+www.aha.video: java.net.UnknownHostException: Unable to resolve host "www.aha.video": No address associated with hostname
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store ETV Win in: java.lang.NullPointerException
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store ETV Win us: java.lang.NullPointerException
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store Sun NXT in: java.lang.NullPointerException
+store ZEE5 in: java.lang.NullPointerException
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store ZEE5 us: java.lang.NullPointerException
+www.aha.video: java.net.UnknownHostException: Unable to resolve host "www.aha.video": No address associated with hostname
+aha not found, try 1
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store YouTube Music in: java.lang.NullPointerException
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store YouTube Music us: java.lang.NullPointerException
+www.etvwin.com: java.net.UnknownHostException: Unable to resolve host "www.etvwin.com": No address associated with hostname
+www.etvwin.com: java.net.UnknownHostException: Unable to resolve host "www.etvwin.com": No address associated with hostname
+www.etvwin.com: java.net.UnknownHostException: Unable to resolve host "www.etvwin.com": No address associated with hostname
+www.etvwin.com: java.net.UnknownHostException: Unable to resolve host "www.etvwin.com": No address associated with hostname
+www.etvwin.com: java.net.UnknownHostException: Unable to resolve host "www.etvwin.com": No address associated with hostname
+www.etvwin.com: java.net.UnknownHostException: Unable to resolve host "www.etvwin.com": No address associated with hostname
+ETV Win not found, try 1
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store Sun NXT us: java.lang.NullPointerException
+music.youtube.com: java.net.UnknownHostException: Unable to resolve host "music.youtube.com": No address associated with hostname
+music.youtube.com: java.net.UnknownHostException: Unable to resolve host "music.youtube.com": No address associated with hostname
+music.youtube.com: java.net.UnknownHostException: Unable to resolve host "music.youtube.com": No address associated with hostname
+music.youtube.com: java.net.UnknownHostException: Unable to resolve host "music.youtube.com": No address associated with hostname
+music.youtube.com: java.net.UnknownHostException: Unable to resolve host "music.youtube.com": No address associated with hostname
+www.zee5.com: java.net.UnknownHostException: Unable to resolve host "www.zee5.com": No address associated with hostname
+www.zee5.com: java.net.UnknownHostException: Unable to resolve host "www.zee5.com": No address associated with hostname
+www.zee5.com: java.net.UnknownHostException: Unable to resolve host "www.zee5.com": No address associated with hostname
+www.zee5.com: java.net.UnknownHostException: Unable to resolve host "www.zee5.com": No address associated with hostname
+www.zee5.com: java.net.UnknownHostException: Unable to resolve host "www.zee5.com": No address associated with hostname
+www.zee5.com: java.net.UnknownHostException: Unable to resolve host "www.zee5.com": No address associated with hostname
+music.youtube.com: java.net.UnknownHostException: Unable to resolve host "music.youtube.com": No address associated with hostname
+YouTube Music not found, try 1
+www.sunnxt.com: java.net.UnknownHostException: Unable to resolve host "www.sunnxt.com": No address associated with hostname
+www.sunnxt.com: java.net.UnknownHostException: Unable to resolve host "www.sunnxt.com": No address associated with hostname
+www.sunnxt.com: java.net.UnknownHostException: Unable to resolve host "www.sunnxt.com": No address associated with hostname
+www.sunnxt.com: java.net.UnknownHostException: Unable to resolve host "www.sunnxt.com": No address associated with hostname
+www.sunnxt.com: java.net.UnknownHostException: Unable to resolve host "www.sunnxt.com": No address associated with hostname
+store Spotify in: java.lang.NullPointerException
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store Spotify us: java.lang.NullPointerException
+www.sunnxt.com: java.net.UnknownHostException: Unable to resolve host "www.sunnxt.com": No address associated with hostname
+Sun NXT not found, try 1
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store Gaana in: java.lang.NullPointerException
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store Gaana us: java.lang.NullPointerException
+ZEE5 not found, try 1
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store SonyLIV in: java.lang.NullPointerException
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store JioSaavn in: java.lang.NullPointerException
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store JioSaavn us: java.lang.NullPointerException
+open.spotify.com: java.net.UnknownHostException: Unable to resolve host "open.spotify.com": No address associated with hostname
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store SonyLIV us: java.lang.NullPointerException
+open.spotify.com: java.net.UnknownHostException: Unable to resolve host "open.spotify.com": No address associated with hostname
+www.sonyliv.com: java.net.UnknownHostException: Unable to resolve host "www.sonyliv.com": No address associated with hostname
+www.jiosaavn.com: java.net.UnknownHostException: Unable to resolve host "www.jiosaavn.com": No address associated with hostname
+www.jiosaavn.com: java.net.UnknownHostException: Unable to resolve host "www.jiosaavn.com": No address associated with hostname
+www.jiosaavn.com: java.net.UnknownHostException: Unable to resolve host "www.jiosaavn.com": No address associated with hostname
+www.jiosaavn.com: java.net.UnknownHostException: Unable to resolve host "www.jiosaavn.com": No address associated with hostname
+www.jiosaavn.com: java.net.UnknownHostException: Unable to resolve host "www.jiosaavn.com": No address associated with hostname
+open.spotify.com: java.net.UnknownHostException: Unable to resolve host "open.spotify.com": No address associated with hostname
+www.jiosaavn.com: java.net.UnknownHostException: Unable to resolve host "www.jiosaavn.com": No address associated with hostname
+JioSaavn not found, try 1
+open.spotify.com: java.net.UnknownHostException: Unable to resolve host "open.spotify.com": No address associated with hostname
+open.spotify.com: java.net.UnknownHostException: Unable to resolve host "open.spotify.com": No address associated with hostname
+www.sonyliv.com: java.net.UnknownHostException: Unable to resolve host "www.sonyliv.com": No address associated with hostname
+www.sonyliv.com: java.net.UnknownHostException: Unable to resolve host "www.sonyliv.com": No address associated with hostname
+www.sonyliv.com: java.net.UnknownHostException: Unable to resolve host "www.sonyliv.com": No address associated with hostname
+www.sonyliv.com: java.net.UnknownHostException: Unable to resolve host "www.sonyliv.com": No address associated with hostname
+www.sonyliv.com: java.net.UnknownHostException: Unable to resolve host "www.sonyliv.com": No address associated with hostname
+gaana.com: java.net.UnknownHostException: Unable to resolve host "gaana.com": No address associated with hostname
+gaana.com: java.net.UnknownHostException: Unable to resolve host "gaana.com": No address associated with hostname
+gaana.com: java.net.UnknownHostException: Unable to resolve host "gaana.com": No address associated with hostname
+gaana.com: java.net.UnknownHostException: Unable to resolve host "gaana.com": No address associated with hostname
+gaana.com: java.net.UnknownHostException: Unable to resolve host "gaana.com": No address associated with hostname
+gaana.com: java.net.UnknownHostException: Unable to resolve host "gaana.com": No address associated with hostname
+Gaana not found, try 1
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+SonyLIV not found, try 1
+store MX Player in: java.lang.NullPointerException
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store MX Player us: java.lang.NullPointerException
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store Crunchyroll in: java.lang.NullPointerException
+itunes.apple.com: java.net.UnknownHostException: Unable to resolve host "itunes.apple.com": No address associated with hostname
+store Crunchyroll us: java.lang.NullPointerException
+www.mxplayer.in: java.net.UnknownHostException: Unable to resolve host "www.mxplayer.in": No address associated with hostname
+www.mxplayer.in: java.net.UnknownHostException: Unable to resolve host "www.mxplayer.in": No address associated with hostname
+www.crunchyroll.com: java.net.UnknownHostException: Unable to resolve host "www.crunchyroll.com": No address associated with hostname
+www.crunchyroll.com: java.net.UnknownHostException: Unable to resolve host "www.crunchyroll.com": No address associated with hostname
+www.crunchyroll.com: java.net.UnknownHostException: Unable to resolve host "www.crunchyroll.com": No address associated with hostname
+www.crunchyroll.com: java.net.UnknownHostException: Unable to resolve host "www.crunchyroll.com": No address associated with hostname
+www.crunchyroll.com: java.net.UnknownHostException: Unable to resolve host "www.crunchyroll.com": No address associated with hostname
+www.crunchyroll.com: java.net.UnknownHostException: Unable to resolve host "www.crunchyroll.com": No address associated with hostname
+Crunchyroll not found, try 1
+archive.org: java.net.UnknownHostException: Unable to resolve host "archive.org": No address associated with hostname
+open.spotify.com: java.net.UnknownHostException: Unable to resolve host "open.spotify.com": No address associated with hostname
+Spotify not found, try 1
+www.mxplayer.in: java.net.UnknownHostException: Unable to resolve host "www.mxplayer.in": No address associated with hostname
+www.mxplayer.in: java.net.UnknownHostException: Unable to resolve host "www.mxplayer.in": No address associated with hostname
+www.mxplayer.in: java.net.UnknownHostException: Unable to resolve host "www.mxplayer.in": No address associated with hostname
+www.mxplayer.in: java.net.UnknownHostException: Unable to resolve host "www.mxplayer.in": No address associated with hostname
+MX Player not found, try 1
+archive.org: java.net.UnknownHostException: Unable to resolve host "archive.org": No address associated with hostname
+archive.org: java.net.UnknownHostException: Unable to resolve host "archive.org": No address associated with hostname
+archive.org: java.net.UnknownHostException: Unable to resolve host "archive.org": No address associated with hostname
+archive.org: java.net.UnknownHostException: Unable to resolve host "archive.org": No address associated with hostname
+archive.org: java.net.UnknownHostException: Unable to resolve host "archive.org": No address associated with hostname
+Archive not found, try 1
+store YouTube = YouTube
+store Netflix = Netflix
+store JioHotstar = JioHotstar
+store Prime Video = Amazon Prime Video
+Netflix 512px
+Prime Video 512px
+YouTube 512px
+store aha = aha - 100% Local Entertainment
+store ETV Win = ETV Win
+ETV Win 512px
+store YouTube Music = YouTube Music: Songs, Podcasts
+store Sun NXT = Sun NXT - Live TV & Movies
+JioHotstar 512px
+aha 512px
+YouTube Music 512px
+Sun NXT 512px
+store ZEE5 = Zee 5
+store JioSaavn = JioSaavn – Music & Podcasts
+store Gaana = Gaana Music - Songs & Podcasts
+JioSaavn 512px
+ZEE5 512px
+Gaana 512px
+store Spotify = Spotify: Music and Podcasts
+store SonyLIV = Sony LIV
+store Crunchyroll = Crunchyroll
+SonyLIV 512px
+store MX Player in: org.json.JSONException: Index 0 out of range [0..0)
+Crunchyroll 512px
+store MX Player us: org.json.JSONException: Index 0 out of range [0..0)
+Spotify 512px
+Archive 180px
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+MX Player not found, try 2
+store MX Player in: org.json.JSONException: Index 0 out of range [0..0)
+store MX Player us: org.json.JSONException: Index 0 out of range [0..0)
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+MX Player not found, try 3
+store MX Player in: org.json.JSONException: Index 0 out of range [0..0)
+store MX Player us: org.json.JSONException: Index 0 out of range [0..0)
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+j2apps.s.llnwi.net: java.net.UnknownHostException: Unable to resolve host "j2apps.s.llnwi.net": No address associated with hostname
+MX Player not found, try 4
+
+round icon test 160
+friend joined? {"mode":"lobby","title":"","state":"","share":"Find a movie and press play","dis":true,"seats":"H\nYou\nF\nFriend","who":"2 watching together","note":""} | friend sees: FYouHHarshith
+chat on phone: Friend joined
+FriendHello from the other phone
+9:52 AM
+Reply from phone
+9:52 AM | friend: Harshith joined
+Hello from the other phone
+9:52 AM
+HarshithReply from phone
+9:52 AM | Balcony 1.0.28 Tue Dec 29 09:52:34 UTC 2026
+
+yt browse {"#player-container-id":[0,48,412,0],"#player":[0,0,0,0],"#movie_player":[0,0,0,0],"#player-control-container":[0,48,412,0],"ytm-mobile-topbar-renderer":[0,0,412,48],"video":[0,0,0,0],"view":[412,694],"cls":false}
+yt watch {"#player-container-id":[0,0,412,232],"#player":[0,0,0,0],"#movie_player":[0,0,0,0],"#player-control-container":[0,0,412,232],"ytm-mobile-topbar-renderer":[0,0,0,0],"video":[0,0,0,0],"view":[412,232],"cls":true}
+yt off {"#player-container-id":[0,48,412,0],"#player":[0,0,0,0],"#movie_player":[0,0,0,0],"#player-control-container":[0,48,412,0],"ytm-mobile-topbar-renderer":[0,0,412,48],"video":[0,0,0,0],"view":[412,232],"cls":false}
+film found {"mode":"browse","title":"","state":"","share":"Watch this together","dis":false,"seats":"HYouFFriend","who":"2 watching together","note":""}
+shared {"mode":"watch","title":"Big Buck Bunny : Free Download, Borrow, and Streaming : Internet Archive","state":"In sync","share":"Playing for everyone. Back to movie","dis":false,"seats":"H\nYou\nF\nFriend","who":"2 watching together","note":"Tap the movie once to fill the screen."}
+friend told {"note":"Everyone's on “Big Buck Bunny : Free Download, Borrow, and Streaming : Internet Archive”.\nOpen it","title":"Big Buck Bunny : Free Download, Borrow, and Streaming : Internet Archive","time":"0:14"}
+playing {"t":"0:14","s":"In sync","btn":"pause"} real video {"t":15.1,"paused":false,"rate":1,"vol":0.9,"w":640}
+friend paused {"t":"0:15","s":"Paused for everyone","btn":"play"} real video {"t":15,"paused":true,"rate":1,"vol":0.9,"w":640}
+still paused {"t":"0:15","s":"Paused for everyone","btn":"play"} real video {"t":15,"paused":true,"rate":1,"vol":0.9,"w":640}
+friend played {"t":"0:18","s":"In sync","btn":"pause"} real video {"t":19.2,"paused":false,"rate":1.06,"vol":0.9,"w":640}
+friend +10 {"t":"0:32","s":"In sync","btn":"pause"} real video {"t":32.6,"paused":false,"rate":1.06,"vol":0.9,"w":640}
+5s later {"t":"0:37","s":"In sync","btn":"pause"} real video {"t":38.2,"paused":false,"rate":1,"vol":0.9,"w":640}
+tap to fill {"mode":"watch","title":"Big Buck Bunny : Free Download, Borrow, and Streaming : Internet Archive","state":"In sync","share":"Playing for everyone. Back to movie","dis":false,"seats":"H\nYou\nF\nFriend","who":"2 watching together","note":""}
+after tap {"t":"0:41","s":"In sync","btn":"pause"} real video {"t":42.2,"paused":false,"rate":1,"vol":0.9,"w":640}
+call {"mode":"watch","title":"Big Buck Bunny : Free Download, Borrow, and Streaming : Internet Archive","state":"Loading","share":"Playing for everyone. Back to movie","dis":false,"seats":"H\nLoading\nYou\nF\nFriend","who":"2 watching together","note":""} [480,480] | friend [480,480]
+in call 0 {"t":"0:51","s":"Loading","btn":"play"} real video {"t":51.6,"paused":true,"rate":1,"vol":0.3,"w":640}
+in call 1 {"t":"0:51","s":"In sync","btn":"pause"} real video {"t":51.9,"paused":false,"rate":1.06,"vol":0.3,"w":640}
+in call 2 {"t":"0:52","s":"Loading","btn":"play"} real video {"t":52.6,"paused":true,"rate":1,"vol":1,"w":640}
+in call 3 {"t":"0:52","s":"Loading","btn":"play"} real video {"t":52.6,"paused":true,"rate":1,"vol":1,"w":640}
+in call 4 {"t":"0:54","s":"In sync","btn":"pause"} real video {"t":54.4,"paused":false,"rate":1.06,"vol":1,"w":640}
+film events ["pause@50785","play@51148","playing@51152","pause@52237","play@52563","playing@52589","waiting@53533","pause@55375","play@57005","playing@57006","waiting@57949","pause@59948","play@62261","playing@62263","waiting@62902","pause@64968","play@68228","playing@68228"] friend audio paused? [false]
+touch Together with Friend | vibrating: callerInfo = CallerInfo{ uid=10209, opPkg=com.harshith.balcony, deviceId=0, attrs=VibrationAttributes{mUsage=UNKNOWN, mAudioUsage= USAGE_UNKNOWN, mCategory=UNKNOWN, mFlags=0}, reason=null}
+after call {"t":"1:25","s":"In sync","btn":"pause"} real video {"t":86.6,"paused":false,"rate":1.06,"vol":1,"w":640}
+film events ["pause@50785","play@51148","playing@51152","pause@52237","play@52563","playing@52589","waiting@53533","pause@55375","play@57005","playing@57006","waiting@57949","pause@59948","play@62261","playing@62263","waiting@62902","pause@64968","play@68228","playing@68228","waiting@71990","playing@73173","waiting@74972","playing@75411","waiting@79422","playing@80196","waiting@80793","playing@82598","waiting@87919","waiting@89135","pause@90026","play@91178","playing@91179","waiting@95002","playing@97106","pause@97191","play@98438","playing@98438","waiting@100405","pause@102504","play@105208","playing@105209","waiting@106876","playing@108897","pause@109509","play@110900","waiting@110900","playing@111408","waiting@111989","pause@114539","play@115909","playing@115909","waiting@116750","pause@119100","play@120178","playing@120178"]
+ytmusic {"url":"https://music.youtube.com/","title":"YouTube Music","ms":false,"text":"Sign in Podcasts Energize Feel good Workout Party Focus Relax Commute Sad Romance Sleep Irresistible sing-alongs Country Road Trip Lainey Wilson, Luke Combs, Jordan Davis, Eric Church '90s Country Ala"}
+spotify {"url":"https://open.spotify.com/","title":"Spotify - Web Player: Listen to Music, Podcasts, and Audiobooks Online","ms":false,"text":"Skip to main content Install App Sign up Log in Your Library Create your first playlist It's easy, we'll help you Create playlist Let's find some podcasts to follow We'll keep you updated on new episo"}
+jiosaavn {"url":"https://www.jiosaavn.com/","title":"Home - JioSaavn - Listen to New & Old Indian & English Songs. Anywhere, Anytime.","ms":false,"text":"Music What's Hot on JioSaavn NEW RELEASES KING Satya Hai (From \"Golmaal 5\") Chor Nikal Ke Bhaga 2 Title Track (From \"Chor Nikal Ke Bhaga 2\") Golmaal 5 Title Track (From \"Golmaal 5\") Eetha Vailiyaan de"}
+gaana {"url":"https://gaana.com/","title":"Download Latest MP3 Songs Online: Play Old & New MP3 Music Online on Gaana.com","ms":false,"text":"Download Gaana App 100M+ Users Download Get App Login Home 🔥 Trending Songs New Songs Old Songs Moods & Genres Album Top Playlist Top Artist Radio Podcast True Fans Charts My Music Reads Top Charts V"}
+alive 2148
